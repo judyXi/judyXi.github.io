@@ -223,7 +223,7 @@ export function getPosts(): Post[] {
     const files = all.filter((f) => f.toLowerCase().endsWith(".md"));
     console.log("[Obsidian] ✅", files.length, "篇 .md，全部檔案:", all);
 
-    return files
+    const posts = files
       .map((fn, i) => {
         const fp = path.join(BLOG_DIR, fn);
         const raw = fs.readFileSync(fp, "utf-8");
@@ -255,6 +255,16 @@ export function getPosts(): Post[] {
         };
       })
       .sort((a, b) => (a.date < b.date ? 1 : -1));
+    // slug 重複時，日期較舊的保留原 slug（舊網址不變），較新的加 -2、-3…
+    const dedupe = [...posts].reverse();
+    const used = new Set<string>();
+    for (const p of dedupe) {
+      let slug = p.slug, n = 2;
+      while (used.has(slug)) slug = `${p.slug}-${n++}`;
+      used.add(slug);
+      p.slug = slug;
+    }
+    return posts;
   } catch (err) {
     console.error("[Obsidian] getPosts error:", err);
     return [];
