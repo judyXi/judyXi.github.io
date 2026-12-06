@@ -10,7 +10,7 @@ tags:
 ---
 
 
-![AI 放大人的專業判斷與工作產能](/images/ai-amplifies-human-work.png)
+![火柴人和機器人在操場跑道上並肩跑步](/images/blog-old-vsai-cover.webp)
 
 # 你不是在跟AI競爭，是在跟會用AI的人競爭
 

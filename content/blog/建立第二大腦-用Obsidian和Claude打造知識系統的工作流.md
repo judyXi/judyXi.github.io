@@ -11,7 +11,7 @@ tags:
 ---
 
 
-![建立第二大腦：資料經 AI 整理、連結並轉化為輸出](/images/second-brain-obsidian-claude.png)
+![發光的大腦連到四間小房子，火柴人站在書架旁整理筆記](/images/blog-old-secondbrain-cover.webp)
 
 ## 問題：知識進得去，出不來
 

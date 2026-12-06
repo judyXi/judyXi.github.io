@@ -22,8 +22,6 @@ function Remove-BlogPrivateBlocks([string]$Content) {
 
 function Add-BlogCover([string]$FileName, [string]$Content) {
     $covers = @{
-        '建立第二大腦-用Obsidian和Claude打造知識系統的工作流.md' = '![建立第二大腦：資料經 AI 整理、連結並轉化為輸出](/images/second-brain-obsidian-claude.png)'
-        '你不是在跟AI競爭，是在跟會用AI的人競爭.md' = '![AI 放大人的專業判斷與工作產能](/images/ai-amplifies-human-work.png)'
     }
     if (-not $covers.ContainsKey($FileName)) { return $Content }
     $cover = $covers[$FileName]

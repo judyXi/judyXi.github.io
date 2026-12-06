@@ -12,7 +12,7 @@ tags:
   - 教學
 ---
 
-![[Pasted image 20260824223818.png|244]]
+![火柴人坐在沙發上拿著 Kindle，旁邊的小機器人拿螺絲起子幫忙改造](/images/blog-old-kindle-cover.webp)
 # 把 Kindle 改造成 AI 閱讀器
 
 我原本只是想在Kindle上能好好看PDF，原生的軟體看PDF實在痛苦至極，字小不能調整，發現越獄才能解決問題，只好......

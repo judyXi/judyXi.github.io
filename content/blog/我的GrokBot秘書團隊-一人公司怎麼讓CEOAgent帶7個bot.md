@@ -11,6 +11,7 @@ tags:
   - Obsidian
   - 一人公司
 ---
+![一個總經理 bot 站在中間，帶著 7 個各拿工具的小 bot，火柴人坐在後方辦公桌](/images/blog-old-grokbot-cover.webp)
 
 # 我的 Grok Bot 秘書團隊：一人公司怎麼讓 CEO Agent 帶 7 個 bot
 
