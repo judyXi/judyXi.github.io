@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -17,13 +18,20 @@ export default function Footer() {
             </p>
             {/* Social */}
             <div className="flex gap-3">
-              {["IG", "TW"].map((s) => (
+              {[
+                { label: "IG", href: SITE.social.instagram, name: "Instagram" },
+                { label: "X", href: SITE.social.x, name: "X" },
+                { label: "YT", href: SITE.social.youtube, name: "YouTube 蠻尼也讀" },
+              ].map(({ label, href, name }) => (
                 <a
-                  key={s}
-                  href="#"
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
                   className="w-9 h-9 flex items-center justify-center rounded-full border border-[#F9F8F4]/20 text-xs font-medium text-[#F9F8F4]/60 hover:bg-[#C27B66] hover:border-[#C27B66] hover:text-[#F9F8F4] transition-all duration-300"
                 >
-                  {s}
+                  {label}
                 </a>
               ))}
             </div>
@@ -39,6 +47,7 @@ export default function Footer() {
                 { label: "首頁", href: "/" },
                 { label: "所有文章", href: "/blog" },
                 { label: "關於", href: "/about" },
+                { label: "聯絡", href: "/about#contact" },
               ].map(({ label, href }) => (
                 <li key={href}>
                   <Link
@@ -52,24 +61,20 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter Mini */}
+          {/* Contact */}
           <div>
             <h3 className="text-xs uppercase tracking-[0.2em] text-[#8C9A84] mb-5 font-medium">
-              訂閱電子報
+              聯絡
             </h3>
             <p className="text-sm text-[#F9F8F4]/60 mb-4 leading-relaxed">
-              每週精選文章，直送你的信箱。
+              合作、交流或想聊聊，歡迎來信。
             </p>
-            <div className="flex flex-col gap-3">
-              <input
-                type="email"
-                placeholder="your@email.com"
-                className="px-4 py-3 bg-[#F9F8F4]/5 border border-[#F9F8F4]/15 rounded-xl text-sm text-[#F9F8F4] placeholder:text-[#F9F8F4]/30 focus:outline-none focus:border-[#8C9A84] transition-colors duration-300"
-              />
-              <button className="px-4 py-3 bg-[#C27B66] text-[#F9F8F4] rounded-xl text-sm font-medium tracking-wide btn-botanical hover:bg-[#C27B66]/80 transition-colors duration-300">
-                訂閱
-              </button>
-            </div>
+            <a
+              href={`mailto:${SITE.email}`}
+              className="text-sm text-[#F9F8F4]/80 hover:text-[#C27B66] transition-colors duration-300 break-all"
+            >
+              {SITE.email}
+            </a>
           </div>
         </div>
       </div>

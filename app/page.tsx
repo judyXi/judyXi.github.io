@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import PostCard from "@/components/PostCard";
-import { getPosts } from "@/lib/posts";
+import { getPosts, categories } from "@/lib/posts";
 
 export default async function HomePage() {
   const posts    = getPosts();
@@ -140,8 +140,8 @@ export default async function HomePage() {
             <span className="text-xs tracking-[0.2em] uppercase text-[#8C9A84] block mb-3 font-medium">Categories</span>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#F9F8F4]">探索分類</h2>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {["設計", "旅行", "生活", "美食", "閱讀", "攝影"].map((cat) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
+            {categories.filter((c) => c !== "全部").map((cat) => (
               <Link
                 key={cat}
                 href={`/blog?category=${encodeURIComponent(cat)}`}
@@ -152,33 +152,6 @@ export default async function HomePage() {
                 </span>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── NEWSLETTER ──────────────────────────────────── */}
-      <section className="py-20 lg:py-28 relative paper-grain overflow-hidden">
-        <div className="absolute top-10 right-1/4 w-80 h-80 bg-[#DCCFC2]/20 rounded-full blur-3xl" />
-        <div className="relative max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="max-w-xl mx-auto text-center">
-            <span className="text-xs tracking-[0.2em] uppercase text-[#8C9A84] block mb-4 font-medium">Newsletter</span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#2D3A31] mb-4">
-              不想錯過新文章？
-            </h2>
-            <p className="text-[#2D3A31]/60 leading-relaxed mb-8">
-              每週精選文章直送你的信箱，與你一起在文字中找到靈感。
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="你的電子信箱..."
-                className="flex-1 px-5 py-3.5 bg-white border border-[#8C9A84]/20 rounded-xl text-sm focus:outline-none focus:border-[#8C9A84] transition-colors duration-300 placeholder:text-[#2D3A31]/30"
-              />
-              <button className="px-6 py-3.5 bg-[#C27B66] text-[#F9F8F4] rounded-xl text-sm font-medium tracking-wide btn-botanical hover:bg-[#2D3A31] transition-colors duration-500 whitespace-nowrap">
-                訂閱
-              </button>
-            </div>
-            <p className="text-xs text-[#8C9A84] mt-4">每週一封，隨時可取消訂閱</p>
           </div>
         </div>
       </section>

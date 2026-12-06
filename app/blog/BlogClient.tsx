@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import PostCard from "@/components/PostCard";
 import type { Post } from "@/lib/posts";
@@ -12,6 +12,12 @@ interface Props {
 
 export default function BlogClient({ posts, categories }: Props) {
   const [activeCategory, setActiveCategory] = useState("全部");
+  // 支援從首頁 /blog?category=xxx 直接帶入分類
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get("category");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (c && categories.includes(c)) setActiveCategory(c);
+  }, [categories]);
   const [searchQuery,    setSearchQuery]    = useState("");
 
   const filtered = posts.filter((p) => {

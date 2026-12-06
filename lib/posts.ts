@@ -187,6 +187,20 @@ function coverColor(tags: string[], i: number): string {
   return FALLBACK[i % FALLBACK.length];
 }
 
+// ── 分類：frontmatter 有 category 就用，否則依 tags 判斷 ──
+export const categories = ["全部", "AI 觀察", "工具與工作流", "閱讀"];
+const READING_TAGS = ["閱讀", "閱讀心得", "書評", "臺灣文學"];
+const TOOL_TAGS = ["教學", "kindle", "koreader", "obsidian", "第二大腦", "grok bot", "claude"];
+const AI_TAGS = ["ai", "創業", "職涯", "自我成長", "一人公司"];
+function categoryFromTags(tags: string[]): string {
+  const lower = tags.map((t) => t.toLowerCase());
+  const has = (list: string[]) => lower.some((t) => list.includes(t));
+  if (has(READING_TAGS)) return "閱讀";
+  if (has(TOOL_TAGS)) return "工具與工作流";
+  if (has(AI_TAGS)) return "AI 觀察";
+  return "其他";
+}
+
 // ─────────────────────────────────────────────────────
 // 主要函式
 // ─────────────────────────────────────────────────────
@@ -224,7 +238,7 @@ export function getPosts(): Post[] {
         // 顯示用日期：優先用 publish-date，沒有就用 date
         const displayDate = fm["publish-date"] || rawDate;
         const tags = fm.tags || [];
-        const category = fm.category || tags[0] || "其他";
+        const category = fm.category || categoryFromTags(tags);
         return {
           id: fn.replace(/\.md$/i, ""),
           slug: toSlug(title, fn),
@@ -255,4 +269,3 @@ export function getAllSlugs(): string[] {
   return getPosts().map((p) => p.slug);
 }
 
-export const categories = ["全部", "設計", "旅行", "生活", "美食", "閱讀", "攝影", "寵物", "健康", "其他"];
