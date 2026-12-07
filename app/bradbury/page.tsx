@@ -1,0 +1,85 @@
+import Image from "next/image";
+import Link from "next/link";
+import BradburyList from "@/components/BradburyList";
+import { GOAL, KINDS, entryTitle, getEntries, getStats } from "@/lib/bradbury";
+
+export const metadata = {
+  title: "閱讀挑戰 — Judy's Blog",
+  description: "每天一篇短篇、一篇散文、一首詩，累計 1000 天。",
+};
+
+export default function BradburyPage() {
+  const entries = getEntries();
+  const { days, counts } = getStats(entries);
+  const items = entries.map((e) => ({
+    date: e.date,
+    day: e.day,
+    title: entryTitle(e),
+    works: KINDS.flatMap(({ key, label }) => {
+      const p = e.pieces[key];
+      return p ? [`${label}｜${p.author}〈${p.title}〉`] : [];
+    }).join("　"),
+    summary: e.summary,
+    tags: e.tags,
+  }));
+
+  return (
+    <div className="min-h-screen">
+      <section className="paper-grain overflow-hidden bg-[#DCCFC2]/20">
+        <div className="relative max-w-3xl mx-auto px-6 sm:px-8 py-14 lg:py-20">
+          <div className="flex items-center gap-5 mb-6">
+            <Image
+              src="/images/blog-about-avatar.webp"
+              alt="Judy 的長草火柴人頭像"
+              width={80}
+              height={80}
+              className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full object-cover"
+            />
+            <div className="min-w-0">
+              <span className="block text-xs tracking-[0.2em] uppercase text-[#8C9A84] font-medium">
+                Bradbury Challenge
+              </span>
+              <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#2D3A31]">閱讀挑戰</h1>
+            </div>
+          </div>
+          <p className="text-lg text-[#2D3A31]/60">
+            每天一篇短篇、一篇散文、一首詩，累計 1000 天。
+          </p>
+          <Link href="/bradbury/about" className="inline-block mt-2 text-sm text-[#C27B66] hover:underline">
+            這個挑戰是什麼？
+          </Link>
+
+          <div className="mt-8 bg-white rounded-3xl p-6 shadow-soft-sm">
+            <p className="font-heading text-[#2D3A31]">
+              已讀 <span className="text-4xl font-bold text-[#C27B66]">{days}</span> / {GOAL}
+            </p>
+            <div className="mt-3 h-2 rounded-full bg-[#EDE6DD] overflow-hidden">
+              <div className="h-full bg-[#8C9A84]" style={{ width: `${Math.min(100, (days / GOAL) * 100)}%` }} />
+            </div>
+            <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
+              {counts.map(({ label, count }) => (
+                <div key={label}>
+                  <dt className="text-xs text-[#8C9A84]">{label === "詩" ? "詩篇" : label}</dt>
+                  <dd className="font-heading text-2xl font-bold text-[#2D3A31]">{count}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <div className="divider-botanical" />
+
+      <div className="max-w-3xl mx-auto px-6 sm:px-8 py-12 lg:py-16">
+        {items.length ? (
+          <BradburyList items={items} />
+        ) : (
+          <div className="bg-white rounded-3xl px-6 py-12 text-center shadow-soft-sm">
+            <p className="font-heading text-xl font-bold text-[#2D3A31]">還沒有紀錄</p>
+            <p className="mt-2 text-sm text-[#2D3A31]/50">從 2026-12-07 開始。</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

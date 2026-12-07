@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 閱讀挑戰的僅預覽資料，不上線
+/content/bradbury/*.preview.md

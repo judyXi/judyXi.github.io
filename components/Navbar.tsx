@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 const navLinks = [
   { href: "/",       label: "首頁" },
   { href: "/blog",   label: "文章" },
+  { href: "/bradbury", label: "閱讀挑戰" },
   { href: "/about",  label: "關於" },
 ];
 
@@ -29,7 +30,7 @@ export default function Navbar() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map(({ href, label }) => {
-            const active = pathname === href;
+            const active = pathname === href || (href === "/bradbury" && pathname.startsWith("/bradbury/"));
             return (
               <Link
                 key={href}
@@ -75,7 +76,7 @@ export default function Navbar() {
       {open && (
         <div className="md:hidden bg-[#F9F8F4] border-t border-[#8C9A84]/20 animate-fade-in">
           {navLinks.map(({ href, label }) => {
-            const active = pathname === href;
+            const active = pathname === href || (href === "/bradbury" && pathname.startsWith("/bradbury/"));
             return (
               <Link
                 key={href}
