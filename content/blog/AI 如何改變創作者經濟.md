@@ -7,7 +7,7 @@ tags:
   - AI
   - 創業
 ---
-![Pasted image 20260716152536.png](https://link.obcs.top/public/97796c66/e2aecf26aa/Pasted%20image%2020260716152536.png)
+![Pasted image 20260716152536.png](/images/blog-ai-creator-economy-cover.webp)
 # AI 如何改變創作者經濟：一人公司的時代真的來了
 
 以前經營一個內容品牌，通常需要一整個團隊：文案、設計師、剪輯師、社群小編、數據分析師。現在一個人加上 AI 工具，好像也能把很多事情做完。這篇是我當時的觀察，還有對一人工作流的想像。
