@@ -124,18 +124,6 @@ body {
   .group:hover > .post-card, a.post-card:hover { transform: translateY(-3px); border-color: #C27B66; box-shadow: 0 14px 30px -16px rgba(45,58,49,.4); }
 }
 
-/* ─── 預覽用 A/B 切換（正式上線時不會出現） ─────────── */
-html[data-font="serif"] .reading, html[data-font="serif"] .obsidian-content { font-family: 'Source Serif 4', 'Noto Serif TC', serif; }
-@media (min-width: 1024px) {
-  html[data-side="left"] .post-layout { grid-template-columns: 18rem minmax(0, 40.5rem); }
-  html[data-side="left"] .post-layout > aside { order: -1; }
-}
-html[data-cards="list"] .card-grid { grid-template-columns: minmax(0, 1fr); max-width: 54rem; margin-inline: auto; }
-@media (min-width: 640px) {
-  html[data-cards="list"] .card-grid .post-card { flex-direction: row; }
-  html[data-cards="list"] .card-grid .post-cover { width: 15rem; height: auto; min-height: 12rem; flex-shrink: 0; }
-}
-
 ::selection {
   background-color: #DCCFC2;
   color: #2D3A31;

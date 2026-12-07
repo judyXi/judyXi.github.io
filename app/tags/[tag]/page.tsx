@@ -34,7 +34,7 @@ export default async function TagPage({ params }: Props) {
       </Link>
       <h1 className="font-heading text-[2rem] sm:text-[2.5rem] font-bold text-[#2D3A31] break-words">#{found.name}</h1>
       <p className="text-lg text-text mb-8">{found.posts.length} 篇文章</p>
-      <div className="card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         {found.posts.map((p) => (
           <PostCard key={p.slug} post={p} />
         ))}

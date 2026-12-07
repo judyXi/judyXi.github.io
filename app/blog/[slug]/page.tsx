@@ -88,7 +88,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* ─── CONTENT ─────────────────────────────────── */}
       {/* 桌機：文章左（約 42rem）＋側欄右（18rem）；窄螢幕：側欄在文章下方 */}
-      <div className="post-layout max-w-[44.5rem] lg:max-w-[68rem] mx-auto px-5 sm:px-8 py-10 lg:py-14 grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,40.5rem)_18rem] lg:justify-between lg:gap-10">
+      <div className="max-w-[44.5rem] lg:max-w-[68rem] mx-auto px-5 sm:px-8 py-10 lg:py-14 grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,40.5rem)_18rem] lg:justify-between lg:gap-10">
       <div className="min-w-0">
         {post.excerpt && (
           <div className="reading bg-[#EDE6DD]/60 rounded-2xl p-5 sm:p-6 mb-8 border border-[#DCCFC2]">

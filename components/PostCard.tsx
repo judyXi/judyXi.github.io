@@ -27,7 +27,7 @@ export default function PostCard({ post, size = "default" }: PostCardProps) {
     <Link href={`/blog/${post.slug}`} className="group block h-full rounded-3xl">
       <article className="post-card bg-white rounded-3xl overflow-hidden shadow-soft-sm h-full flex flex-col">
         {/* Cover */}
-        <div className={`post-cover relative overflow-hidden ${isLarge ? "h-56" : "h-48"} ${accent}`}>
+        <div className={`relative overflow-hidden ${isLarge ? "h-56" : "h-48"} ${accent}`}>
           {post.coverImage ? (
             <img
               src={post.coverImage}

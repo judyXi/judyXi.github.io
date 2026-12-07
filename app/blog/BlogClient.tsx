@@ -108,7 +108,7 @@ export default function BlogClient({ posts, categories }: Props) {
               <p className="text-base text-muted mb-8">
                 共 {filtered.length} 篇文章
               </p>
-              <div className="card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                 {filtered.map((post) => (
                   <div key={post.slug}>
                     <PostCard post={post} />

@@ -123,7 +123,7 @@ export default async function HomePage() {
               全部文章 <ArrowRight size={14} />
             </Link>
           </div>
-          <div className="card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {recent.map((post) => (
               <div key={post.slug}>
                 <PostCard post={post} />
