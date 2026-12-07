@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, Tag } from "lucide-react";
 import { getPosts, getPostBySlug, getAllSlugs } from "@/lib/posts";
 import MarkdownContent from "@/components/MarkdownContent";
+import PostSidebar from "@/components/PostSidebar";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -53,7 +54,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="absolute top-10 right-20 w-80 h-80 bg-[#8C9A84]/8 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-10 w-56 h-56 bg-[#DCCFC2]/20 rounded-full blur-3xl" />
 
-        <div className="relative max-w-3xl mx-auto px-6 sm:px-8 py-20 lg:py-28">
+        <div className="relative max-w-3xl lg:max-w-[68rem] mx-auto px-6 sm:px-8 py-20 lg:py-28">
           <Link
             href="/blog"
             className="inline-flex items-center gap-2 text-sm text-[#8C9A84] hover:text-[#C27B66] transition-colors duration-300 mb-8"
@@ -93,7 +94,9 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="divider-botanical" />
 
       {/* ─── CONTENT ─────────────────────────────────── */}
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 py-16 lg:py-20">
+      {/* 桌機：文章左（約 42rem）＋側欄右（18rem）；窄螢幕：側欄在文章下方 */}
+      <div className="max-w-3xl lg:max-w-[68rem] mx-auto px-6 sm:px-8 py-16 lg:py-20 grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10 xl:gap-16">
+      <div className="min-w-0">
         {post.excerpt && (
           <div className="bg-[#DCCFC2]/15 rounded-2xl p-6 mb-12 border border-[#DCCFC2]/30">
             <p className="font-heading text-lg italic text-[#2D3A31]/70 leading-relaxed">{post.excerpt}</p>
@@ -121,6 +124,9 @@ export default async function BlogPostPage({ params }: Props) {
             ))}
           </div>
         </div>
+      </div>
+
+        <PostSidebar posts={all} currentSlug={post.slug} />
       </div>
 
       {/* ─── PREV / NEXT ─────────────────────────────── */}
