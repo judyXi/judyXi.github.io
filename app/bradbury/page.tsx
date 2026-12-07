@@ -26,7 +26,7 @@ export default function BradburyPage() {
   return (
     <div className="min-h-screen">
       <section className="paper-grain overflow-hidden bg-[#DCCFC2]/20">
-        <div className="relative max-w-3xl mx-auto px-6 sm:px-8 py-14 lg:py-20">
+        <div className="relative max-w-[47rem] mx-auto px-5 sm:px-8 py-10 lg:py-14">
           <div className="flex items-center gap-5 mb-6">
             <Image
               src="/images/blog-about-avatar.webp"
@@ -36,22 +36,22 @@ export default function BradburyPage() {
               className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full object-cover"
             />
             <div className="min-w-0">
-              <span className="block text-xs tracking-[0.2em] uppercase text-[#8C9A84] font-medium">
+              <span className="block text-sm tracking-[0.2em] uppercase text-muted font-medium">
                 Bradbury Challenge
               </span>
               <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#2D3A31]">閱讀挑戰</h1>
             </div>
           </div>
-          <p className="text-lg text-[#2D3A31]/60">
+          <p className="text-lg text-text">
             每天一篇短篇、一篇散文、一首詩，累計 1000 天。
           </p>
-          <Link href="/bradbury/about" className="inline-block mt-2 text-sm text-[#C27B66] hover:underline">
+          <Link href="/bradbury/about" className="inline-block mt-2 text-base text-link hover:underline">
             這個挑戰是什麼？
           </Link>
 
           <div className="mt-8 bg-white rounded-3xl p-6 shadow-soft-sm">
             <p className="font-heading text-[#2D3A31]">
-              已讀 <span className="text-4xl font-bold text-[#C27B66]">{days}</span> / {GOAL}
+              已讀 <span className="text-4xl font-bold text-link">{days}</span> / {GOAL}
             </p>
             <div className="mt-3 h-2 rounded-full bg-[#EDE6DD] overflow-hidden">
               <div className="h-full bg-[#8C9A84]" style={{ width: `${Math.min(100, (days / GOAL) * 100)}%` }} />
@@ -59,7 +59,7 @@ export default function BradburyPage() {
             <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
               {counts.map(({ label, count }) => (
                 <div key={label}>
-                  <dt className="text-xs text-[#8C9A84]">{label === "詩" ? "詩篇" : label}</dt>
+                  <dt className="text-base text-muted">{label === "詩" ? "詩篇" : label}</dt>
                   <dd className="font-heading text-2xl font-bold text-[#2D3A31]">{count}</dd>
                 </div>
               ))}
@@ -70,13 +70,13 @@ export default function BradburyPage() {
 
       <div className="divider-botanical" />
 
-      <div className="max-w-3xl mx-auto px-6 sm:px-8 py-12 lg:py-16">
+      <div className="max-w-[47rem] mx-auto px-5 sm:px-8 py-12 lg:py-16">
         {items.length ? (
           <BradburyList items={items} />
         ) : (
           <div className="bg-white rounded-3xl px-6 py-12 text-center shadow-soft-sm">
             <p className="font-heading text-xl font-bold text-[#2D3A31]">還沒有紀錄</p>
-            <p className="mt-2 text-sm text-[#2D3A31]/50">從 2026-12-07 開始。</p>
+            <p className="mt-2 text-base text-text">從 2026-12-07 開始。</p>
           </div>
         )}
       </div>

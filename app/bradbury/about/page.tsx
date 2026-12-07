@@ -6,18 +6,18 @@ export const metadata = {
   description: "Bradbury 閱讀挑戰是什麼。",
 };
 
-const heading = "font-heading text-xl font-bold text-[#2D3A31] mb-3";
+const heading = "font-heading text-[1.5rem] font-bold text-[#2D3A31] mb-4";
 
 export default function BradburyAboutPage() {
   return (
-    <div className="min-h-screen max-w-3xl mx-auto px-6 sm:px-8 py-14 lg:py-20">
-      <Link href="/bradbury" className="inline-flex items-center gap-2 text-sm text-[#8C9A84] hover:text-[#C27B66] mb-6">
+    <div className="min-h-screen max-w-[44.5rem] mx-auto px-5 sm:px-8 py-10 lg:py-14">
+      <Link href="/bradbury" className="inline-flex items-center gap-2 text-base text-muted hover:text-link mb-6">
         <ArrowLeft size={14} />
         閱讀挑戰
       </Link>
-      <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#2D3A31] mb-8">這個挑戰是什麼</h1>
+      <h1 className="font-heading text-[1.75rem] sm:text-[2.375rem] leading-normal font-bold text-[#2D3A31] mb-8">這個挑戰是什麼</h1>
 
-      <div className="space-y-8 text-[#2D3A31]/75 leading-[1.9]">
+      <div className="reading space-y-10">
         <section>
           <h2 className={heading}>來源</h2>
           <p>
@@ -28,7 +28,7 @@ export default function BradburyAboutPage() {
               href="https://www.youtube.com/watch?v=_W-r7ABrMYU&t=523s"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#C27B66] hover:underline"
+              className="text-link hover:underline"
             >
               觀看原演講（YouTube，約 8 分 43 秒起）
             </a>
@@ -37,7 +37,7 @@ export default function BradburyAboutPage() {
         </section>
         <section>
           <h2 className={heading}>我的做法</h2>
-          <ul className="list-disc pl-5">
+          <ul className="list-disc pl-6 space-y-2">
             <li>每天一篇短篇、一篇散文、一首詩。</li>
             <li>目標是累計 1000 天。</li>
             <li>漏讀不歸零，只累計實際讀了的日子。</li>

@@ -279,3 +279,29 @@ export function getAllSlugs(): string[] {
   return getPosts().map((p) => p.slug);
 }
 
+
+// ── 標籤 ─────────────────────────────────────────────
+// 大小寫不同視為同一個標籤；網址用 ASCII（中文用雜湊），避免靜態匯出的路徑問題
+export function tagSlug(tag: string): string {
+  const t = tag.trim().toLowerCase();
+  return /^[a-z0-9 -]+$/.test(t) ? t.replace(/\s+/g, "-") : "t-" + simpleHash(t);
+}
+
+export interface Tag {
+  slug: string;
+  name: string;
+  posts: Post[];
+}
+
+export function getTags(posts: Post[] = getPosts()): Tag[] {
+  const map = new Map<string, Tag>();
+  for (const p of posts) {
+    for (const name of p.tags) {
+      const slug = tagSlug(name);
+      const tag = map.get(slug) ?? { slug, name, posts: [] };
+      if (!tag.posts.includes(p)) tag.posts.push(p);
+      map.set(slug, tag);
+    }
+  }
+  return [...map.values()].sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name, "zh-Hant"));
+}

@@ -17,10 +17,32 @@ function cells(line: string) {
   return line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
 }
 
+export interface Heading {
+  id: string;
+  level: number;
+  text: string;
+}
+
+// 與下面的渲染用同一套順序編號（h-1、h-2…），略過程式碼區塊
+export function getHeadings(content: string): Heading[] {
+  const found: Heading[] = [];
+  let fenced = false;
+  for (const line of content.replace(/\r\n/g, "\n").split("\n")) {
+    if (line.startsWith("```")) { fenced = !fenced; continue; }
+    const m = !fenced && line.match(/^(#{2,6})\s+(.+)$/);
+    if (m) {
+      const text = m[2].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*|==|~~|`/g, "");
+      found.push({ id: `h-${found.length + 1}`, level: m[1].length, text });
+    }
+  }
+  return found;
+}
+
 export default function MarkdownContent({ content }: { content: string }) {
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   const blocks: React.ReactNode[] = [];
   let i = 0;
+  let headingCount = 0;
 
   while (i < lines.length) {
     const line = lines[i];
@@ -67,7 +89,7 @@ export default function MarkdownContent({ content }: { content: string }) {
     const heading = line.match(/^(#{1,6})\s+(.+)$/);
     if (heading) {
       const level = heading[1].length;
-      if (level > 1) blocks.push(React.createElement(`h${level}`, { key: i }, inline(heading[2])));
+      if (level > 1) blocks.push(React.createElement(`h${level}`, { key: i, id: `h-${++headingCount}` }, inline(heading[2])));
       i++; continue;
     }
 

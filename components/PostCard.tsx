@@ -24,10 +24,10 @@ export default function PostCard({ post, size = "default" }: PostCardProps) {
   const accent = accentColors[post.category] || "bg-[#DCCFC2]/30";
 
   return (
-    <Link href={`/blog/${post.slug}`} className="group block">
-      <article className="bg-white rounded-3xl overflow-hidden shadow-soft-sm card-botanical h-full flex flex-col">
+    <Link href={`/blog/${post.slug}`} className="group block h-full rounded-3xl">
+      <article className="post-card bg-white rounded-3xl overflow-hidden shadow-soft-sm h-full flex flex-col">
         {/* Cover */}
-        <div className={`relative overflow-hidden ${isLarge ? "h-56" : "h-48"} ${accent}`}>
+        <div className={`post-cover relative overflow-hidden ${isLarge ? "h-56" : "h-48"} ${accent}`}>
           {post.coverImage ? (
             <img
               src={post.coverImage}
@@ -45,26 +45,30 @@ export default function PostCard({ post, size = "default" }: PostCardProps) {
           )}
 
           {/* Category Badge */}
-          <span className="absolute top-4 left-4 z-10 px-3 py-1.5 bg-[#2D3A31]/80 backdrop-blur-sm text-[#F9F8F4] rounded-full text-xs font-medium tracking-wide">
+          <span className="absolute top-4 left-4 z-10 px-3 py-1.5 bg-[#2D3A31]/90 backdrop-blur-sm text-[#F9F8F4] rounded-full text-sm font-medium tracking-wide">
             {post.category}
           </span>
         </div>
 
         {/* Content */}
-        <div className="p-6 flex flex-col flex-1">
-          <h3 className={`font-heading font-bold leading-snug mb-3 text-[#2D3A31] group-hover:text-[#C27B66] transition-colors duration-500 ${isLarge ? "text-2xl" : "text-xl"}`}>
+        <div className="p-6 flex flex-col flex-1 min-w-0">
+          <h3 className={`font-heading font-bold leading-snug mb-3 text-[#2D3A31] group-hover:text-link transition-colors duration-500 ${isLarge ? "text-2xl" : "text-[1.3125rem]"}`}>
             {post.title}
           </h3>
-          <p className="text-sm text-[#2D3A31]/60 leading-relaxed mb-4 line-clamp-2 flex-1">
+          <p className="text-base text-text leading-[1.8] mb-3 line-clamp-3">
             {post.excerpt}
+          </p>
+
+          <p className="text-sm text-muted mb-4 flex-1 line-clamp-2 break-words">
+            {post.tags.map((t) => `#${t}`).join("　")}
           </p>
 
           {/* Meta */}
           <div className="flex items-center justify-between pt-4 border-t border-[#8C9A84]/15">
-            <span className="text-xs text-[#8C9A84] tracking-wide">
+            <span className="text-sm text-muted tracking-wide">
               {post.date.replace(/-/g, "/")}
             </span>
-            <span className="flex items-center gap-1 text-xs font-medium text-[#C27B66] group-hover:gap-2 transition-all duration-500">
+            <span className="flex items-center gap-1 text-sm font-medium text-link group-hover:gap-2 transition-all duration-500">
               閱讀 <ArrowRight size={12} />
             </span>
           </div>

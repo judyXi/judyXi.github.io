@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap');
 @import "tailwindcss";
 
 /* ─── Botanical / Organic Serif Design Token System ──── */
@@ -15,9 +14,14 @@
   --color-white:      #FFFFFF;
 
   /* Font */
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body:    'Source Sans 3', 'Helvetica Neue', sans-serif;
-  --font-sans:    'Source Sans 3', 'Helvetica Neue', sans-serif;
+  --font-heading: 'Playfair Display', 'Noto Serif TC', Georgia, serif;
+  --font-body:    'Source Sans 3', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-sans:    'Source Sans 3', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+
+  /* 閱讀用文字色：米白底上對比都超過 4.5:1 */
+  --color-text:       #34433A;
+  --color-muted:      #5C6B55;
+  --color-link:       #9E4F39;
 
   /* Shadows (soft, layered) */
   --shadow-soft-sm: 0 2px 8px rgba(45,58,49,0.06);
@@ -36,49 +40,100 @@ html { scroll-behavior: smooth; }
 
 body {
   background-color: #F9F8F4;
-  color: #2D3A31;
-  font-family: 'Source Sans 3', 'Helvetica Neue', sans-serif;
+  color: var(--color-text);
+  font-family: var(--font-body);
   font-weight: 400;
+  font-size: 1.0625rem;
   -webkit-font-smoothing: antialiased;
-  line-height: 1.7;
+  line-height: 1.8;
 }
+
+:focus-visible { outline: 3px solid rgba(194,123,102,.65); outline-offset: 2px; border-radius: 6px; }
+
+/* ─── 內文：文章、關於、閱讀挑戰共用 ─────────────────── */
+.reading, .obsidian-content { font-size: 1.125rem; line-height: 1.9; color: var(--color-text); overflow-wrap: anywhere; }
+.reading p { margin: 0 0 1.5em; }
+.reading > :last-child { margin-bottom: 0; }
 
 /* Obsidian-like reading view for synced Markdown posts. */
-.obsidian-content { color: rgba(45,58,49,.76); font-size: 1.08rem; line-height: 1.9; }
-.obsidian-content p { margin: 1.25rem 0; white-space: pre-line; }
+.obsidian-content > :first-child { margin-top: 0; }
+.obsidian-content p { margin: 0 0 1.5em; white-space: pre-line; }
 .obsidian-content h2, .obsidian-content h3, .obsidian-content h4 {
-  color: #2D3A31; font-family: 'Source Sans 3', sans-serif; font-weight: 700; line-height: 1.35;
+  color: #2D3A31; font-family: var(--font-heading); font-weight: 700; line-height: 1.5; scroll-margin-top: 6rem;
 }
-.obsidian-content h2 { margin: 3rem 0 1.25rem; font-size: 1.65rem; color: #d0a951; }
-.obsidian-content h3 { margin: 2.4rem 0 1rem; font-size: 1.35rem; }
-.obsidian-content h4 { margin: 2rem 0 .8rem; font-size: 1.18rem; }
-.obsidian-content ul, .obsidian-content ol { margin: 1.3rem 0 1.6rem 1.6rem; padding-left: 1rem; }
+.obsidian-content h2 { margin: 2.6em 0 .8em; font-size: 1.75rem; }
+.obsidian-content h2::before { content: ""; display: block; width: 2.5rem; height: 4px; margin-bottom: .6rem; border-radius: 99px; background: #C27B66; }
+.obsidian-content h3 { margin: 2.2em 0 .7em; font-size: 1.375rem; padding-left: .7rem; border-left: 4px solid #8C9A84; }
+.obsidian-content h4 { margin: 1.8em 0 .6em; font-size: 1.1875rem; }
+.obsidian-content ul, .obsidian-content ol { margin: 0 0 1.5em; padding-left: 1.5em; }
 .obsidian-content ul { list-style: disc; } .obsidian-content ol { list-style: decimal; }
-.obsidian-content li { padding-left: .3rem; margin: .25rem 0; }
-.obsidian-content a { color: #c27b66; text-decoration: underline; text-underline-offset: 3px; }
-.obsidian-content code { color: #69a9bf; background: #e9edf2; border-radius: 5px; padding: .12em .35em; font: 600 .9em ui-monospace, Consolas, monospace; }
-.obsidian-content pre { position: relative; overflow-x: auto; margin: 1.5rem 0; padding: 1.35rem; background: #e9edf2; border-radius: 6px; line-height: 1.45; }
-.obsidian-content pre::after { content: attr(data-language); position: absolute; top: .45rem; right: .7rem; color: #596273; font-size: .75rem; }
-.obsidian-content pre code { padding: 0; background: transparent; white-space: pre; }
-.obsidian-content mark { background: #f1d9dc; border-radius: 3px; padding: 0 .16em; }
-.obsidian-image { width: 100%; margin: 1.75rem auto 2.25rem; overflow: hidden; border-radius: 5px; }
+.obsidian-content li { padding-left: .25em; margin: .5em 0; }
+.obsidian-content li::marker { color: #9E4F39; }
+.obsidian-content strong { color: #2D3A31; font-weight: 700; }
+.obsidian-content a { color: var(--color-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.obsidian-content a:hover { background: rgba(194,123,102,.14); text-decoration-thickness: 2px; }
+.obsidian-content code { color: #2D3A31; background: #EDE6DD; border-radius: 5px; padding: .12em .35em; font: 500 .88em ui-monospace, Consolas, monospace; }
+.obsidian-content pre { position: relative; overflow-x: auto; margin: 0 0 1.6em; padding: 2rem 1.25rem 1.25rem; background: #EFEBE3; border-radius: 10px; font-size: .9375rem; line-height: 1.65; }
+.obsidian-content pre::after { content: attr(data-language); position: absolute; top: .45rem; right: .7rem; color: var(--color-muted); font-size: .75rem; }
+.obsidian-content pre code { padding: 0; background: transparent; white-space: pre; font-size: 1em; }
+.obsidian-content mark { background: #F6E2C8; border-radius: 3px; padding: 0 .16em; }
+.obsidian-image { width: 100%; margin: 2em auto; overflow: hidden; border-radius: 12px; }
 .obsidian-image img { display: block; width: 100%; height: auto; }
-.obsidian-callout { margin: 1.7rem 0; padding: 1rem 1.35rem; border-left: 3px solid #d16d77; border-radius: 5px; background: #f8ecee; }
-.obsidian-callout .callout-title { color: #cf6672; font-weight: 700; }
+.obsidian-callout { margin: 0 0 1.6em; padding: 1rem 1.35rem; border-left: 4px solid #C27B66; border-radius: 0 10px 10px 0; background: #F7ECE6; }
+.obsidian-callout .callout-title { color: #8F4531; font-weight: 700; }
 .obsidian-callout p { margin: .65rem 0 0; }
-.obsidian-content blockquote { margin: 1.7rem 0; padding: .5rem 1.3rem; border-left: 3px solid #d16d77; background: #faf7f2; }
-.table-wrap { max-width: 100%; overflow-x: auto; margin: 1.5rem 0 2.4rem; }
-.obsidian-content table { width: auto; min-width: 34rem; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
-.obsidian-content th, .obsidian-content td { border: 1px solid #dce1e7; padding: .42rem .75rem; text-align: left; }
-.obsidian-content th { color: #465064; background: #fafbfc; font-weight: 700; }
-.obsidian-content tbody tr:nth-child(odd) { background: #edf0f4; }
-.obsidian-content tbody tr:nth-child(even) { background: #f5f6f8; }
-.obsidian-content hr { border: 0; height: 1px; margin: 2.5rem 0; background: linear-gradient(90deg, transparent, #8C9A84, transparent); }
+.obsidian-content blockquote { margin: 0 0 1.6em; padding: .8rem 1.35rem; border-left: 4px solid #8C9A84; border-radius: 0 10px 10px 0; background: #F1F1EA; }
+.obsidian-content blockquote p { margin: 0; }
+.table-wrap { max-width: 100%; overflow-x: auto; margin: 0 0 2em; }
+.obsidian-content table { width: auto; min-width: 34rem; border-collapse: collapse; font-size: 1rem; line-height: 1.6; }
+.obsidian-content th, .obsidian-content td { border: 1px solid #DAD8CD; padding: .55rem .8rem; text-align: left; vertical-align: top; }
+.obsidian-content th { color: #2D3A31; background: #E7E9E0; font-weight: 700; }
+.obsidian-content tbody tr:nth-child(odd) { background: #FFFEF9; }
+.obsidian-content tbody tr:nth-child(even) { background: #F3F2EC; }
+.obsidian-content hr { border: 0; height: 1px; margin: 3em 0; background: linear-gradient(90deg, transparent, #8C9A84, transparent); }
 
 @media (max-width: 640px) {
-  .obsidian-image { width: 100%; }
-  .obsidian-content { font-size: 1rem; }
+  .reading, .obsidian-content { font-size: 1.09375rem; line-height: 1.85; }
+  .obsidian-content h2 { font-size: 1.5rem; }
+  .obsidian-content h3 { font-size: 1.25rem; }
   .obsidian-content table { min-width: 30rem; }
+}
+
+/* ─── 共用元件 ───────────────────────────────────────── */
+@layer components {
+  .chip {
+    display: inline-flex; align-items: center; gap: .4rem; max-width: 100%;
+    padding: .3rem .9rem; border-radius: 999px; border: 1px solid rgba(140,154,132,.45);
+    background: #FFFEF9; color: var(--color-text); font-size: .9375rem; line-height: 1.6;
+    overflow-wrap: anywhere; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .chip small { font-size: .8125rem; color: var(--color-muted); }
+  .chip:hover { border-color: #C27B66; background: #F7ECE6; }
+  .chip[aria-pressed="true"] { background: #2D3A31; border-color: #2D3A31; color: #F9F8F4; }
+  .chip[aria-pressed="true"] small { color: #D5DCCF; }
+
+  .side-title { font-family: var(--font-heading); font-size: 1.1875rem; font-weight: 700; color: #2D3A31; padding-bottom: .5rem; border-bottom: 2px solid #8C9A84; }
+  .side-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem .5rem; border-radius: 8px; transition: background-color .2s, color .2s; }
+  .side-row:hover { background: #F1ECE3; color: var(--color-link); }
+
+  .toc-link { display: block; padding: .3rem .75rem; border-left: 3px solid transparent; line-height: 1.65; transition: background-color .2s, color .2s, border-color .2s; }
+  .toc-link:hover { color: var(--color-link); background: #F1ECE3; }
+  .toc-link[aria-current="location"] { border-left-color: #C27B66; color: var(--color-link); background: #F7ECE6; font-weight: 700; }
+
+  .post-card { border: 1px solid rgba(140,154,132,.22); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .group:hover > .post-card, a.post-card:hover { transform: translateY(-3px); border-color: #C27B66; box-shadow: 0 14px 30px -16px rgba(45,58,49,.4); }
+}
+
+/* ─── 預覽用 A/B 切換（正式上線時不會出現） ─────────── */
+html[data-font="serif"] .reading, html[data-font="serif"] .obsidian-content { font-family: 'Source Serif 4', 'Noto Serif TC', serif; }
+@media (min-width: 1024px) {
+  html[data-side="left"] .post-layout { grid-template-columns: 18rem minmax(0, 40.5rem); }
+  html[data-side="left"] .post-layout > aside { order: -1; }
+}
+html[data-cards="list"] .card-grid { grid-template-columns: minmax(0, 1fr); max-width: 54rem; margin-inline: auto; }
+@media (min-width: 640px) {
+  html[data-cards="list"] .card-grid .post-card { flex-direction: row; }
+  html[data-cards="list"] .card-grid .post-cover { width: 15rem; height: auto; min-height: 12rem; flex-shrink: 0; }
 }
 
 ::selection {
@@ -160,7 +215,7 @@ body {
 
   /* Heading font */
   .font-heading {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-heading);
   }
 }
 
@@ -169,5 +224,5 @@ body {
   .animate-fade-in,
   .animate-slide-up,
   .animate-float { animation: none; }
-  .card-botanical { transition: none; }
+  .card-botanical, .post-card { transition: none; }
 }
