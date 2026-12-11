@@ -39,6 +39,7 @@ type FM = {
   excerpt?: string;
   category?: string;
   featured?: boolean;
+  slug?: string;
 };
 function parseFrontmatter(raw: string): { data: FM; content: string } {
   // 移除 BOM
@@ -78,6 +79,7 @@ function parseFrontmatter(raw: string): { data: FM; content: string } {
     else if (key === "excerpt") data.excerpt = val;
     else if (key === "category") data.category = val;
     else if (key === "featured") data.featured = val === "true";
+    else if (key === "slug") data.slug = val;
   }
   return { data, content };
 }
@@ -241,7 +243,8 @@ export function getPosts(): Post[] {
         const category = fm.category || categoryFromTags(tags);
         return {
           id: fn.replace(/\.md$/i, ""),
-          slug: toSlug(title, fn),
+          // frontmatter 有 slug（英文網址）就用，否則從標題／檔名產生
+          slug: (fm.slug && toSlug(fm.slug, "")) || toSlug(title, fn),
           title,
           excerpt,
           content: processedContent,
