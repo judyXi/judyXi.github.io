@@ -19,6 +19,8 @@ export interface Piece {
   title: string;
   url: string;
   read: boolean;
+  // 第二篇不是標「詩」時（例如「詞」）才有，頁面照這個標籤顯示
+  kind?: string;
 }
 
 export interface Entry {
@@ -43,13 +45,13 @@ export function getEntries(): Entry[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export function hasNotes(e: Entry): boolean {
-  return Boolean(e.summary || KINDS.some(({ key }) => e.notes[key]));
+// 沒寫標題就用「第 N 天」，不加「還沒寫」之類的預設字
+export function entryTitle(e: Entry): string {
+  return e.title || `第 ${e.day} 天`;
 }
 
-export function entryTitle(e: Entry): string {
-  if (e.title) return e.title;
-  return hasNotes(e) ? `第 ${e.day} 天` : `第 ${e.day} 天（還沒寫心得）`;
+export function pieceLabel(e: Entry, key: Kind, label: string): string {
+  return e.pieces[key]?.kind || label;
 }
 
 export function getStats(entries: Entry[]) {

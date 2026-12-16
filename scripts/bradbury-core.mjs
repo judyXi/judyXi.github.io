@@ -15,11 +15,16 @@ export const BLOCKLIST = path.join(ROOT, "..", VAULT, "scripts", "bradbury-block
 const HEADING = /^##\s.*Bradbury\s*閱讀挑戰/;
 // 節的結束：下一個任何層級標題，或分隔線
 const SECTION_END = /^(#{1,6}\s|(-{3,}|\*{3,}|_{3,})\s*$)/;
-const PIECE = /^[-*]\s+\[([ xX])\]\s*(短篇|詩|散文)[：:]\s*\[(.+?)\]\((https?:\/\/[^)\s]+)\)/;
-const LABEL = /^\*\*\s*(今天的標題|短篇|詩|散文|今日小結[^*]*?|標籤)\s*(?:[：:]\s*\*\*|\*\*\s*[：:])(.*)$/;
+// 第二篇是韻文：清單上標「詩」或「詞」（也預留曲、歌、賦），都放在 poem 這一格
+const VERSE = ["詩", "詞", "曲", "歌", "賦"];
+const PIECE = /^[-*]\s+\[([ xX])\]\s*(短篇|詩|詞|曲|歌|賦|散文)[：:]\s*\[(.+?)\]\((https?:\/\/[^)\s]+)\)/;
+const LABEL = /^\*\*\s*(今天的標題|短篇|詩|詞|曲|歌|賦|散文|今日小結[^*]*?|標籤)\s*(?:[：:]\s*\*\*|\*\*\s*[：:])(.*)$/;
+// 不認得的粗體欄名（例如之後新增的欄位）：結束上一欄，欄名本身不當成內容，也不輸出
+const OTHER_LABEL = /^\*\*[^*]{1,30}?(?:[：:]\s*\*\*|\*\*\s*[：:])/;
 // 欄位內容遇到這些就停：待辦、表格、程式區塊、callout、嵌入
 const FIELD_STOP = /^\s*([-*]\s+\[.\]|\||```|~~~|>\s*\[!|!\[\[)/;
-const KEYS = { 今天的標題: "title", 短篇: "story", 詩: "poem", 散文: "essay", 標籤: "tags" };
+const KEYS = { 今天的標題: "title", 短篇: "story", 散文: "essay", 標籤: "tags" };
+for (const k of VERSE) KEYS[k] = "poem";
 
 export function extractSection(text) {
   const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/);
@@ -48,6 +53,10 @@ export function parseSection({ heading, lines }) {
       raw[current] = [label[2]];
       continue;
     }
+    if (OTHER_LABEL.test(line)) {
+      current = null;
+      continue;
+    }
     const piece = line.match(PIECE);
     if (piece) {
       const [, mark, kind, name, url] = piece;
@@ -57,6 +66,8 @@ export function parseSection({ heading, lines }) {
         title: work ? work[2] : name,
         url,
         read: mark !== " ",
+        // 「詩」以外的韻文標籤記下來，頁面照原標籤顯示；「詩」不多寫，舊日子的輸出不變
+        ...(KEYS[kind] === "poem" && kind !== "詩" ? { kind } : {}),
       };
       current = null;
       continue;

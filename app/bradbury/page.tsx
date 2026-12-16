@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import BradburyList from "@/components/BradburyList";
-import { GOAL, KINDS, entryTitle, getEntries, getStats } from "@/lib/bradbury";
+import { GOAL, KINDS, entryTitle, getEntries, getStats, pieceLabel } from "@/lib/bradbury";
 
 export const metadata = {
   title: "閱讀挑戰 — Judy's Blog",
@@ -17,7 +17,7 @@ export default function BradburyPage() {
     title: entryTitle(e),
     works: KINDS.flatMap(({ key, label }) => {
       const p = e.pieces[key];
-      return p ? [`${label}｜${p.author}〈${p.title}〉`] : [];
+      return p ? [`${pieceLabel(e, key, label)}｜${p.author}〈${p.title}〉`] : [];
     }).join("　"),
     summary: e.summary,
     tags: e.tags,

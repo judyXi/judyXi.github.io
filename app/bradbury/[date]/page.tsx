@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { KINDS, entryTitle, getEntries, type Entry } from "@/lib/bradbury";
+import { KINDS, entryTitle, getEntries, pieceLabel, type Entry } from "@/lib/bradbury";
 
 interface Props {
   params: Promise<{ date: string }>;
@@ -55,6 +55,7 @@ export default async function BradburyDayPage({ params }: Props) {
   const entry = entries[idx];
   const older = entries[idx + 1];
   const newer = entries[idx - 1];
+  const written = KINDS.filter(({ key }) => entry.notes[key]?.trim());
 
   return (
     <article className="min-h-screen">
@@ -83,7 +84,7 @@ export default async function BradburyDayPage({ params }: Props) {
               if (!p) return null;
               return (
                 <li key={key} className="py-4 flex gap-4">
-                  <span className="shrink-0 w-10 text-base text-muted">{label}</span>
+                  <span className="shrink-0 w-10 text-base text-muted">{pieceLabel(entry, key, label)}</span>
                   <span className="min-w-0 flex-1 break-words">
                     <span className="block text-lg font-semibold text-[#2D3A31]">〈{p.title}〉</span>
                     <span className="block text-base text-text">{p.author}</span>
@@ -103,42 +104,43 @@ export default async function BradburyDayPage({ params }: Props) {
           </ul>
         </section>
 
-        <section>
-          <h2 className={heading}>三篇心得</h2>
-          <div className="space-y-10">
-            {KINDS.map(({ key, label }) => (
-              <div key={key}>
-                <h3 className="mb-4 rounded-r-lg border-l-4 border-[#8C9A84] bg-[#EDEEE6] px-4 py-2 text-xl font-bold leading-relaxed text-[#2D3A31] break-words">
-                  {label}
-                  {entry.pieces[key] && `｜〈${entry.pieces[key].title}〉`}
-                </h3>
-                {entry.notes[key] ? (
+        {/* 只放有寫的：沒寫的那篇心得、今日小結都不出現 */}
+        {written.length > 0 && (
+          <section>
+            <h2 className={heading}>三篇心得</h2>
+            <div className="space-y-10">
+              {written.map(({ key, label }) => (
+                <div key={key}>
+                  <h3 className="mb-4 rounded-r-lg border-l-4 border-[#8C9A84] bg-[#EDEEE6] px-4 py-2 text-xl font-bold leading-relaxed text-[#2D3A31] break-words">
+                    {pieceLabel(entry, key, label)}
+                    {entry.pieces[key] && `｜〈${entry.pieces[key].title}〉`}
+                  </h3>
                   <Paragraphs text={entry.notes[key]} />
-                ) : (
-                  <p className="text-base text-muted">還沒寫。</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <h2 className={heading}>今日小結</h2>
-          {entry.summary ? (
-            <Paragraphs text={entry.summary} />
-          ) : (
-            <p className="text-base text-muted">還沒寫。</p>
-          )}
-          {entry.tags.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-2">
-              {entry.tags.map((t) => (
-                <Link key={t} href={`/bradbury?tag=${encodeURIComponent(t)}`} className="chip">
-                  #{t}
-                </Link>
+                </div>
               ))}
             </div>
-          )}
-        </section>
+          </section>
+        )}
+
+        {(entry.summary || entry.tags.length > 0) && (
+          <section>
+            {entry.summary && (
+              <>
+                <h2 className={heading}>今日小結</h2>
+                <Paragraphs text={entry.summary} />
+              </>
+            )}
+            {entry.tags.length > 0 && (
+              <div className={`${entry.summary ? "mt-6 " : ""}flex flex-wrap gap-2`}>
+                {entry.tags.map((t) => (
+                  <Link key={t} href={`/bradbury?tag=${encodeURIComponent(t)}`} className="chip">
+                    #{t}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
 
         <nav aria-label="前後天" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {older && <DayLink entry={older} label="← 前一天" />}
