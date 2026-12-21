@@ -18,12 +18,16 @@
   <p id="name"></p>
 </main>
 <script>
-  // 只在 # 後面帶檔案路徑（瀏覽器不會把 # 後面傳給伺服器）。格式：open.html#f=<vault 內相對路徑，不含 .md>
+  // 只在 # 後面帶檔案路徑（瀏覽器不會把 # 後面傳給伺服器）。格式：open.html#v=<筆記庫名稱>&f=<筆記庫內相對路徑，不含 .md>
   var h = new URLSearchParams(location.hash.slice(1));
   var f = (h.get('f') || '').replace(/\\/g, '/').replace(/^\/+/, '');
+  var v = (h.get('v') || '').trim();
   var go = document.getElementById('go');
-  if (f) {
-    var url = 'obsidian://open?vault=' + encodeURIComponent(h.get('v') || '腦袋瓜瓜') + '&file=' + encodeURIComponent(f);
+  if (f && !v) {
+    go.style.display = 'none';
+    document.getElementById('name').textContent = '連結少了筆記庫名稱';
+  } else if (f) {
+    var url = 'obsidian://open?vault=' + encodeURIComponent(v) + '&file=' + encodeURIComponent(f);
     go.href = url;
     document.getElementById('name').textContent = f;
     location.replace(url);
