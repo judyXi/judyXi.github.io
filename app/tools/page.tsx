@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ToolCard from "@/components/ToolCard";
 import { pageMeta, toolsJsonLd } from "@/lib/seo";
-import { TOOLS, TOOLS_PATH, isNew, toolGroups } from "@/lib/tools";
+import { TOOLS_PATH, isNew, toolGroups } from "@/lib/tools";
 import { TEMPLATE_LINK } from "../ai-brief/template-link";
 
 const title = "免費工具";
