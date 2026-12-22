@@ -1,0 +1,122 @@
+/* 「手機變大字牌」專用樣式，全部 bs- 開頭 */
+
+/* ─── 牌面 ─────────────────────────────────────── */
+.bs-face { text-align: center; font-weight: 700; }
+.bs-face p { margin: 0; }
+.bs-line { display: block; white-space: pre; }
+.bs-line > span { display: inline-block; }
+.bs-note { font-weight: 500; opacity: .86; }
+
+/* ─── 舉牌（全螢幕） ───────────────────────────── */
+html.bs-open { overscroll-behavior: none; scrollbar-width: none; background: var(--bs-edge); }
+html.bs-open::-webkit-scrollbar { display: none; }
+html.bs-open body { background: var(--bs-edge) !important; }
+
+.bs-view, .bs-boot {
+  position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: max(100lvh, 100%); z-index: 100; overflow: hidden;
+  outline: none !important; border-radius: 0 !important; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation;
+}
+/* 牌子的顏色就是內容：瀏覽器的「自動深色」不能把黃底改成咖啡色、白底改成黑底 */
+.bs-view, .bs-boot, .bs-page { color-scheme: only light; }
+.bs-view { animation: bs-rise .2s ease-out; }
+@keyframes bs-rise { from { opacity: .2; transform: scale(.94); } }
+
+.bs-stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; cursor: pointer; }
+.bs-center { position: absolute; inset: 0; display: grid; align-content: center; justify-content: stretch; overflow: hidden; }
+.bs-roll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+/* 字躺著的時候，手指要左右滑才是「往下看」 */
+.bs-roll[data-turned] { touch-action: pan-x; }
+.bs-block { transform-origin: 50% 50%; }
+.bs-block[data-glide] { transition: transform .28s ease; }
+
+.bs-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: .5rem .75rem .8rem; cursor: default;
+  transition: opacity .25s, transform .25s, visibility 0s; color: inherit;
+}
+.bs-view[data-bar="off"] .bs-bar { opacity: 0; transform: translateY(12px); visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
+.bs-status { margin: 0 0 .5rem; text-align: center; font-size: .875rem; line-height: 1.5; font-weight: 500; }
+.bs-status span, .bs-status b, .bs-status a { display: inline-block; }
+.bs-status b { font-weight: 700; }
+.bs-status a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; padding: .2rem 0; }
+.bs-buttons { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; }
+.bs-buttons button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 3rem; padding: .4rem 1.05rem; white-space: nowrap;
+  border-radius: 999px; border: 2px solid currentColor; background: transparent; color: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.bs-buttons button:first-child { background: #1B1B19; border-color: #1B1B19; color: #fff; }
+.bs-view[data-style="k"] .bs-buttons button:first-child { background: #FFE14D; border-color: #FFE14D; color: #141413; }
+.bs-buttons button:active { transform: scale(.96); }
+.bs-buttons button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 999px; }
+.bs-bar[data-wide] { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem 1rem .6rem; }
+.bs-bar[data-wide] .bs-status { margin: 0; text-align: left; }
+.bs-bar[data-wide] .bs-buttons { flex-wrap: nowrap; }
+
+/* 程式還沒載完，先把字擺出來；React 接手後會換成算好的版本 */
+.bs-boot { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-weight: 700; padding: 0 4vw; }
+.bs-boot.on { display: flex; }
+.bs-boot p { margin: 0; white-space: pre-wrap; line-height: 1.2; overflow-wrap: anywhere; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+.bs-boot p + p { font-size: 1.25rem; font-weight: 500; margin-top: .8em; }
+
+/* ─── 編輯頁 ───────────────────────────────────── */
+.bs-held { position: relative; padding-top: 27.2%; }
+.bs-held > svg { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+.bs-held > svg:last-child { pointer-events: none; }
+.bs-card { position: relative; height: 10.75rem; border-radius: 1.1rem; overflow: hidden; transition: background-color .2s; }
+.bs-card-in { position: absolute; inset: 1.1rem .9rem .8rem; display: grid; align-content: center; }
+.bs-hint { text-align: center; font-weight: 700; font-size: clamp(3.4rem, 19vw, 5rem); line-height: 1.2; opacity: .42; }
+.bs-eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: bs-blink 4.6s infinite; }
+@keyframes bs-blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.08); } }
+
+.bs-input {
+  display: block; width: 100%; min-height: 4.1rem; max-height: 10.5rem; field-sizing: content; resize: none; padding: .55rem .9rem;
+  border: 3px solid #FFFEF9; border-radius: .9rem; background: #FFFEF9; color: #1B1B19; font-size: 1.125rem; line-height: 1.5; font-weight: 500;
+}
+.bs-input::placeholder { color: #6E7468; }
+.bs-input:focus { outline: none; border-color: #FFD53D; }
+.bs-input-note { min-height: 0; padding-block: .4rem; font-size: 1rem; }
+
+.bs-swatches { display: flex; gap: min(.75rem, 2.4vw); }
+.bs-swatch { position: relative; width: min(2.75rem, 12.3vw); aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(255,254,249,.75); cursor: pointer; display: grid; place-items: center; font-weight: 700; font-size: 1.0625rem; line-height: 1; }
+.bs-swatch:has(input:checked) { box-shadow: 0 0 0 3px #2F674B, 0 0 0 6px #FFFEF9; }
+.bs-swatch:has(input:focus-visible) { outline: 3px solid #FFD53D; outline-offset: 7px; border-radius: 50%; }
+.bs-swatch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+
+.bs-mini { display: grid; place-items: center; width: 100%; min-height: 5.6rem; padding: .7rem .8rem; border-radius: 1rem; font-weight: 700; font-size: 1.3125rem; line-height: 1.3; text-align: center; cursor: pointer; transition: transform .15s; box-shadow: 0 2px 0 rgba(45,58,49,.18); }
+.bs-mini > span { display: block; }
+.bs-mini, .bs-row-big { text-wrap: balance; }
+.bs-part { display: inline-block; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bs-mini:active { transform: scale(.97); }
+@media (hover: hover) { .bs-mini:hover { transform: rotate(-1.2deg) scale(1.02); } }
+
+.bs-row { display: flex; align-items: center; gap: .9rem; width: 100%; padding: .8rem .2rem; text-align: left; cursor: pointer; }
+.bs-row-big:lang(ja) { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", "Noto Sans TC", sans-serif; }
+.bs-row-big:lang(ko) { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Noto Sans TC", sans-serif; }
+@media (hover: hover) { .bs-row:hover .bs-row-big { color: #9E4F39; } }
+
+@media (min-width: 1024px) {
+  .bs-card { height: 17rem; border-radius: 1.6rem; }
+  .bs-card-in { inset: 1.9rem 1.5rem 1.2rem; }
+  .bs-hint { font-size: 7rem; }
+}
+/* 手機橫著拿：左邊打字、右邊預覽，不用捲就能舉牌 */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) and (max-width: 1023px) {
+  .bs-hero { max-width: 60rem; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 1.5rem; }
+  .bs-hero-top { grid-area: 1 / 1; }
+  .bs-hero-top h1 { font-size: 1.5rem; }
+  .bs-hero-top p { display: none; }
+  .bs-hero-form { grid-area: 2 / 1; margin-top: .4rem; }
+  .bs-hero-card { grid-area: 1 / 2 / span 2; }
+  .bs-card { height: 9rem; }
+  .bs-hint { font-size: 3.6rem; }
+}
+/* 高對比模式會把顏色全拿掉，但牌子的顏色是使用者選的內容，要留著 */
+@media (forced-colors: active) {
+  .bs-view, .bs-card, .bs-swatch, .bs-mini { forced-color-adjust: none; }
+  .bs-swatch:has(input:checked) { box-shadow: 0 0 0 3px #000, 0 0 0 6px #fff; }
+  .bs-page button { border: 2px solid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bs-view, .bs-eyes { animation: none; }
+  .bs-block[data-glide], .bs-bar, .bs-mini { transition: none; }
+}

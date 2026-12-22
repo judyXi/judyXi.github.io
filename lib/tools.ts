@@ -28,6 +28,18 @@ export const TOOLS_PATH = "/tools";
 export const TOOLS: Tool[] = [
   {
     added: "2026-12-23",
+    href: "/big-sign",
+    name: "手機變大字牌",
+    tag: "免費工具",
+    help: "打幾個字，整支手機就是一塊牌子。",
+    intro: "接機、請司機看地址、不方便開口時，舉起來就好。日韓英旅行句也有。",
+    size: "打幾個字",
+    time: "約 10 秒",
+    cta: "做一張牌",
+    image: { src: "/images/big-sign/share.png", alt: "戴眼鏡的女生和布偶貓一起舉著黃色大牌子，上面寫著「手機變大字牌」" },
+  },
+  {
+    added: "2026-12-23",
     href: "/power-bank",
     name: "行動電源能不能上飛機？",
     tag: "免費工具",
