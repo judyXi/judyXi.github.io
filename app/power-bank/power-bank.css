@@ -1,0 +1,182 @@
+/* 「行動電源能不能上飛機？」：整個表單就是行動電源的背面，數字填在外殼上真的會印的位置 */
+.pb {
+  --pb-sky: #D8E6ED; --pb-ink: #1E2B3A; --pb-bank: #2B3D56; --pb-bank-dark: #223147; --pb-plate: #F6F8F7;
+  --pb-line: #C3CFD6; --pb-muted: #4E5E70; --pb-go: #1F7A4D; --pb-ask: #FFC93F; --pb-no: #C4361F;
+  background: var(--pb-sky); color: var(--pb-ink);
+}
+.pb :focus-visible, .pb-rules :focus-visible { outline: 3px solid #0B66C3; outline-offset: 2px; }
+
+/* ── 行動電源 ───────────────────────────── */
+.pb-bank { position: relative; border-radius: 30px; background: var(--pb-bank); padding: 0 12px 14px; }
+.pb-top { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px; }
+.pb-leds { display: flex; gap: 8px; }
+.pb-leds i { width: 10px; height: 10px; border-radius: 50%; background: #52657F; transition: background-color .2s, box-shadow .2s; }
+.pb-leds i[data-on="true"] { background: #8FF0C0; box-shadow: 0 0 0 4px rgba(143,240,192,.2); }
+.pb-ports { display: flex; align-items: center; gap: 10px; }
+.pb-ports i { height: 9px; border-radius: 99px; background: var(--pb-bank-dark); box-shadow: inset 0 0 0 2px #52657F; width: 28px; }
+.pb-ports i:last-child { width: 34px; height: 14px; border-radius: 3px; }
+/* 貓的插圖下面 27.6% 是垂下來的前腳，搭在行動電源上 */
+.pb-cat { position: absolute; right: 18px; bottom: 100%; width: 118px; transform: translateY(27.6%); pointer-events: none; }
+
+.pb-plate { border-radius: 20px; background: var(--pb-plate); padding: 12px 14px 14px; }
+.pb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: #DCE4E8; }
+.pb-tab { display: block; position: relative; }
+.pb-tab span {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 11px; padding: 4px 8px;
+  font-weight: 700; font-size: 1rem; line-height: 1.3; text-align: center; cursor: pointer; color: var(--pb-muted);
+}
+.pb-tab input:checked + span { background: #fff; color: var(--pb-ink); box-shadow: 0 1px 3px rgba(30,43,58,.18); }
+.pb-tab input:focus-visible + span, .pb-chip input:focus-visible + span { outline: 3px solid #0B66C3; outline-offset: 2px; }
+
+/* 手機太窄或字放大時，標題自己站一行，數字才看得完整 */
+.pb-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pb-entry { flex: 1 1 11rem; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.pb-entry .pb-input { flex: 1 1 6rem; }
+.pb-field label { flex: 0 0 5.2em; font-weight: 700; font-size: 1rem; line-height: 1.35; }
+.pb-field .pb-unit { flex: 0 0 3.1rem; font-weight: 700; font-size: 1.25rem; }
+.pb-input {
+  width: 100%; min-width: 0; height: 56px; border-radius: 12px; border: 2px solid var(--pb-ink); background: #fff; padding: 0 14px;
+  font-size: 1.75rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--pb-ink); text-overflow: ellipsis;
+}
+.pb-input::placeholder { color: #9AA8B3; font-weight: 500; }
+.pb-input[aria-invalid="true"] { border-color: var(--pb-no); background: #FFF4F1; }
+.pb-input:disabled { background: #E6ECEF; border-color: var(--pb-line); color: #8795A1; }
+.pb-err { font-size: .9375rem; line-height: 1.55; color: #A32A16; font-weight: 500; }
+
+/* 外殼印字的樣子：哪一行要抄、哪一行不要 */
+.pb-spec { border-radius: 14px; background: var(--pb-bank); color: #fff; padding: 11px 13px 12px; }
+.pb-spec figcaption { font-size: .9375rem; font-weight: 700; line-height: 1.45; }
+.pb-spec ul { margin-top: 7px; display: grid; gap: 4px; }
+.pb-spec li { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 9px; border-radius: 9px; padding: 5px 9px; font-size: .9375rem; line-height: 1.45; color: #D5DFE8; }
+.pb-spec li > span:last-child { grid-column: 2; }
+.pb-spec svg { width: 20px; height: 20px; color: #FF9C86; stroke-width: 3; }
+.pb-spec li[data-pick="true"] { background: #fff; color: var(--pb-ink); font-weight: 700; }
+.pb-spec li[data-pick="true"] svg { color: var(--pb-go); }
+.pb-spec b { border-radius: 6px; background: var(--pb-ask); padding: 1px 6px; }
+
+/* 電量條：100 和 160 兩條線 */
+.pb-gauge { margin: 14px 6px 0; color: #fff; }
+.pb-bar { position: relative; height: 14px; border-radius: 99px; background: linear-gradient(90deg, #4FBF87 0 50%, var(--pb-ask) 50% 80%, #EF6A50 80%); }
+.pb-bar i { position: absolute; top: -5px; width: 8px; height: 24px; margin-left: -4px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 3px var(--pb-bank); transition: left .35s cubic-bezier(.2,.8,.2,1); }
+.pb-ticks { position: relative; height: 22px; font-size: min(.8125rem, 3.4vw); font-weight: 500; line-height: 22px; color: #D5DFE8; }
+.pb-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+
+/* ── 題目 ───────────────────────────────── */
+.pb-q { font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+.pb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pb-chip { position: relative; display: block; }
+.pb-chip input, .pb-tab input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pb-chip span {
+  display: flex; align-items: center; min-height: 44px; padding: 7px 15px; border-radius: 12px; background: #fff; color: var(--pb-ink);
+  font-size: 1rem; font-weight: 500; line-height: 1.4; transition: background-color .15s;
+}
+.pb-chip input:checked + span { background: var(--pb-ink); color: #fff; font-weight: 700; }
+@media (hover: hover) { .pb-chip input:not(:checked):hover + span { background: #EEF5F9; } }
+.pb-rows .pb-chip { width: 100%; }
+.pb-more { min-height: 44px; padding: 7px 12px; font-size: 1rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.pb-step { display: inline-flex; align-items: center; border-radius: 12px; background: #fff; overflow: hidden; }
+.pb-step button { width: 44px; height: 44px; font-size: 1.375rem; font-weight: 700; line-height: 1; }
+.pb-step button:disabled { color: #A9B4BD; }
+@media (hover: hover) { .pb-step button:not(:disabled):hover { background: #EEF5F9; } }
+.pb-step output { min-width: 2.2em; text-align: center; font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+
+/* ── 結論 ───────────────────────────────── */
+.pb-result { border-radius: 26px; overflow: hidden; background: #fff; }
+.pb-verdict { position: relative; padding: 18px 20px 20px; transition: background-color .2s; }
+.pb-verdict[data-level="wait"] { background: #44576F; color: #fff; }
+.pb-verdict[data-level="can"] { background: var(--pb-go); color: #fff; }
+.pb-verdict[data-level="ask"] { background: var(--pb-ask); color: var(--pb-ink); }
+.pb-verdict[data-level="no"] { background: var(--pb-no); color: #fff; }
+.pb-verdict h2 { display: flex; align-items: center; gap: .28em; font-size: clamp(1.75rem, 9.2vw, 2.25rem); font-weight: 700; line-height: 1.25; }
+.pb-verdict h2 svg { width: .95em; height: .95em; flex: none; }
+.pb-pop { animation: pb-pop .28s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes pb-pop { from { transform: scale(.94); } to { transform: none; } }
+
+.pb-reasons { display: grid; gap: 12px; }
+.pb-reasons li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
+.pb-reasons li > i { width: 24px; height: 24px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.pb-reasons li > i svg { width: 14px; height: 14px; }
+.pb-reasons li[data-tone="ok"] > i { background: var(--pb-go); }
+.pb-reasons li[data-tone="warn"] > i { background: var(--pb-ask); color: var(--pb-ink); }
+.pb-reasons li[data-tone="stop"] > i { background: var(--pb-no); }
+.pb-src { display: inline-flex; align-items: center; min-height: 28px; margin-right: 12px; font-size: .9375rem; color: #1B5A93; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+.pb-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.pb-four li { font-size: .875rem; font-weight: 500; line-height: 1.4; text-wrap: balance; }
+.pb-four svg { width: 38px; height: 38px; margin: 0 auto 4px; }
+
+.pb-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; padding: 10px 18px; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.pb-btn-dark { background: var(--pb-ink); color: #fff; }
+.pb-btn-line { box-shadow: inset 0 0 0 2px var(--pb-ink); }
+@media (hover: hover) { .pb-btn-dark:hover { background: #35506F; } .pb-btn-line:hover { background: #EEF5F9; } }
+
+/* 手機：結論還在畫面外時，先在底下露一條 */
+.pb-mini {
+  position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; width: 100%; min-height: 50px; align-items: center; gap: 10px; text-align: left;
+  padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); font-weight: 700; line-height: 1.35; animation: pb-up .22s ease-out;
+}
+.pb-mini svg { width: 1.375rem; height: 1.375rem; flex: none; }
+.pb-mini[data-level="wait"] { background: #44576F; color: #fff; }
+.pb-mini[data-level="can"] { background: var(--pb-go); color: #fff; }
+.pb-mini[data-level="ask"] { background: var(--pb-ask); color: var(--pb-ink); }
+.pb-mini[data-level="no"] { background: var(--pb-no); color: #fff; }
+@keyframes pb-up { from { transform: translateY(100%); } to { transform: none; } }
+
+/* 說明文字留出貓的位置，不要被耳朵蓋到 */
+@media (max-width: 639px) { .pb .pb-sub { max-width: min(13.5em, calc(100% - 138px)); } }
+@media (max-width: 359px) {
+  .pb .pb-sub { max-width: calc(100% - 100px); }
+  .pb-cat { width: 86px; right: 12px; }
+}
+/* Windows 高對比模式會拿掉底色，選到的要另外畫框 */
+@media (forced-colors: active) {
+  .pb-chip input:checked + span, .pb-tab input:checked + span { outline: 3px solid Highlight; outline-offset: -3px; }
+  .pb-chip span, .pb-tab span, .pb-step, .pb-btn, .pb-result, .pb-mini { border: 1px solid; }
+  .pb-bar, .pb-leds i, .pb-bar i { forced-color-adjust: none; }
+}
+
+@media (min-width: 640px) {
+  .pb-bank { padding: 0 18px 20px; border-radius: 36px; }
+  .pb-top { height: 54px; padding: 0 14px; }
+  .pb-plate { padding: 16px 20px 20px; border-radius: 24px; }
+  .pb-cat { width: 138px; right: 30px; }
+  .pb-input { height: 64px; font-size: 2.125rem; }
+  .pb-field label { flex-basis: 6em; }
+  .pb-verdict { padding: 24px 28px 26px; }
+  .pb-verdict h2 { font-size: 2.75rem; }
+}
+/* 手機橫放很矮，先讓出位置給要填的那格 */
+@media (max-height: 480px) and (max-width: 1023px) {
+  .pb { padding-top: 4px; }
+  .pb h1 { font-size: 1.5rem; margin-top: 0; }
+  .pb-sub { font-size: 1rem; margin: 0 0 10px; max-width: none; }
+  .pb-cat { width: 84px; }
+  .pb-top { height: 30px; }
+  .pb-input { height: 52px; font-size: 1.75rem; }
+}
+@media (min-width: 1024px) { .pb-mini { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pb-pop, .pb-mini { animation: none; } .pb-bar i, .pb-leds i, .pb-verdict { transition: none; } }
+
+/* ── 規定 ───────────────────────────────── */
+.pb-rules { color: var(--color-fg); }
+.pb-rules h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.4; }
+.pb-rules h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+.pb-state { display: inline-block; border-radius: 8px; padding: 2px 10px; font-size: .9375rem; font-weight: 700; line-height: 1.6; }
+.pb-state[data-state="已經在用"] { background: #1F7A4D; color: #fff; }
+.pb-state[data-state="元旦生效"] { background: #FFC93F; color: #1E2B3A; }
+.pb-state[data-state="還只是草案"] { background: #DDE4E8; color: #1E2B3A; }
+.pb-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.6; }
+.pb-table th, .pb-table td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-top: 1px solid #D5DAD2; }
+.pb-table thead th { border-top: 0; font-size: .9375rem; font-weight: 500; color: var(--color-muted); padding-top: 0; }
+.pb-table tbody th { font-weight: 700; white-space: nowrap; }
+@media (max-width: 639px) {
+  .pb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pb-table, .pb-table tbody, .pb-table tr, .pb-table th, .pb-table td { display: block; }
+  .pb-table tr { border-top: 1px solid #D5DAD2; padding: 10px 0; }
+  .pb-table th, .pb-table td { border: 0; padding: 0; }
+}
+.pb-fold > summary { cursor: pointer; list-style: none; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 1.125rem; font-weight: 700; }
+.pb-fold > summary::-webkit-details-marker { display: none; }
+.pb-fold > summary svg { flex: none; transition: transform .2s; }
+.pb-fold[open] > summary svg { transform: rotate(180deg); }

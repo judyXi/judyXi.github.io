@@ -28,6 +28,18 @@ export const TOOLS_PATH = "/tools";
 export const TOOLS: Tool[] = [
   {
     added: "2026-12-23",
+    href: "/power-bank",
+    name: "行動電源能不能上飛機？",
+    tag: "免費工具",
+    help: "照外殼填一兩格，就知道能不能帶。",
+    intro: "照外殼填一兩格，就知道可以帶、要先問，還是不能帶。元旦前後的規定都附官方原文。",
+    size: "填一兩格",
+    time: "約 30 秒",
+    cta: "查我的行動電源",
+    image: { src: "/images/power-bank/share.png", alt: "行動電源背面印著 20000mAh 3.7V 和輸出 5V，要看的是 3.7V 那一組" },
+  },
+  {
+    added: "2026-12-23",
     topics: ["資安與隱私"],
     href: "/id-watermark",
     name: "證件影本用途浮水印",
