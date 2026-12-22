@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import BriefBuilder from "./BriefBuilder";
 
 const description =
@@ -72,6 +74,13 @@ export default function AiBriefPage() {
               </p>
             </div>
           </div>
+
+          <p className="mt-5 text-base leading-relaxed text-text">
+            你平常怎麼交代？{" "}
+            <Link href="/ai-oops" className="inline-flex items-center gap-2 py-1 font-medium text-link">
+              先玩約 1 分鐘的小測驗，看自己常漏哪一句 <ArrowRight size={14} className="shrink-0" aria-hidden="true" />
+            </Link>
+          </p>
 
           <ol className="mt-8 hidden max-w-4xl gap-4 sm:grid sm:grid-cols-3">
             {steps.map((s, i) => (

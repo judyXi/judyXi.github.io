@@ -7,6 +7,15 @@ import { TEMPLATE_LINK } from "./ai-brief/template-link";
 
 const offers = [
   {
+    href: "/ai-oops",
+    tag: "小測驗",
+    title: "你的 AI 員工有多容易翻車？",
+    body: "交代 5 件辦公室小事，看它交回什麼。玩完有一張能存的翻車報告。",
+    cta: "玩一輪",
+    note: "約 1 分鐘",
+    external: false,
+  },
+  {
     href: "/ai-brief",
     tag: "免費工具",
     title: "AI 派工單產生器",
@@ -78,6 +87,12 @@ export default async function HomePage() {
             >
               免費工具：AI 派工單產生器 <ArrowRight size={14} />
             </Link>
+            <Link
+              href="/ai-oops"
+              className="lg:hidden flex w-fit items-center gap-2 py-2 text-base font-medium text-link"
+            >
+              小測驗：你的 AI 員工有多容易翻車？ <ArrowRight size={14} />
+            </Link>
           </div>
           <Image
             src="/images/blog-about-avatar.webp"
@@ -137,9 +152,9 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ─── 免費工具・範本 ───────────────────────────── */}
-      <section aria-label="免費工具與範本" className="pb-12 lg:pb-16">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8">
+      {/* ─── 小測驗・免費工具・範本 ───────────────────────────── */}
+      <section aria-label="小測驗、免費工具與範本" className="pb-12 lg:pb-16">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
           {offers.map(({ href, tag, title, body, cta, note, external }) => (
             <Link
               key={href}

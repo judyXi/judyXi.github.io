@@ -1,0 +1,44 @@
+/* 結果卡和分享縮圖。只給 scripts/ai-oops-cards.mjs 做圖用。 */
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; font-family: "Noto Sans TC", sans-serif; color: #1B1B19; -webkit-font-smoothing: antialiased; }
+small { font-weight: 700; }
+
+.rc, .og { background: linear-gradient(165deg, #FF8F6B 0%, #FFB061 52%, #FFD35C 100%); overflow: hidden; line-break: strict; }
+.rc { width: 1080px; height: 1440px; padding: 48px 56px 38px; display: flex; flex-direction: column; }
+
+.rc-head { position: relative; height: 262px; }
+.rc-kind { display: inline-block; background: #1B1B19; color: #fff; font-size: 32px; font-weight: 700; padding: 8px 26px; border-radius: 99px; letter-spacing: .06em; }
+.rc-name { font-size: 108px; font-weight: 900; line-height: 1.12; margin: 12px 0 0 -.5em; white-space: nowrap; letter-spacing: -.01em; }
+.rc-name small { display: block; font-size: 50px; font-weight: 900; line-height: 1.2; padding-left: 54px; }
+.rc-name-2 { font-size: 88px; line-height: 1.12; }
+.rc-name-2 i { display: inline-block; width: 1em; }
+.rc-name-2 small { display: inline; padding-left: 0; margin-left: -.2em; }
+.rc-mascot { position: absolute; right: -34px; top: -26px; width: 318px; height: 365px; }
+
+.rc-tag { font-size: 40px; font-weight: 700; line-height: 1.4; margin: 10px 0 18px; }
+
+.rc-story { position: relative; flex: 1; min-height: 0; background: #FFFEF9; border: 6px solid #1B1B19; border-radius: 40px; padding: 24px 32px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.rc-me { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+.rc-me small { font-size: 30px; color: #5F6660; }
+.rc-me span { background: #A8E27A; border: 4px solid #1B1B19; border-radius: 30px 30px 6px 30px; padding: 10px 28px; font-size: 40px; font-weight: 700; line-height: 1.35; }
+.rc-it { display: flex; align-items: center; gap: 14px; }
+.rc-it span { background: #fff; border: 4px solid #1B1B19; border-radius: 30px 30px 30px 6px; padding: 10px 28px; font-size: 40px; font-weight: 700; line-height: 1.35; }
+.rc-face { width: 74px; height: 90px; margin: -10px 0; }
+.rc-it small { margin-left: auto; font-size: 30px; color: #5F6660; }
+/* 字級由做圖程式調到剛好放滿（30～52px） */
+.rc-hand { font-size: 34px; padding-left: 88px; }
+.rc-punch { font-size: 44px; font-weight: 900; line-height: 1.4; text-align: center; text-wrap: balance; }
+
+.rc-next { margin-top: 22px; background: #2D3A31; color: #FFFEF9; border-radius: 32px; padding: 22px 36px 26px; }
+.rc-next small { display: block; font-size: 32px; color: #FFD35C; margin-bottom: 4px; }
+.rc-next p { font-size: 46px; font-weight: 700; line-height: 1.38; text-wrap: balance; }
+
+.rc-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: 20px; font-size: 32px; font-weight: 700; white-space: nowrap; }
+.rc-foot b { font-weight: 900; }
+
+.og { width: 1200px; height: 630px; display: flex; align-items: center; gap: 40px; padding: 48px 56px; }
+.og-left { position: relative; width: 560px; height: 582px; margin-bottom: -48px; padding-top: 0; overflow: hidden; flex: none; }
+.og h1 { font-size: 82px; font-weight: 900; line-height: 1.24; white-space: nowrap; }
+.og-left > p { font-size: 32px; font-weight: 700; margin-top: 12px; white-space: nowrap; }
+.og-mascot { position: absolute; left: 120px; bottom: -72px; width: 292px; height: 335px; }
+.og-right { flex: 1; font-size: 30px; display: grid; gap: 20px; }
