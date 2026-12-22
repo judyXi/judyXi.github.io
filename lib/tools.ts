@@ -41,6 +41,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/offering-cat",
+    name: "神明還沒吃完",
+    tag: "小遊戲",
+    help: "阿嬤在拜拜，你是那隻想偷吃雞的貓。",
+    intro: "按住伸手，放開裝成招財貓。阿嬤睜眼時，手千萬不要動。",
+    size: "11 種結局",
+    time: "約 1 分鐘",
+    cta: "伸手",
+    image: { src: "/images/offering-cat/share.png", alt: "阿嬤睜大眼睛，看著一隻手上拿著魚的招財貓" },
+  },
+  {
+    added: "2026-12-23",
     href: "/cat-can",
     name: "四隻貓分罐頭",
     tag: "小遊戲",
