@@ -78,6 +78,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/baibai",
+    name: "過年拜拜小抄",
+    tag: "免費工具",
+    help: "點哪一天，就知道幾點拜、擺什麼。",
+    intro: "送神到天公生，點一天就知道幾點拜、桌上擺什麼、各幾份。買到一樣勾一樣，還能印。",
+    size: "6 個日子",
+    time: "約 1 分鐘",
+    cta: "看哪天要拜",
+    image: { src: "/images/baibai/share.png", alt: "過年拜拜小抄：除夕 2/5 要準備 3 桌，桌上擺好供品，布偶貓趴在日曆上看" },
+  },
+  {
+    added: "2026-12-23",
     href: "/cat-sitter",
     name: "貓保母交接單",
     tag: "免費工具",
