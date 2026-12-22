@@ -1,4 +1,5 @@
 import React from "react";
+import EagerImg from "@/components/EagerImg";
 import { articleImage } from "@/lib/images";
 
 /** 站內連結留在同一個分頁；外面的才開新分頁 */
@@ -59,8 +60,9 @@ export default function MarkdownContent({ content }: { content: string }) {
     if (image) {
       // 第一張多半在第一個畫面裡，馬上載；後面的捲到附近才載
       const first = imageCount++ === 0;
+      const pic = { ...articleImage(image[1]), sizes: "(max-width: 760px) 100vw, 648px", alt: altText(image[2]), decoding: "async" } as const;
       // eslint-disable-next-line @next/next/no-img-element
-      blocks.push(<figure key={i} className="obsidian-image"><img {...articleImage(image[1])} sizes="(max-width: 760px) 100vw, 648px" alt={altText(image[2])} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} decoding="async" /></figure>);
+      blocks.push(<figure key={i} className="obsidian-image">{first ? <EagerImg {...pic} fetchPriority="high" /> : <img {...pic} alt={pic.alt} loading="lazy" />}</figure>);
       i++; continue;
     }
 

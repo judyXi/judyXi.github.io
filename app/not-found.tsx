@@ -12,7 +12,8 @@ export default function NotFound() {
       <h1 className="mt-6 font-heading text-3xl font-bold leading-[1.4] text-[#2D3A31]">找不到這一頁</h1>
       <p className="mt-2 text-lg leading-[1.8] text-text">網址可能少了幾個字。從這裡繼續逛吧。</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link href={TOOLS_PATH} className={`${link} bg-[#2D3A31] text-[#F9F8F4] hover:bg-[#9E4F39]`}>逛免費工具</Link>
+        <Link href="/" className={`${link} bg-[#2D3A31] text-[#F9F8F4] hover:bg-[#9E4F39]`}>回首頁</Link>
+        <Link href={TOOLS_PATH} className={`${link} border border-[#2D3A31]/25 text-[#2D3A31] hover:text-link`}>逛免費工具</Link>
         <Link href="/blog" className={`${link} border border-[#2D3A31]/25 text-[#2D3A31] hover:text-link`}>看文章</Link>
       </div>
     </div>

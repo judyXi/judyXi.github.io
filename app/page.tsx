@@ -62,12 +62,12 @@ export default function HomePage() {
           </div>
           <div className="max-w-[38rem]">
             <p className="mb-2 hidden text-lg text-text md:block">嗨，我是 Judy，養了四隻貓。</p>
-            <h1 className="font-heading text-[1.875rem] font-bold leading-[1.45] text-[#2D3A31] sm:text-[2.5rem] lg:text-[3rem]">
-              <span className="block">打開就能用的<span className="text-link">小工具</span>，</span>
-              <span className="block">還有 AI 實測和讀書筆記</span>
+            <h1 className="font-heading text-[clamp(1.5rem,8vw,1.875rem)] font-bold leading-[1.45] text-[#2D3A31] sm:text-[2.5rem] lg:text-[3rem]">
+              <span className="block">一個人帶<span className="text-link">一群 AI</span> 做事，</span>
+              <span className="block">邊做邊記</span>
             </h1>
             <p className="mt-3 max-w-[34rem] text-[1.0625rem] leading-[1.85] text-text sm:text-lg">
-              工具免費、不用登入。文章是我的閱讀心得、工具實測和工作流筆記，希望你能找到可以直接拿去用的東西。
+              做出來的小工具都放在這裡，打開就能用，免費、不用登入。文章是我的 AI 實測、工作流筆記和閱讀心得。
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href={TOOLS_PATH} className="btn-botanical inline-flex min-h-12 items-center gap-2 rounded-full bg-[#2D3A31] px-6 text-base font-medium text-[#F9F8F4] hover:bg-[#9E4F39]">

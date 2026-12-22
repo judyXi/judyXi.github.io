@@ -15,7 +15,7 @@ export default function Footer() {
               Judy&apos;s Blog
             </span>
             <p className="text-[#F9F8F4]/80 leading-loose text-base mb-6">
-              用文字記錄生活中每一個值得被留下的瞬間。在閱讀與書寫之間，找到屬於自己的節奏。
+              一個人帶一群 AI 做事，邊做邊記。有免費小工具、AI 實測，也有讀書筆記。
             </p>
             {/* Social */}
             <div className="flex gap-3">
