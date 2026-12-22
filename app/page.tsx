@@ -95,8 +95,8 @@ export default async function HomePage() {
             </Link>
           </div>
           <Image
-            src="/images/blog-about-avatar.webp"
-            alt="Judy 的長草火柴人頭像"
+            src="/images/blog-avatar-cat.webp"
+            alt="戴圓框眼鏡的女生抱著布偶貓的插畫"
             width={288}
             height={288}
             priority
