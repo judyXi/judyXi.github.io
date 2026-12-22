@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, Check, Copy, PencilLine, Plus, RotateCcw, X } from "lucide-react";
 import {
@@ -25,7 +24,6 @@ import {
 } from "./brief";
 import { TEMPLATE_LINK } from "./template-link";
 
-type Props = { story: { href: string; title: string } | null };
 type CopyState = "idle" | "done" | "fail";
 
 const inputCls =
@@ -112,7 +110,7 @@ function Step({
   );
 }
 
-export default function BriefBuilder({ story }: Props) {
+export default function BriefBuilder() {
   const [form, setForm] = useState<BriefForm>(emptyForm);
   const [editing, setEditing] = useState(false);
   const [edited, setEdited] = useState("");
@@ -555,8 +553,8 @@ export default function BriefBuilder({ story }: Props) {
         </div>
       </div>
 
-      {/* ─── 成品、驗收、範本預告 ──────────────────── */}
-      {/* 電腦版：交辦單跟著捲動黏在右邊，填到最後幾格時，驗收和範本預告從下面接上來 */}
+      {/* ─── 成品、驗收、範本介紹 ──────────────────── */}
+      {/* 電腦版：交辦單跟著捲動黏在右邊，填到最後幾格時，驗收和範本介紹從下面接上來 */}
       <aside id="brief" className="flex min-w-0 scroll-mt-20 flex-col gap-6" aria-label="你的交辦單">
         <div className="lg:flex-1">
           <section className="rounded-3xl bg-white p-5 shadow-soft-md sm:p-6 lg:sticky lg:top-20" aria-labelledby="brief-title">
@@ -653,57 +651,37 @@ export default function BriefBuilder({ story }: Props) {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-[#C27B66]/30 bg-[#F7ECE6]/60 p-5 sm:p-6" aria-labelledby="teaser-title">
-          <span className="mb-2 block text-sm font-medium tracking-[0.2em] text-[#8F4531]">範本預告</span>
-          <h2 id="teaser-title" className="mb-3 font-heading text-lg font-bold text-[#2D3A31] sm:text-xl">
+        <section className="rounded-3xl border border-[#C27B66]/30 bg-[#F7ECE6]/60 p-5 sm:p-6" aria-labelledby="template-title">
+          <span className="mb-2 block text-sm font-medium tracking-[0.2em] text-[#8F4531]">付費範本</span>
+          <h2 id="template-title" className="mb-3 font-heading text-lg font-bold text-[#2D3A31] sm:text-xl">
             如果你常為同一件事糾正 AI
           </h2>
           <div className="space-y-3 text-base leading-relaxed text-text">
             <p>
-              這張交辦單管的是「這一次」。同一句話講到第三次，就該寫成長期規則。《AI 員工交辦範本》接著處理這三件事：
+              這頁的工具免費，做出來的交辦單管的是「這一次」。同一句話講到第三次，就該寫成長期規則。《AI 員工交辦範本》裡有：
             </p>
-            <ul className="space-y-2.5">
-              <li>
-                <strong className="text-[#2D3A31]">長期規則</strong>：16 條規則檔起手範例。放進 AI 工具的規則檔，它每次開工會先讀，不用每張單都重講。
-              </li>
-              <li>
-                <strong className="text-[#2D3A31]">十種常見翻車</strong>：像是說做完了、打開一看沒有，或規則越寫越多互相打架。每種都寫了為什麼會發生、怎麼預防，最後附一句可以直接貼給 AI 的規則。
-              </li>
-              <li>
-                <strong className="text-[#2D3A31]">每週 5 分鐘健檢</strong>：7 個勾選項，抽查 AI 的回報有沒有附證據、規則有沒有打架、有沒有沒經過你點頭的對外動作。
-              </li>
+            <ul className="list-disc space-y-1.5 pl-5 marker:text-link">
+              <li>五格交辦單的空白模板，和一張填好的範例</li>
+              <li>16 條規則檔起手範例，複製後改成你自己的</li>
+              <li>AI 最常翻車的 10 件事，每件附一句可以直接貼給 AI 的規則</li>
+              <li>每週 5 分鐘健檢清單，7 個勾選項</li>
             </ul>
-            <p className="text-[0.9375rem] text-muted">範本裡的規則長這樣，這句現在就能先拿去用：</p>
-            <blockquote className="rounded-r-xl border-l-4 border-[#C27B66] bg-white/70 px-4 py-3 text-[0.96875rem] text-[#2D3A31]">
-              回報完成時，必須貼出實物證據：成品的網址或檔案路徑，加內容前幾句。沒有證據就寫「未驗證」，不准寫「完成」。
-            </blockquote>
-            {TEMPLATE_LINK.url ? (
-              <div className="pt-1">
-                <a
-                  href={TEMPLATE_LINK.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${btnDark} w-full sm:w-auto`}
-                >
-                  看《AI 員工交辦範本》
-                  <ArrowRight size={16} aria-hidden="true" />
-                </a>
-                {TEMPLATE_LINK.note && <p className="mt-2 text-sm text-muted">{TEMPLATE_LINK.note}</p>}
-              </div>
-            ) : (
-              <p className="text-[0.9375rem]">
-                範本目前還沒公開。
-                {story && (
-                  <>
-                    想先看我怎麼帶 AI 團隊，可以讀這篇
-                    <Link href={story.href} className="text-link underline underline-offset-4 hover:decoration-2">
-                      〈{story.title}〉
-                    </Link>
-                    。
-                  </>
-                )}
-              </p>
-            )}
+            <p>
+              <strong className="text-[#2D3A31]">{TEMPLATE_LINK.price}</strong>
+              <span className="text-[0.9375rem] text-muted">・{TEMPLATE_LINK.format}</span>
+            </p>
+            <div className="pt-1">
+              <a
+                href={TEMPLATE_LINK.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${btnDark} w-full sm:w-auto`}
+              >
+                看《AI 員工交辦範本》
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <p className="mt-2 text-sm text-muted">會開新分頁，到 Portaly 商品頁。</p>
+            </div>
           </div>
         </section>
       </aside>

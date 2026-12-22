@@ -1,12 +1,8 @@
-// 《AI 員工交辦範本》的連結設定。
-//
-// 現在兩格都是空的：工具頁只會介紹範本內容，不放任何購買連結，也不寫價格。
-// 範本正式上架、確定要公開連結時，只要改這一個檔案：
-//   url  貼上賣場網址，例如 "https://portaly.cc/……"（要用引號包起來）
-//   note 選填，按鈕下面的一行小字，例如 "PDF 14 頁"
-// 存檔後重新建置，預告區就會多出「看《AI 員工交辦範本》」按鈕。
+// 《AI 員工交辦範本》的商品資料。網址、價格或頁數有變，只要改這一個檔案。
+// 價格以 Portaly 商品頁為準，那邊改價時這裡要一起改。
 
 export const TEMPLATE_LINK = {
-  url: "",
-  note: "",
+  url: "https://portaly.cc/julife927/product/pokc1ohCYJ8aMQJCApUm",
+  price: "NT$199",
+  format: "PDF，14 頁",
 };

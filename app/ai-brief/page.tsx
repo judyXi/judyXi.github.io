@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getPosts } from "@/lib/posts";
 import BriefBuilder from "./BriefBuilder";
 
 const description =
@@ -17,9 +16,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary", title: "AI 派工單產生器", description },
 };
-
-// 範本還沒公開時，預告區改帶讀者去看這篇（用檔名找，網址改了也找得到）
-const STORY_FILE = "如何用多AI協作-優缺點";
 
 const steps = [
   { title: "填五格", body: "沒頭緒就先點一個範例，看填好長什麼樣子。" },
@@ -43,9 +39,6 @@ const faqs = [
 ];
 
 export default function AiBriefPage() {
-  const post = getPosts().find((p) => p.id === STORY_FILE);
-  const story = post ? { href: `/blog/${post.slug}`, title: post.title } : null;
-
   return (
     <div className="min-h-screen">
       {/* ─── HERO ──────────────────────────────────── */}
@@ -106,7 +99,7 @@ export default function AiBriefPage() {
       {/* ─── 工具本體 ─────────────────────────────── */}
       <section className="py-10 lg:py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <BriefBuilder story={story} />
+          <BriefBuilder />
         </div>
       </section>
 
