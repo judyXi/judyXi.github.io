@@ -1,4 +1,11 @@
 import React from "react";
+import EagerImg from "@/components/EagerImg";
+import { articleImage } from "@/lib/images";
+
+/** 站內連結留在同一個分頁；外面的才開新分頁 */
+const isOwn = (href: string) => /^(\/(?!\/)|#|https:\/\/judyxi\.github\.io(\/|$))/.test(href);
+/** 貼圖時自動取的檔名不是圖片說明，不要唸給讀者聽 */
+const altText = (alt: string) => (/^Pasted image|\.(png|jpe?g|webp|gif)(\||$)/i.test(alt) ? "" : alt);
 
 function inline(text: string): React.ReactNode[] {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|==[^=]+==|~~[^~]+~~|\[[^\]]+\]\([^)]+\))/g);
@@ -8,7 +15,7 @@ function inline(text: string): React.ReactNode[] {
     if (part.startsWith("==") && part.endsWith("==")) return <mark key={i}>{part.slice(2, -2)}</mark>;
     if (part.startsWith("~~") && part.endsWith("~~")) return <del key={i}>{part.slice(2, -2)}</del>;
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (link) return <a key={i} href={link[2]} target="_blank" rel="noreferrer">{link[1]}</a>;
+    if (link) return <a key={i} href={link[2]} {...(!isOwn(link[2]) && { target: "_blank", rel: "noreferrer" })}>{link[1]}</a>;
     return <React.Fragment key={i}>{part}</React.Fragment>;
   });
 }
@@ -39,6 +46,7 @@ export function getHeadings(content: string): Heading[] {
 }
 
 export default function MarkdownContent({ content }: { content: string }) {
+  let imageCount = 0;
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   const blocks: React.ReactNode[] = [];
   let i = 0;
@@ -50,7 +58,11 @@ export default function MarkdownContent({ content }: { content: string }) {
 
     const image = line.trim().match(/^<img src="([^"]+)" alt="([^"]*)" \/>$/);
     if (image) {
-      blocks.push(<figure key={i} className="obsidian-image"><img src={image[1]} alt={image[2]} /></figure>);
+      // 第一張多半在第一個畫面裡，馬上載；後面的捲到附近才載
+      const first = imageCount++ === 0;
+      const pic = { ...articleImage(image[1]), sizes: "(max-width: 760px) 100vw, 648px", alt: altText(image[2]), decoding: "async" } as const;
+      // eslint-disable-next-line @next/next/no-img-element
+      blocks.push(<figure key={i} className="obsidian-image">{first ? <EagerImg {...pic} fetchPriority="high" /> : <img {...pic} alt={pic.alt} loading="lazy" />}</figure>);
       i++; continue;
     }
 

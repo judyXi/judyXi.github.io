@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import PostCard from "@/components/PostCard";
-import { getTags } from "@/lib/posts";
+import { getTags, toCard } from "@/lib/posts";
+import { pageMeta } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ tag: string }>;
@@ -17,7 +18,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { tag } = await params;
   const found = getTags().find((t) => t.slug === tag);
-  return { title: found ? `#${found.name} — Judy's Blog` : "找不到標籤" };
+  if (!found) return { title: "找不到標籤" };
+  return pageMeta({ title: `#${found.name}`, description: `Judy 寫過的「${found.name}」文章，共 ${found.posts.length} 篇。`, path: `/tags/${found.slug}` });
 }
 
 export default async function TagPage({ params }: Props) {
@@ -34,11 +36,11 @@ export default async function TagPage({ params }: Props) {
       </Link>
       <h1 className="font-heading text-[2rem] sm:text-[2.5rem] font-bold text-[#2D3A31] break-words">#{found.name}</h1>
       <p className="text-lg text-text mb-8">{found.posts.length} 篇文章</p>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
         {found.posts.map((p) => (
-          <PostCard key={p.slug} post={p} />
+          <li key={p.slug} className="flex"><PostCard post={toCard(p)} heading="h2" /></li>
         ))}
-      </div>
+      </ul>
       <h2 className="side-title mt-16 mb-4">其他標籤</h2>
       <div className="flex flex-wrap gap-2">
         {tags.filter((t) => t.slug !== found.slug).slice(0, 16).map((t) => (

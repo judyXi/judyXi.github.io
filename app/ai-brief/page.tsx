@@ -7,6 +7,13 @@ import BriefBuilder from "./BriefBuilder";
 const description =
   "把「幫我整理一下筆記」變成一張 AI 看得懂、做完也驗得了收的交辦單。免登入、不連 AI，填寫和複製都在你的瀏覽器裡完成。";
 
+const image = {
+  url: "https://judyxi.github.io/images/tools/ai-brief.png",
+  width: 1200,
+  height: 630,
+  alt: "「幫我整理一下筆記」這句話，變成一張有目標、脈絡、驗收標準、紅線、回報格式的交辦單",
+};
+
 export const metadata: Metadata = {
   title: "AI 派工單產生器 — Judy's Blog",
   description,
@@ -16,8 +23,9 @@ export const metadata: Metadata = {
     url: "https://judyxi.github.io/ai-brief",
     type: "website",
     locale: "zh_TW",
+    images: [image],
   },
-  twitter: { card: "summary", title: "AI 派工單產生器", description },
+  twitter: { card: "summary_large_image", title: "AI 派工單產生器", description, images: [image] },
 };
 
 const steps = [

@@ -1,11 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import { aboutJsonLd, pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+
+export const metadata = pageMeta({
+  title: "關於我",
+  description: "嗨，我是 Judy，養了四隻貓，喜歡看書也喜歡學新事物。做冷知識短影音，也研究怎麼用自動化和 AI 把事情變簡單。",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen">
+      <JsonLd data={aboutJsonLd()} />
 
       {/* ─── HEADER ──────────────────────────────────── */}
       <section className="relative py-12 lg:py-16 paper-grain overflow-hidden">

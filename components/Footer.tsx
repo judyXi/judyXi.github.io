@@ -6,8 +6,8 @@ export default function Footer() {
   return (
     <footer className="bg-[#2D3A31] text-[#F9F8F4]">
       {/* Main Footer */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-9 md:gap-12">
 
           {/* Brand */}
           <div className="md:col-span-1">
@@ -15,7 +15,7 @@ export default function Footer() {
               Judy&apos;s Blog
             </span>
             <p className="text-[#F9F8F4]/80 leading-loose text-base mb-6">
-              用文字記錄生活中每一個值得被留下的瞬間。在閱讀與書寫之間，找到屬於自己的節奏。
+              一個人帶一群 AI 做事，邊做邊記。有免費小工具、AI 實測，也有讀書筆記。
             </p>
             {/* Social */}
             <div className="flex gap-3">
@@ -23,6 +23,7 @@ export default function Footer() {
                 { label: "IG", href: SITE.social.instagram, name: "Instagram" },
                 { label: "X", href: SITE.social.x, name: "X" },
                 { label: "YT", href: SITE.social.youtube, name: "YouTube 蠻尼也讀" },
+                { label: "RSS", href: "/feed.xml", name: "RSS 訂閱：用閱讀器收新文章" },
               ].map(({ label, href, name }) => (
                 <a
                   key={label}
@@ -43,7 +44,7 @@ export default function Footer() {
             <h3 className="text-sm uppercase tracking-[0.2em] text-[#B6C2AE] mb-5 font-medium">
               導覽
             </h3>
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-2 gap-y-2 md:block md:space-y-2">
               {[
                 { label: "首頁", href: "/" },
                 { label: "所有文章", href: "/blog" },

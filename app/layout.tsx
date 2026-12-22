@@ -2,12 +2,35 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MoreTools, { type ToolRead } from "@/components/MoreTools";
+import { SITE_URL } from "@/lib/answer";
+import { getPosts, relatedToTool } from "@/lib/posts";
+import { FEED, SHARE_IMAGE } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { TOOLS } from "@/lib/tools";
 
+const FONT_CSS =
+  "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap";
+// 字型樣式表有 200KB，直接用 link 會擋住整頁，慢網路要多等好幾秒。
+// 改由這一小段放進去：文字先用系統字型出現，字型好了再換（寬度對齊的替身字型在 globals.css）。
+const LOAD_FONTS = `{const l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONT_CSS)};document.head.appendChild(l)}`;
+
+// 每頁自己有寫就用自己的；沒寫的頁，至少貼到 LINE 還有圖和一句介紹
 export const metadata: Metadata = {
-  title: "Judy's Blog — 用文字記錄每個瞬間",
-  description: "閱讀心得、AI 與自動化工作流筆記的個人部落格",
+  metadataBase: new URL(SITE_URL),
+  title: SITE.name,
+  description: SITE.description,
+  alternates: FEED,
+  openGraph: { siteName: SITE.name, type: "website", locale: "zh_TW", images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", images: [SHARE_IMAGE] },
 };
+
+// 每個工具頁最下面帶一篇有關的文章
+const posts = getPosts();
+const reads: Record<string, ToolRead> = Object.fromEntries(TOOLS.flatMap((t) => {
+  const p = relatedToTool(t.topics, posts);
+  return p ? [[t.href, { href: `/blog/${p.slug}`, title: p.title }]] : [];
+}));
 
 export default function RootLayout({
   children,
@@ -17,14 +40,17 @@ export default function RootLayout({
   return (
     <html lang="zh-TW" className="h-full" data-scroll-behavior="smooth">
       <head>
-        {/* 寫在 CSS 的 @import 會在 build 時被丟掉，字型要用 link 載入 */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" precedence="default" />
+        <script dangerouslySetInnerHTML={{ __html: LOAD_FONTS }} />
+        <noscript>
+          <link rel="stylesheet" href={FONT_CSS} />
+        </noscript>
       </head>
       <body className="min-h-full flex flex-col bg-[#F9F8F4] font-sans antialiased text-[#2D3A31]">
         <Navbar />
         <main className="flex-1">{children}</main>
+        <MoreTools reads={reads} />
         <Footer />
         {SITE.analytics.goatcounterCode && (
           <script

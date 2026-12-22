@@ -1,12 +1,12 @@
-// 免費工具清單。加一個新工具：在 TOOLS 加一筆，圖放 public/images/tools/（1200×630）。
-// /tools 總頁、首頁小卡、選單的「免費工具」亮燈都讀這一份，不用另外改。
-// 只放已經上線的工具。
+// 免費工具清單。加一個新工具：在 TOOLS 最上面加一筆，圖用 1200×630。
+// /tools 總頁、首頁、文章最後推薦的工具、每個工具頁最下面的「再逛逛」、選單亮燈都讀這一份，不用另外改。
+// 只放已經上線的工具。順序就是新到舊。
 
 export type Tool = {
   /** 網址，例如 /ai-brief */
   href: string;
   name: string;
-  /** 首頁小卡上方的小字 */
+  /** 小字分類，也決定放「好玩」還是「實用」：寫「小測驗」「小遊戲」就是好玩，其他都是實用 */
   tag: string;
   /** 總頁：一句話講能幫什麼 */
   help: string;
@@ -17,12 +17,18 @@ export type Tool = {
   time: string;
   cta: string;
   image: { src: string; alt: string };
+  /** 上線日期，例如 "2026-12-23"。有寫的話，兩週內會掛「新」（可以不寫） */
+  added?: string;
+  /** 跟哪些文章標籤有關，那些文章讀完會推薦這個工具（可以不寫） */
+  topics?: string[];
 };
 
 export const TOOLS_PATH = "/tools";
 
 export const TOOLS: Tool[] = [
   {
+    added: "2026-12-22",
+    topics: ["AI", "職涯"],
     href: "/ai-oops",
     name: "你的 AI 員工有多容易翻車？",
     tag: "小測驗",
@@ -34,6 +40,8 @@ export const TOOLS: Tool[] = [
     image: { src: "/images/ai-oops/share.png", alt: "AI 說「已發布」，打開粉專，只看見一行檔案路徑" },
   },
   {
+    added: "2026-12-22",
+    topics: ["AI", "多AI協作", "工作流", "一人公司", "Grok Bot", "claude", "AIAgent"],
     href: "/ai-brief",
     name: "AI 派工單產生器",
     tag: "免費工具",
@@ -48,6 +56,48 @@ export const TOOLS: Tool[] = [
     },
   },
 ];
+
+const FUN_TAGS = ["小測驗", "小遊戲"];
+export const isFun = (t: Tool) => FUN_TAGS.includes(t.tag);
+
+/** 工具總頁的分區。工具還少的時候不分，免得一區只有一張 */
+export function toolGroups(tools: Tool[] = TOOLS): { id: string; title: string; note: string; tools: Tool[] }[] {
+  const groups = [
+    { id: "fun", title: "好玩", note: "玩一下，結果可以傳給朋友。", tools: tools.filter(isFun) },
+    { id: "useful", title: "實用", note: "卡住的時候，打開就能用。", tools: tools.filter((t) => !isFun(t)) },
+  ].filter((g) => g.tools.length);
+  return tools.length < 5 || groups.length < 2 ? [{ id: "all", title: "", note: "", tools }] : groups;
+}
+
+/** 上線兩週內算新的。網站每次上線會重算 */
+export const isNew = (t: Tool, now = Date.now()) => !!t.added && now - Date.parse(`${t.added}T00:00:00+08:00`) < 14 * 864e5;
+
+/** 在某個工具頁，推薦另外幾個：同一類排在它後面的，最後留一個給另一類。繞著清單轉，每個工具都有人帶到 */
+export function moreTools(href: string, count = 3, tools: Tool[] = TOOLS): Tool[] {
+  const here = tools.find((t) => t.href === href);
+  if (!here) return tools.slice(0, count);
+  const turn = (list: Tool[], from: number) => [...list.slice(from), ...list.slice(0, from)];
+  const kind = tools.filter((t) => isFun(t) === isFun(here));
+  const at = kind.indexOf(here);
+  const same = turn(kind, at).slice(1);
+  const rest = tools.filter((t) => isFun(t) !== isFun(here));
+  const other = rest.length ? turn(rest, at % rest.length) : [];
+  const head = same.slice(0, other.length ? count - 1 : count);
+  return [...head, ...other.slice(0, count - head.length)];
+}
+
+/** 文章最後推薦的工具：標籤對得上的優先；都對不上就給最新的好玩的，看累了休息一下 */
+export function toolForPost(tags: string[], tools: Tool[] = TOOLS): { tool: Tool; matched: boolean } | null {
+  const has = new Set(tags.map((t) => t.toLowerCase()));
+  const hits = (t: Tool) => (t.topics ?? []).filter((x) => has.has(x.toLowerCase())).length;
+  const best = [...tools].sort((a, b) => hits(b) - hits(a))[0];
+  if (best && hits(best)) return { tool: best, matched: true };
+  const fun = tools.find(isFun) ?? tools[0];
+  return fun ? { tool: fun, matched: false } : null;
+}
+
+/** 目前在哪一個工具裡 */
+export const toolAt = (pathname: string) => TOOLS.find((t) => under(pathname, t.href));
 
 const under = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 

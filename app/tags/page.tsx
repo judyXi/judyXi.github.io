@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { getPosts, getTags } from "@/lib/posts";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "標籤 — Judy's Blog",
-  description: "用標籤找文章。",
-};
+export const metadata = pageMeta({ title: "標籤", description: "用標籤找 Judy 的文章：AI 工具、工作流、一人公司、第二大腦、閱讀心得。", path: "/tags" });
 
 export default function TagsPage() {
   const tags = getTags(getPosts());

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
 import { KINDS, entryTitle, getEntries, pieceLabel, type Entry } from "@/lib/bradbury";
 
 interface Props {
@@ -18,7 +19,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { date } = await params;
   const entry = getEntries().find((e) => e.date === date);
-  return { title: entry ? `${entryTitle(entry)} — 閱讀挑戰` : "找不到紀錄" };
+  if (!entry) return { title: "找不到紀錄" };
+  const title = entryTitle(entry);
+  return pageMeta({
+    title,
+    fullTitle: `${title} — 閱讀挑戰`,
+    description: entry.summary || `閱讀挑戰第 ${entry.day} 天：${title}`,
+    path: `/bradbury/${entry.date}`,
+  });
 }
 
 const heading = "font-heading text-[1.5rem] font-bold text-[#2D3A31] mb-5";

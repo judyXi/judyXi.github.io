@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { TOOLS } from "@/lib/tools";
+import JsonLd from "@/components/JsonLd";
+import ToolCard from "@/components/ToolCard";
+import { pageMeta, toolsJsonLd } from "@/lib/seo";
+import { TOOLS_PATH, isNew, toolGroups } from "@/lib/tools";
 import { TEMPLATE_LINK } from "../ai-brief/template-link";
 
 const title = "免費工具";
@@ -14,52 +15,53 @@ const image = {
   alt: "Judy's Blog 的免費工具，不用登入，打開就能用",
 };
 
+const meta = pageMeta({ title, description, path: TOOLS_PATH });
 export const metadata: Metadata = {
-  title: `${title} — Judy's Blog`,
-  description,
-  openGraph: { title, description, url: "https://judyxi.github.io/tools", type: "website", locale: "zh_TW", images: [image] },
-  twitter: { card: "summary_large_image", title, description, images: [image] },
+  ...meta,
+  openGraph: { ...meta.openGraph, images: [image] },
+  twitter: { ...meta.twitter, images: [image] },
 };
 
 export default function ToolsPage() {
+  const groups = toolGroups();
+  const split = groups.length > 1;
+  let shown = 0;
+
   return (
     <div className="mx-auto max-w-6xl px-5 pb-16 pt-5 sm:px-8 sm:pt-12 lg:pb-20">
+      <JsonLd data={toolsJsonLd()} />
       <h1 className="font-heading text-3xl font-bold leading-[1.35] text-[#2D3A31] sm:text-5xl">{title}</h1>
       <p className="mt-1 text-base leading-[1.7] text-text sm:mt-3 sm:text-lg">
         打開就能用，不用登入，全部免費。
       </p>
 
-      <ul className="mt-4 grid gap-4 sm:mt-9 md:grid-cols-2 lg:gap-8">
-        {TOOLS.map((t) => (
-          <li key={t.href} className="flex">
-            <Link
-              href={t.href}
-              className="post-card group flex w-full flex-col overflow-hidden rounded-3xl bg-white shadow-soft-sm"
-            >
-              <Image
-                src={t.image.src}
-                alt={t.image.alt}
-                width={1200}
-                height={630}
-                priority
-                className="aspect-[2/1] w-full object-cover sm:aspect-[1200/630]"
-              />
-              <span className="flex flex-1 flex-col px-5 pb-4 pt-3 sm:px-7 sm:pb-7 sm:pt-5">
-                <h2 className="font-heading text-xl font-bold leading-normal text-[#2D3A31] sm:text-2xl">{t.name}</h2>
-                <span className="mt-0.5 text-balance text-base leading-[1.7] text-text sm:mt-1.5 sm:text-[1.0625rem]">{t.help}</span>
-                <span className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-3 sm:pt-5">
-                  <span className="text-[0.9375rem] text-muted">
-                    {t.size}・{t.time}
-                  </span>
-                  <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2D3A31] px-6 text-base font-medium text-[#F9F8F4] transition-colors group-hover:bg-[#9E4F39]">
-                    {t.cta} <ArrowRight size={16} aria-hidden="true" />
-                  </span>
-                </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {split && (
+        <nav aria-label="工具分類" className="mt-4 flex flex-wrap gap-2.5 sm:mt-6">
+          {groups.map((g) => (
+            <a key={g.id} href={`#${g.id}`} className="chip !px-5 !py-2 !text-[1.0625rem] font-medium">
+              {g.title} <small>{g.tools.length}</small>
+            </a>
+          ))}
+        </nav>
+      )}
+
+      {groups.map((g) => (
+        <section key={g.id} id={g.id} aria-label={g.title || title} className="scroll-mt-20 pt-6 sm:pt-10">
+          {split && (
+            <div className="mb-3 sm:mb-5">
+              <h2 className="font-heading text-[1.625rem] font-bold leading-[1.4] text-[#2D3A31] sm:text-[2rem]">{g.title}</h2>
+              <p className="text-base text-muted">{g.note}</p>
+            </div>
+          )}
+          <ul className={`grid gap-3 sm:grid-cols-2 sm:gap-5 lg:gap-6 ${split ? "lg:grid-cols-3" : ""}`}>
+            {g.tools.map((t) => (
+              <li key={t.href} className="flex">
+                <ToolCard tool={t} fresh={isNew(t)} eager={shown++ < 4} heading={split ? "h3" : "h2"} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <section className="mt-12 max-w-[44.5rem] border-t border-[#8C9A84]/30 pt-7 sm:mt-14">
         <h2 className="font-heading text-xl font-bold text-[#2D3A31]">同一句話講到第三次？</h2>

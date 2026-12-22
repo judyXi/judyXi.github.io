@@ -1,239 +1,160 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
 import PostCard from "@/components/PostCard";
-import Image from "next/image";
-import { getPosts, getTags, categories } from "@/lib/posts";
-import { TOOLS, TOOLS_PATH } from "@/lib/tools";
+import ToolCard from "@/components/ToolCard";
+import { getEntries } from "@/lib/bradbury";
+import { categories, getPosts, getTags, toCard } from "@/lib/posts";
+import { homeJsonLd, pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
+import { TOOLS, TOOLS_PATH, isNew } from "@/lib/tools";
 import { TEMPLATE_LINK } from "./ai-brief/template-link";
 
-const offers = [
-  ...TOOLS.map((t) => ({
-    href: t.href, tag: t.tag, title: t.name, body: t.intro, cta: t.cta, note: t.time, external: false,
-  })),
-  {
-    href: TEMPLATE_LINK.url,
-    tag: "範本",
-    title: "AI 員工交辦範本",
-    body: "常為同一件事糾正 AI？16 條規則範例，複製後改成你自己的。",
-    cta: "到 Portaly 看範本",
-    note: `${TEMPLATE_LINK.price}・${TEMPLATE_LINK.format}`,
-    external: true,
-  },
-];
+export const metadata: Metadata = pageMeta({
+  title: SITE.name,
+  fullTitle: `${SITE.name}｜免費小工具、AI 實測、讀書筆記`,
+  description: SITE.description,
+  path: "/",
+});
 
-export default async function HomePage() {
-  const posts    = getPosts();
-  // 優先用 frontmatter featured: true，沒有就用最新的一篇
-  const featured = posts.find((p) => p.featured) || posts[0] || null;
-  const recent   = posts.filter((p) => p.slug !== featured?.slug).slice(0, 6);
+const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
+const h2 = "font-heading text-[1.625rem] font-bold leading-[1.4] text-[#2D3A31] sm:text-[2rem]";
+const more = "inline-flex min-h-11 shrink-0 items-center gap-1.5 text-base font-medium text-link";
+
+function Head({ title, href, label }: { title: string; href?: string; label?: string }) {
+  return (
+    <div className="mb-4 flex items-baseline justify-between gap-4 sm:mb-6">
+      <h2 className={h2}>{title}</h2>
+      {href && <Link href={href} className={more}>{label} <ArrowRight size={15} aria-hidden="true" /></Link>}
+    </div>
+  );
+}
+
+export default function HomePage() {
+  const posts = getPosts();
+  // 置頂：frontmatter 寫 featured: true 的那篇排第一，沒有就照新到舊
+  const pinned = posts.find((p) => p.featured);
+  const latest = [...(pinned ? [pinned] : []), ...posts.filter((p) => p !== pinned)].slice(0, 3);
+  const start = SITE.startHere.flatMap((slug) => posts.find((p) => p.slug === slug && !latest.includes(p)) ?? []);
+  const tools = TOOLS.slice(0, 5);
+  const days = getEntries();
 
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-clip">
+      <JsonLd data={homeJsonLd()} />
 
-      {/* ─── HERO ────────────────────────────────────────── */}
-      <section className="relative paper-grain overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute top-20 right-10 w-72 h-72 bg-[#8C9A84]/8 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 left-10 w-56 h-56 bg-[#DCCFC2]/30 rounded-full blur-3xl" />
-
-        <div className="relative max-w-6xl mx-auto px-6 sm:px-8 py-14 lg:py-20 flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium tracking-[0.2em] uppercase text-muted mb-6 animate-fade-in">
-              Personal Blog
-            </p>
-
-            <h1 className="font-heading font-bold leading-[1.35] mb-6 animate-slide-up">
-              <span className="block text-4xl sm:text-5xl lg:text-6xl text-[#2D3A31]">用文字</span>
-              <span className="block text-4xl sm:text-5xl lg:text-6xl text-link italic mt-2">記錄生活</span>
-              <span className="block text-4xl sm:text-5xl lg:text-6xl text-[#2D3A31] mt-2">每個瞬間</span>
+      {/* ─── 第一眼：這是誰、這裡有什麼、從哪裡開始 ─────────── */}
+      <section className="paper-grain relative overflow-hidden">
+        <div className="absolute right-10 top-20 h-72 w-72 rounded-full bg-[#8C9A84]/10 blur-3xl" aria-hidden="true" />
+        <div className={`${wrap} relative flex flex-col gap-4 py-7 md:flex-row-reverse md:items-center md:justify-between md:gap-10 md:py-14`}>
+          <div className="flex items-center gap-4 md:block">
+            <Image
+              src="/images/blog-avatar-cat.webp"
+              alt="戴圓框眼鏡的女生抱著布偶貓的插畫"
+              width={288}
+              height={288}
+              priority
+              className="h-24 w-24 shrink-0 rounded-full object-cover shadow-soft-lg md:h-72 md:w-72"
+            />
+            <p className="text-lg leading-[1.7] text-text md:hidden">嗨，我是 Judy，<br />養了四隻貓。</p>
+          </div>
+          <div className="max-w-[38rem]">
+            <p className="mb-2 hidden text-lg text-text md:block">嗨，我是 Judy，養了四隻貓。</p>
+            <h1 className="font-heading text-[clamp(1.5rem,8vw,1.875rem)] font-bold leading-[1.45] text-[#2D3A31] sm:text-[2.5rem] lg:text-[3rem]">
+              <span className="block">一個人帶<span className="text-link">一群 AI</span> 做事，</span>
+              <span className="block">邊做邊記</span>
             </h1>
-
-            <p className="text-lg text-text leading-[1.9] max-w-md mb-8">
-              分享閱讀心得、生活隨筆與靈感碎片。在文字裡找到安靜的力量。
+            <p className="mt-3 max-w-[34rem] text-[1.0625rem] leading-[1.85] text-text sm:text-lg">
+              做出來的小工具都放在這裡，打開就能用，免費、不用登入。文章是我的 AI 實測、工作流筆記和閱讀心得。
             </p>
-
-            <div className="flex flex-wrap gap-4 items-center">
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2D3A31] text-[#F9F8F4] rounded-full text-base font-medium tracking-wide btn-botanical hover:bg-[#C27B66] transition-colors duration-500"
-              >
-                開始閱讀 <ArrowRight size={16} />
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href={TOOLS_PATH} className="btn-botanical inline-flex min-h-12 items-center gap-2 rounded-full bg-[#2D3A31] px-6 text-base font-medium text-[#F9F8F4] hover:bg-[#9E4F39]">
+                逛免費工具 <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 px-7 py-3.5 border border-[#2D3A31]/20 text-[#2D3A31] rounded-full text-base font-medium tracking-wide btn-botanical hover:border-[#C27B66] hover:text-link transition-all duration-500"
-              >
-                關於我
+              <Link href="/blog" className="btn-botanical inline-flex min-h-12 items-center gap-2 rounded-full border border-[#2D3A31]/25 px-6 text-base font-medium text-[#2D3A31] hover:border-[#C27B66] hover:text-link">
+                看文章
               </Link>
             </div>
-            {/* 選單收進漢堡鈕的寬度，第一屏補一個看得到的入口 */}
-            <Link
-              href="/ai-brief"
-              className="lg:hidden mt-4 inline-flex items-center gap-2 py-2 text-base font-medium text-link"
-            >
-              免費工具：AI 派工單產生器 <ArrowRight size={14} />
-            </Link>
-            <Link
-              href="/ai-oops"
-              className="lg:hidden flex w-fit items-center gap-2 py-2 text-base font-medium text-link"
-            >
-              小測驗：你的 AI 員工有多容易翻車？ <ArrowRight size={14} />
-            </Link>
           </div>
-          <Image
-            src="/images/blog-avatar-cat.webp"
-            alt="戴圓框眼鏡的女生抱著布偶貓的插畫"
-            width={288}
-            height={288}
-            priority
-            className="w-32 h-32 md:w-72 md:h-72 shrink-0 rounded-full object-cover shadow-soft-lg"
-          />
         </div>
-
-        {/* Botanical divider */}
         <div className="divider-botanical" />
       </section>
 
-      {/* ─── FEATURED POST ───────────────────────────────── */}
-      {featured && (
-        <section className="py-12 lg:py-16">
-          <div className="max-w-6xl mx-auto px-6 sm:px-8">
-            <Link href={`/blog/${featured.slug}`} className="group block">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white rounded-3xl overflow-hidden shadow-soft-md post-card">
-                {/* Decorative area */}
-                <div className="relative h-64 lg:h-auto min-h-[280px] bg-[#DCCFC2]/30 overflow-hidden">
-                  {featured.coverImage ? (
-                    <img
-                      src={featured.coverImage}
-                      alt={featured.title}
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-40 h-56 bg-white/50 rounded-t-full" />
-                    </div>
-                  )}
-                  <span className="absolute top-6 left-6 z-10 px-3 py-1.5 bg-[#C27B66] text-[#F9F8F4] rounded-full text-sm font-medium tracking-wide">
-                    精選文章
-                  </span>
-                </div>
-                {/* Content */}
-                <div className="p-8 lg:p-12 flex flex-col justify-center">
-                  <span className="text-sm tracking-[0.2em] uppercase text-muted mb-4 font-medium">
-                    {featured.category}
-                  </span>
-                  <h2 className="font-heading text-2xl lg:text-[2rem] font-bold leading-[1.5] text-[#2D3A31] mb-4 group-hover:text-link transition-colors duration-500">
-                    {featured.title}
-                  </h2>
-                  <p className="text-text leading-[1.9] mb-6">
-                    {featured.excerpt}
-                  </p>
-                  <div className="flex items-center gap-2 text-base font-medium text-link group-hover:gap-3 transition-all duration-500">
-                    閱讀全文 <ArrowRight size={14} />
-                  </div>
-                </div>
-              </div>
-            </Link>
-          </div>
+      {/* ─── 工具 ─────────────────────────────────────────── */}
+      <section className={`${wrap} pt-9 lg:pt-14`}>
+        <Head title="免費工具" href={TOOLS_PATH} label={`全部 ${TOOLS.length} 個`} />
+        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+          {tools.map((t) => <li key={t.href} className="flex"><ToolCard tool={t} fresh={isNew(t)} /></li>)}
+          <li className="flex">
+            <a
+              href={TEMPLATE_LINK.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="post-card group flex w-full flex-col justify-center rounded-[1.25rem] bg-[#EDE6DD]/60 px-5 py-4 sm:rounded-3xl sm:px-7 sm:py-6"
+            >
+              <span className="text-[0.9375rem] text-muted">想要現成的規則</span>
+              <h3 className="font-heading text-[1.0625rem] font-bold leading-normal text-[#2D3A31] group-hover:text-link sm:text-xl">AI 員工交辦範本</h3>
+              <span className="mt-0.5 text-[0.9375rem] leading-[1.7] text-text sm:text-base">常為同一件事糾正 AI？16 條規則範例，複製後改成你自己的。</span>
+              <span className="mt-1 text-[0.875rem] text-muted sm:mt-3 sm:text-[0.9375rem]">{TEMPLATE_LINK.price}・{TEMPLATE_LINK.format}・到 Portaly 看<span className="sr-only">（開新分頁）</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      {/* ─── 最新文章 ─────────────────────────────────────── */}
+      <section className={`${wrap} pt-12 lg:pt-16`}>
+        <Head title="最新文章" href="/blog" label={`全部 ${posts.length} 篇`} />
+        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+          {latest.map((p) => <li key={p.slug} className="flex"><PostCard post={toCard(p)} /></li>)}
+        </ul>
+      </section>
+
+      {/* ─── 第一次來 ─────────────────────────────────────── */}
+      {start.length > 0 && (
+        <section className={`${wrap} pt-12 lg:pt-16`}>
+          <Head title={`第一次來，先看這 ${start.length} 篇`} />
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+            {start.map((p) => <li key={p.slug} className="flex"><PostCard post={toCard(p)} /></li>)}
+          </ul>
         </section>
       )}
 
-      {/* ─── 小測驗・免費工具・範本 ───────────────────────────── */}
-      <section aria-label="小測驗、免費工具與範本" className="pb-12 lg:pb-16">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-          {offers.map(({ href, tag, title, body, cta, note, external }) => (
-            <Link
-              key={href}
-              href={href}
-              {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-              className="post-card group flex flex-col rounded-3xl bg-white px-6 py-5 lg:px-8 lg:py-6 shadow-soft-sm"
-            >
-              <span className="text-sm tracking-[0.2em] text-muted font-medium">{tag}</span>
-              <h2 className="mt-1 font-heading text-xl font-bold leading-[1.5] text-[#2D3A31] group-hover:text-link transition-colors duration-500">
-                {title}
-              </h2>
-              <p className="mt-1 text-base leading-[1.8] text-text">{body}</p>
-              <span className="mt-auto flex flex-wrap items-center justify-between gap-x-4 pt-3">
-                <span className="flex items-center gap-2 text-base font-medium text-link group-hover:gap-3 transition-all duration-500">
-                  {cta} <ArrowRight size={14} />
-                </span>
-                {note && <span className="text-[0.9375rem] text-muted">{note}</span>}
-              </span>
-            </Link>
-          ))}
-        </div>
-        <div className="max-w-6xl mx-auto mt-3 px-6 sm:px-8">
-          <Link
-            href={TOOLS_PATH}
-            className="inline-flex min-h-11 items-center gap-2 text-base font-medium text-link hover:gap-3 transition-all duration-500"
-          >
-            看全部免費工具 <ArrowRight size={14} />
+      {/* ─── 閱讀挑戰 ─────────────────────────────────────── */}
+      {days.length > 0 && (
+        <section className={`${wrap} pt-12 lg:pt-16`}>
+          <Link href="/bradbury" className="post-card group flex flex-wrap items-center justify-between gap-x-8 gap-y-2 rounded-3xl bg-white px-5 py-5 shadow-soft-sm sm:px-8 sm:py-6">
+            <span className="min-w-0">
+              <h2 className="font-heading text-xl font-bold text-[#2D3A31] group-hover:text-link">閱讀挑戰：每天讀一篇，累計 1000 天</h2>
+              <span className="text-base text-text">短篇、散文、詩三選一，讀完就記下來。</span>
+            </span>
+            <span className="inline-flex items-center gap-2 text-base font-medium text-link">
+              已經讀到第 {days[0].day} 天 <ArrowRight size={15} aria-hidden="true" />
+            </span>
           </Link>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* ─── RECENT POSTS ────────────────────────────────── */}
-      <section className="pb-16 lg:pb-20">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8">
-          <div className="flex items-end justify-between mb-12">
-            <div>
-              <span className="text-sm tracking-[0.2em] uppercase text-muted mb-3 block font-medium">Recent</span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#2D3A31]">最新文章</h2>
-            </div>
-            <Link
-              href="/blog"
-              className="hidden sm:inline-flex items-center gap-2 text-base font-medium text-link hover:gap-3 transition-all duration-500"
-            >
-              全部文章 <ArrowRight size={14} />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {recent.map((post) => (
-              <div key={post.slug}>
-                <PostCard post={post} />
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 sm:hidden text-center">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2D3A31] text-[#F9F8F4] rounded-full text-base font-medium tracking-wide btn-botanical"
-            >
-              查看全部文章 <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── CATEGORIES ──────────────────────────────────── */}
-      <section className="py-16 bg-[#2D3A31] relative paper-grain overflow-hidden">
-        <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
-          <h2 className="font-heading text-3xl font-bold text-[#F9F8F4] mb-8 text-center">探索分類</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {categories.filter((c) => c !== "全部").map((cat) => (
-              <Link
-                key={cat}
-                href={`/blog?category=${encodeURIComponent(cat)}`}
-                className="flex flex-col items-center justify-center py-7 px-4 rounded-2xl border border-[#F9F8F4]/20 text-center hover:bg-[#F9F8F4]/10 hover:border-[#C27B66] transition-colors duration-300"
-              >
-                <span className="font-heading text-xl text-[#F9F8F4]">{cat}</span>
-                <span className="text-sm text-[#B6C2AE]">{posts.filter((p) => p.category === cat).length} 篇</span>
+      {/* ─── 分類和標籤 ───────────────────────────────────── */}
+      <section className="mt-14 bg-[#2D3A31] py-12 lg:mt-20 lg:py-14">
+        <div className={wrap}>
+          <h2 className="mb-5 font-heading text-2xl font-bold text-[#F9F8F4]">照主題找文章</h2>
+          <div className="flex flex-wrap gap-2.5">
+            {categories.filter((c) => c !== "全部").map((c) => (
+              <Link key={c} href={`/blog?category=${encodeURIComponent(c)}`} className="chip !border-transparent !bg-[#F9F8F4] !px-5 !py-2 !text-[1.0625rem] font-medium">
+                {c} <small>{posts.filter((p) => p.category === c).length}</small>
               </Link>
             ))}
           </div>
-
-          <h2 className="font-heading text-2xl font-bold text-[#F9F8F4] mt-14 mb-5 text-center">常寫的標籤</h2>
-          <div className="flex flex-wrap justify-center gap-2.5">
-            {getTags(posts).slice(0, 14).map((t) => (
-              <Link key={t.slug} href={`/tags/${t.slug}`} className="chip">
-                #{t.name} <small>{t.posts.length}</small>
-              </Link>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {getTags(posts).slice(0, 12).map((t) => (
+              <Link key={t.slug} href={`/tags/${t.slug}`} className="chip">#{t.name} <small>{t.posts.length}</small></Link>
             ))}
             <Link href="/tags" className="chip">全部標籤 →</Link>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

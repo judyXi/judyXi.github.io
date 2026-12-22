@@ -1,79 +1,29 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import type { Post } from "@/lib/posts";
+import type { PostCardData } from "@/lib/posts";
 
-interface PostCardProps {
-  post: Post;
-  size?: "default" | "large";
-}
-
-/* Botanical color palette for card accents */
-const accentColors: Record<string, string> = {
-  "AI":     "bg-[#8C9A84]/15",
-  "科技":   "bg-[#8C9A84]/15",
-  "閱讀":   "bg-[#DCCFC2]/40",
-  "生活":   "bg-[#C27B66]/10",
-  "設計":   "bg-[#8C9A84]/20",
-  "旅行":   "bg-[#DCCFC2]/30",
-  "美食":   "bg-[#C27B66]/15",
-  "攝影":   "bg-[#8C9A84]/10",
-};
-
-export default function PostCard({ post, size = "default" }: PostCardProps) {
-  const isLarge = size === "large";
-  const accent = accentColors[post.category] || "bg-[#DCCFC2]/30";
-
+/**
+ * 文章卡片。手機上是一列（左圖右字），電腦上是直的卡片。
+ * row：不管多寬都用一列的樣子（文章最後的「接著看」）
+ */
+export default function PostCard({ post, row = false, heading: H = "h3" }: { post: PostCardData; row?: boolean; heading?: "h2" | "h3" }) {
   return (
-    <Link href={`/blog/${post.slug}`} className="group block h-full rounded-3xl">
-      <article className="post-card bg-white rounded-3xl overflow-hidden shadow-soft-sm h-full flex flex-col">
-        {/* Cover */}
-        <div className={`relative overflow-hidden ${isLarge ? "h-56" : "h-48"} ${accent}`}>
-          {post.coverImage ? (
-            <img
-              src={post.coverImage}
-              alt={post.title}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          ) : (
-            <>
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-32 h-20 bg-white/40 rounded-t-full" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full border-2 border-[#2D3A31]/5" />
-              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-heading text-4xl text-[#2D3A31]/8 italic">
-                {post.category[0]}
-              </span>
-            </>
-          )}
-
-          {/* Category Badge */}
-          <span className="absolute top-4 left-4 z-10 px-3 py-1.5 bg-[#2D3A31]/90 backdrop-blur-sm text-[#F9F8F4] rounded-full text-sm font-medium tracking-wide">
-            {post.category}
-          </span>
-        </div>
-
-        {/* Content */}
-        <div className="p-6 flex flex-col flex-1 min-w-0">
-          <h3 className={`font-heading font-bold leading-snug mb-3 text-[#2D3A31] group-hover:text-link transition-colors duration-500 ${isLarge ? "text-2xl" : "text-[1.3125rem]"}`}>
-            {post.title}
-          </h3>
-          <p className="text-base text-text leading-[1.8] mb-3 line-clamp-3">
-            {post.excerpt}
-          </p>
-
-          <p className="text-sm text-muted mb-4 flex-1 line-clamp-2 break-words">
-            {post.tags.map((t) => `#${t}`).join("　")}
-          </p>
-
-          {/* Meta */}
-          <div className="flex items-center justify-between pt-4 border-t border-[#8C9A84]/15">
-            <span className="text-sm text-muted tracking-wide">
-              {post.date.replace(/-/g, "/")}
-            </span>
-            <span className="flex items-center gap-1 text-sm font-medium text-link group-hover:gap-2 transition-all duration-500">
-              閱讀 <ArrowRight size={12} />
-            </span>
-          </div>
-        </div>
-      </article>
+    <Link href={`/blog/${post.slug}`} className={`post-card post-item group ${row ? "post-item-row" : ""}`}>
+      <span className="post-item-pic">
+        {post.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={post.image} alt="" loading="lazy" decoding="async" />
+        ) : (
+          <span className="font-heading text-3xl text-[#2D3A31]/25" aria-hidden="true">{post.category[0]}</span>
+        )}
+      </span>
+      <span className="post-item-text">
+        <H className="post-item-title font-heading group-hover:text-link">{post.title}</H>
+        <span className="post-item-excerpt">{post.excerpt}</span>
+        <span className="post-item-meta">
+          {post.category}<span aria-hidden="true">・</span>{post.date.replace(/-/g, "/")}
+          <span className="post-item-time"><span aria-hidden="true">・</span>{post.readTime} 分鐘</span>
+        </span>
+      </span>
     </Link>
   );
 }
