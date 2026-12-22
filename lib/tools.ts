@@ -39,6 +39,19 @@ export const TOOLS: Tool[] = [
     cta: "開始蓋章",
     image: { src: "/images/bingo/share.png", alt: "一張蓋了章、連成線的 2026 日曆賓果，布偶貓舉著肉球準備再蓋一格" },
   },
+  // 春節車票 1/4、1/5 開賣，有時效，先放實用類第一個
+  {
+    added: "2026-12-23",
+    href: "/long-weekend",
+    name: "2027 請幾天，躺幾天？",
+    tag: "免費工具",
+    help: "填能請幾天假，看哪幾天請最划算。",
+    intro: "填能請幾天假，看 2027 哪幾天請、能連休多久。高鐵、台鐵車票哪天開賣也一起查。",
+    size: "填一格",
+    time: "約 30 秒",
+    cta: "排我的假",
+    image: { src: "/images/long-weekend/share.png", alt: "一隻布偶貓躺在 16 格日曆上，寫著請 5 天、躺 16 天" },
+  },
   {
     added: "2026-12-23",
     href: "/offering-cat",
