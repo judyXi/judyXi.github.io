@@ -235,7 +235,7 @@ t("關閉動態效果、深色模式：字和底色不變，沒有動畫", { ...
 
 // ── 跑 ────────────────────────────────────────────────
 
-const browser = await pw[engine].launch();
+const browser = await pw[engine].launch({ args: engine === "chromium" ? ["--mute-audio"] : [], firefoxUserPrefs: { "media.volume_scale": "0.0" } });
 const list = tests.filter((x) => !only || x.name.includes(only));
 const queue = [...list];
 let bad = 0;

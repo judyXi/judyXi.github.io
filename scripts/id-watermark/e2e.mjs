@@ -54,7 +54,7 @@ async function pulse() {
 
 const PHONE = { viewport: { width: 390, height: 760 }, deviceScaleFactor: 2 };
 const LINE_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP2A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36 Line/15.20.0/IAB";
-const browser = await launcher.launch();
+const browser = await launcher.launch({ args: engine === "chromium" ? ["--mute-audio"] : [], firefoxUserPrefs: { "media.volume_scale": "0.0" } });
 const errors = [];
 async function open(opts = {}, { before, wait = "networkidle" } = {}) {
   const ctx = await browser.newContext({ ...PHONE, acceptDownloads: true, ...opts });

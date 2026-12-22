@@ -585,7 +585,7 @@ async function prepare(browser, engine, o) {
 }
 
 async function run(engine) {
-  const browser = await pw[engine].launch();
+  const browser = await pw[engine].launch({ args: engine === "chromium" ? ["--mute-audio"] : [], firefoxUserPrefs: { "media.volume_scale": "0.0" } });
   const todoList = CASES.filter(([n]) => n.includes(only));
   const out = [];
   const worker = async () => {

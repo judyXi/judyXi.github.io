@@ -667,7 +667,7 @@ async function trace() {
 
 if (group === "trace") await trace();
 else {
-  browser = await launcher.launch();
+  browser = await launcher.launch({ args: engine === "chromium" ? ["--mute-audio"] : [], firefoxUserPrefs: { "media.volume_scale": "0.0" } });
   await run(group === "cover" ? cover : rough);
   await run({ "過程中主控台沒有錯誤": async () => assert.deepEqual([...new Set(errors)], []) });
   await Promise.race([browser.close(), sleep(3000)]);

@@ -23,6 +23,6 @@ b{color:#9E4F39}
 small{display:block;margin-top:26px;font:500 30px/1.5 'Noto Sans TC',sans-serif;color:#5C6B55}
 </style><img src="${face}"><div><h1>Judy's Blog</h1><p>一個人帶<b>一群 AI</b> 做事，<br>邊做邊記</p><small>免費小工具・AI 實測・讀書筆記</small></div>`);
 const shot = path.join(dir, "a.png");
-execFileSync(EXE, ["--headless=new", `--user-data-dir=${path.join(dir, "u")}`, "--hide-scrollbars", "--window-size=1200,630", "--virtual-time-budget=8000", `--screenshot=${shot}`, pathToFileURL(path.join(dir, "a.html")).href], { stdio: "ignore" });
+execFileSync(EXE, ["--headless=new", "--mute-audio", `--user-data-dir=${path.join(dir, "u")}`, "--hide-scrollbars", "--window-size=1200,630", "--virtual-time-budget=8000", `--screenshot=${shot}`, pathToFileURL(path.join(dir, "a.html")).href], { stdio: "ignore" });
 await sharp(shot).resize(1200, 630).png({ palette: true, quality: 90 }).toFile(path.join(IMAGES, "share.png"));
 console.log("做好了：public/images/share.png", fs.statSync(path.join(IMAGES, "share.png")).size, "bytes");

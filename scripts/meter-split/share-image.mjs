@@ -43,7 +43,7 @@ try {
   const file = path.join(tmp, "share.html");
   const raw = path.join(tmp, "share.png");
   fs.writeFileSync(file, html);
-  execFileSync(exe, ["--headless=new", `--user-data-dir=${path.join(tmp, "profile")}`, "--hide-scrollbars", "--no-first-run",
+  execFileSync(exe, ["--headless=new", "--mute-audio", `--user-data-dir=${path.join(tmp, "profile")}`, "--hide-scrollbars", "--no-first-run",
     "--force-device-scale-factor=1", "--window-size=1200,630", "--virtual-time-budget=15000", `--screenshot=${raw}`, pathToFileURL(file).href], { stdio: "ignore", timeout: 60000 });
   const out = path.join(ROOT, "public", "images", "meter-split");
   fs.mkdirSync(out, { recursive: true });

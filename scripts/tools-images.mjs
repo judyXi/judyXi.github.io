@@ -63,7 +63,7 @@ async function shoot(name, html) {
   const file = path.join(tmp, `${name}.html`);
   const raw = path.join(tmp, `${name}.png`);
   fs.writeFileSync(file, html);
-  execFileSync(exe, ["--headless=new", "--allow-file-access-from-files", `--user-data-dir=${path.join(tmp, "profile")}`, "--hide-scrollbars", "--no-first-run",
+  execFileSync(exe, ["--headless=new", "--mute-audio", "--allow-file-access-from-files", `--user-data-dir=${path.join(tmp, "profile")}`, "--hide-scrollbars", "--no-first-run",
     "--force-device-scale-factor=1", "--window-size=1200,630", "--virtual-time-budget=15000", `--screenshot=${raw}`, pathToFileURL(file).href], { stdio: "ignore" });
   await sharp(raw).png({ palette: true, quality: 95, effort: 7 }).toFile(path.join(OUT, `${name}.png`));
   console.log(`做好 ${name}.png`);

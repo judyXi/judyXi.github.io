@@ -45,7 +45,7 @@ const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}\
 
 // ── 瀏覽器 ─────────────────────────────────────────────
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "big-sign-"));
-const proc = spawn(EXE, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "--disable-renderer-backgrounding", "--disable-background-timer-throttling", "about:blank"], { stdio: "ignore" });
+const proc = spawn(EXE, ["--headless=new", "--mute-audio", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "--disable-renderer-backgrounding", "--disable-background-timer-throttling", "about:blank"], { stdio: "ignore" });
 const portFile = path.join(dir, "DevToolsActivePort");
 const [port, wsPath] = (await until(() => fs.existsSync(portFile) && /devtools/.test(fs.readFileSync(portFile, "utf8")) && fs.readFileSync(portFile, "utf8"), "瀏覽器開好", 20000)).split("\n");
 const connect = (url) =>

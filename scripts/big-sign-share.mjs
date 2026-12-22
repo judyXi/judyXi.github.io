@@ -52,7 +52,7 @@ try {
   const file = path.join(tmp, "share.html");
   const shot = path.join(tmp, "share.png");
   fs.writeFileSync(file, html);
-  execFileSync(exe, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2", "--window-size=1200,630", "--virtual-time-budget=8000", `--user-data-dir=${path.join(tmp, "p")}`, `--screenshot=${shot}`, pathToFileURL(file).href], { stdio: "ignore", timeout: 60000 });
+  execFileSync(exe, ["--headless=new", "--mute-audio", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2", "--window-size=1200,630", "--virtual-time-budget=8000", `--user-data-dir=${path.join(tmp, "p")}`, `--screenshot=${shot}`, pathToFileURL(file).href], { stdio: "ignore", timeout: 60000 });
   fs.mkdirSync(OUT, { recursive: true });
   await sharp(shot).resize(1200, 630).png({ palette: true, quality: 90, compressionLevel: 9 }).toFile(path.join(OUT, "share.png"));
   console.log("寫好了", path.join(OUT, "share.png"), Math.round(fs.statSync(path.join(OUT, "share.png")).size / 1024) + "KB");

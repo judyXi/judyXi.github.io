@@ -63,7 +63,7 @@ const exe = [
 if (!exe) throw new Error("找不到 Edge 或 Chrome，請用 BROWSER_PATH 指定位置");
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ai-oops-"));
-const browser = spawn(exe, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${tmp}`, "--hide-scrollbars", "--no-first-run", "about:blank"], { stdio: "ignore" });
+const browser = spawn(exe, ["--headless=new", "--mute-audio", "--remote-debugging-port=0", `--user-data-dir=${tmp}`, "--hide-scrollbars", "--no-first-run", "about:blank"], { stdio: "ignore" });
 
 async function until(fn, what, ms = 20000) {
   const end = Date.now() + ms;
