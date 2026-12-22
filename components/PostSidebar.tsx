@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { categories, getTags, tagSlug, type Post } from "@/lib/posts";
+import { thumb } from "@/lib/images";
 import type { Heading } from "@/components/MarkdownContent";
 import Toc from "@/components/Toc";
 
@@ -14,7 +15,7 @@ export default function PostSidebar({ posts, currentSlug, headings }: Props) {
   const current = new Set(posts.find((p) => p.slug === currentSlug)?.tags.map(tagSlug));
 
   return (
-    <aside aria-label="側欄" className="min-w-0 flex flex-col gap-10">
+    <aside aria-label="側欄" className="hidden min-w-0 lg:flex flex-col gap-10">
       <section>
         <h2 className="side-title">最新文章</h2>
         <ul className="divide-y divide-[#8C9A84]/20">
@@ -23,7 +24,7 @@ export default function PostSidebar({ posts, currentSlug, headings }: Props) {
               <Link href={`/blog/${p.slug}`} className="side-row !justify-start !items-start">
                 {p.coverImage ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.coverImage} alt="" loading="lazy" className="w-14 h-14 shrink-0 rounded-xl object-cover" />
+                  <img src={thumb(p.coverImage)} alt="" loading="lazy" className="w-14 h-14 shrink-0 rounded-xl object-cover" />
                 ) : (
                   <span className={`w-14 h-14 shrink-0 rounded-xl ${p.coverColor}`} />
                 )}

@@ -1,6 +1,7 @@
 import fs from "fs";
 import os from "os";
 import path from "path";
+import { thumb } from "@/lib/images";
 
 // ── Obsidian BLOG 資料夾路徑 ──────────────────────────
 // Windows 反斜線 & 正斜線都支援
@@ -32,6 +33,8 @@ export interface Post {
   slug: string;
   title: string;
   excerpt: string;
+  /** 沒寫摘要、直接拿第一段來用：文章頁就不要再放一次，不然同一段會看到兩遍 */
+  excerptFromBody: boolean;
   content: string;
   date: string;
   readTime: number;
@@ -230,9 +233,10 @@ function coverColor(tags: string[], i: number): string {
 // ── 分類：frontmatter 有 category 就用，否則依 tags 判斷 ──
 // 「生活解答」只有在真的有文章時才出現在分類列（見檔案最後的 categories）
 const BASE_CATEGORIES = ["全部", "AI 觀察", "工具與工作流", "閱讀"];
-const OPTIONAL_CATEGORIES = ["生活解答"];
+// 「其他」也一樣：真的有文章掉進去才出現，免得那篇在分類列裡點不到
+const OPTIONAL_CATEGORIES = ["生活解答", "其他"];
 const READING_TAGS = ["閱讀", "閱讀心得", "書評", "臺灣文學"];
-const TOOL_TAGS = ["教學", "kindle", "koreader", "obsidian", "第二大腦", "grok bot", "claude"];
+const TOOL_TAGS = ["教學", "kindle", "koreader", "obsidian", "第二大腦", "grok bot", "claude", "ai工具", "本地端部署", "comfyui"];
 const AI_TAGS = ["ai", "創業", "職涯", "自我成長", "一人公司"];
 function categoryFromTags(tags: string[]): string {
   const lower = tags.map((t) => t.toLowerCase());
@@ -280,6 +284,7 @@ function readPost(fp: string, fn: string, i: number, preview: boolean): Post | n
     slug: (fm.slug && toSlug(fm.slug, "")) || toSlug(title, fn),
     title,
     excerpt,
+    excerptFromBody: !fm.excerpt,
     content: processedContent,
     date: displayDate,
     readTime: calcReadTime(processedContent),
@@ -367,6 +372,45 @@ export function getAllSlugs(): string[] {
   return getPosts().map((p) => p.slug);
 }
 
+
+// ── 列表卡片 ─────────────────────────────────────────
+/** 列表只需要這些；整篇內文不要跟著送到讀者的手機 */
+export interface PostCardData {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  category: string;
+  tags: string[];
+  readTime: number;
+  image: string;
+}
+
+export const toCard = (p: Post): PostCardData => ({
+  slug: p.slug, title: p.title, excerpt: p.excerpt, date: p.date, category: p.category,
+  tags: p.tags, readTime: p.readTime, image: p.coverImage && thumb(p.coverImage),
+});
+
+/** 看完這篇，接著看哪幾篇：標籤越像越前面（很多篇都有的標籤比較不算數），同分的先放新的 */
+export function relatedPosts(post: Post, all: Post[] = getPosts(), count = 3): Post[] {
+  const used = new Map<string, number>();
+  for (const p of all) for (const t of new Set(p.tags.map(tagSlug))) used.set(t, (used.get(t) ?? 0) + 1);
+  const mine = new Set(post.tags.map(tagSlug));
+  const score = (p: Post) =>
+    [...new Set(p.tags.map(tagSlug))].reduce((sum, t) => sum + (mine.has(t) ? 1 / used.get(t)! : 0), 0) + (p.category === post.category ? 0.3 : 0);
+  return all.filter((p) => p.slug !== post.slug)
+    .map((p) => ({ p, s: score(p) }))
+    .sort((a, b) => b.s - a.s || (a.p.date < b.p.date ? 1 : -1))
+    .slice(0, count).map(({ p }) => p);
+}
+
+/** 跟某個工具最有關的一篇（看工具清單的 topics），沒有就不推薦 */
+export function relatedToTool(topics: string[] = [], all: Post[] = getPosts()): Post | null {
+  const want = new Set(topics.map(tagSlug));
+  const hits = (p: Post) => p.tags.filter((t) => want.has(tagSlug(t))).length;
+  const best = [...all].sort((a, b) => hits(b) - hits(a) || (a.date < b.date ? 1 : -1))[0];
+  return best && hits(best) ? best : null;
+}
 
 // ── 標籤 ─────────────────────────────────────────────
 // 大小寫不同視為同一個標籤；網址用 ASCII（中文用雜湊），避免靜態匯出的路徑問題

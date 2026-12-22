@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "關於閱讀挑戰 — Judy's Blog",
-  description: "Bradbury 閱讀挑戰是什麼。",
-};
+export const metadata = pageMeta({ title: "關於閱讀挑戰", description: "Bradbury 閱讀挑戰是什麼。", path: "/bradbury/about" });
 
 const heading = "font-heading text-[1.5rem] font-bold text-[#2D3A31] mb-4";
 

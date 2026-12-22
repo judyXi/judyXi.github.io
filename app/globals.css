@@ -67,7 +67,7 @@ body {
 .obsidian-content > :first-child { margin-top: 0; }
 .obsidian-content p { margin: 0 0 1.5em; white-space: pre-line; }
 .obsidian-content h2, .obsidian-content h3, .obsidian-content h4 {
-  color: #2D3A31; font-family: var(--font-heading); font-weight: 700; line-height: 1.5; scroll-margin-top: 6rem;
+  font-variant-numeric: lining-nums; color: #2D3A31; font-family: var(--font-heading); font-weight: 700; line-height: 1.5; scroll-margin-top: 6rem;
 }
 .obsidian-content h2 { margin: 2.6em 0 .8em; font-size: 1.75rem; }
 .obsidian-content h2::before { content: ""; display: block; width: 2.5rem; height: 4px; margin-bottom: .6rem; border-radius: 99px; background: #C27B66; }
@@ -130,6 +130,38 @@ body {
 
   .post-card { border: 1px solid rgba(140,154,132,.22); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
   .group:hover > .post-card, a.post-card:hover { transform: translateY(-3px); border-color: #C27B66; box-shadow: 0 14px 30px -16px rgba(45,58,49,.4); }
+
+  /* 文章、工具卡片：手機是一列（左圖右字），平板以上是直的。-row 不管多寬都是一列 */
+  .post-item, .tool-item { display: flex; width: 100%; min-width: 0; gap: .875rem; padding: .75rem; border-radius: 1.25rem; background: #fff; box-shadow: 0 2px 8px rgba(45,58,49,.06); }
+  .post-item-pic, .tool-item-pic { display: flex; flex: none; align-items: center; justify-content: center; overflow: hidden; border-radius: .75rem; background: #EDE6DD; }
+  .post-item-pic { width: 6.5rem; height: 5.25rem; }
+  .tool-item-pic { width: 7.75rem; aspect-ratio: 1200 / 630; align-self: flex-start; }
+  .post-item-pic img, .tool-item-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .post-item-text, .tool-item-text { display: flex; flex: 1; min-width: 0; flex-direction: column; }
+  .post-item-title, .tool-item-name { color: #2D3A31; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; transition: color .2s; }
+  .tool-item-name { text-wrap: balance; }
+  .tool-item-help { text-wrap: pretty; }
+  .post-item-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .post-item-excerpt { display: none; }
+  .post-item-meta, .tool-item-meta { margin-top: auto; padding-top: .25rem; color: var(--color-muted); font-size: .875rem; line-height: 1.6; }
+  .post-item-time { display: none; }
+  .tool-item-help { margin-top: .125rem; color: var(--color-text); font-size: .9375rem; line-height: 1.6; }
+  .tool-item-new { display: inline-block; margin-left: .4rem; padding: 0 .5rem; border-radius: 99px; background: #9E4F39; color: #fff; font: 700 .75rem/1.6 var(--font-body); vertical-align: .15em; }
+
+  @media (min-width: 640px) {
+    .post-item:not(.post-item-row), .tool-item:not(.tool-item-row) { flex-direction: column; gap: 0; padding: 0; overflow: hidden; border-radius: 1.5rem; }
+    .post-item:not(.post-item-row) .post-item-pic, .tool-item:not(.tool-item-row) .tool-item-pic { width: 100%; border-radius: 0; }
+    .post-item:not(.post-item-row) .post-item-pic { height: auto; aspect-ratio: 16 / 10; }
+    .post-item:not(.post-item-row) .post-item-text, .tool-item:not(.tool-item-row) .tool-item-text { padding: 1.125rem 1.375rem 1.25rem; }
+    .post-item:not(.post-item-row) .post-item-title, .tool-item:not(.tool-item-row) .tool-item-name { font-size: 1.25rem; }
+    .post-item:not(.post-item-row) .post-item-excerpt { display: -webkit-box; margin-top: .5rem; overflow: hidden; color: var(--color-text); font-size: 1rem; line-height: 1.75; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .post-item:not(.post-item-row) .post-item-meta, .tool-item:not(.tool-item-row) .tool-item-meta { padding-top: .75rem; font-size: .9375rem; }
+    .tool-item:not(.tool-item-row) .tool-item-help { font-size: 1rem; }
+    .post-item-row, .tool-item-row { gap: 1.125rem; padding: .875rem; }
+    .post-item-row .post-item-pic { width: 9rem; height: 6rem; }
+    .post-item-row .post-item-title { -webkit-line-clamp: 2; }
+    .post-item-time { display: inline; }
+  }
 }
 
 ::selection {
@@ -210,8 +242,10 @@ body {
   }
 
   /* Heading font */
+  /* lining-nums：標題裡的數字站在同一條線上，「16GB」「7 秒」才不會高高低低 */
   .font-heading {
     font-family: var(--font-heading);
+    font-variant-numeric: lining-nums;
   }
 }
 

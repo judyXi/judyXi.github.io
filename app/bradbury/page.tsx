@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import BradburyList from "@/components/BradburyList";
+import { pageMeta } from "@/lib/seo";
 import { GOAL, KINDS, entryTitle, getEntries, getStats, pieceLabel } from "@/lib/bradbury";
 
-export const metadata = {
-  title: "閱讀挑戰 — Judy's Blog",
+export const metadata = pageMeta({
+  title: "閱讀挑戰",
   description: "每天讀一篇就算一天，短篇、散文、詩三選一，讀更多是加碼；累計 1000 天。",
-};
+  path: "/bradbury",
+});
 
 export default function BradburyPage() {
   const entries = getEntries();

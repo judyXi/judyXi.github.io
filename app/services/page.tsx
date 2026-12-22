@@ -1,13 +1,15 @@
 import Image from "next/image";
 import { ArrowDown, ArrowRight, CirclePlay } from "lucide-react";
 import InquiryBuilder from "@/components/InquiryBuilder";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { FAQ, PACKAGES, PROCESS, SERVICES_SETTINGS, TONE_LABEL, type ServicePackage, type Tone } from "@/lib/services";
 
-export const metadata = {
-  title: "接案服務：表單自動化、一頁式網站、AI 工作流 — Judy's Blog",
+export const metadata = pageMeta({
+  title: "接案服務：表單自動化、一頁式網站、AI 工作流",
   description: "幫小店把重複的事交給工具：Google 表單與試算表自動化、小店一頁式網站、AI 工作流與筆記整理。每一種都有可以先玩的示範。",
-};
+  path: "/services",
+});
 
 const TONE_CLASS: Record<Tone, string> = {
   ok: "bg-[#E2F2E7] text-[#2F6B45]",

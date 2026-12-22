@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import PostCard from "@/components/PostCard";
-import type { Post } from "@/lib/posts";
+import type { PostCardData } from "@/lib/posts";
 
 interface Props {
-  posts: Post[];
+  posts: PostCardData[];
   categories: string[];
 }
 
@@ -37,19 +37,16 @@ export default function BlogClient({ posts, categories }: Props) {
   return (
     <div>
       {/* ─── PAGE HEADER ─────────────────────────────── */}
-      <section className="relative py-12 lg:py-16 paper-grain overflow-hidden">
+      <section className="relative py-6 sm:py-10 lg:py-12 paper-grain overflow-hidden">
         <div className="absolute top-10 right-20 w-72 h-72 bg-[#DCCFC2]/20 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-10 w-56 h-56 bg-[#8C9A84]/8 rounded-full blur-3xl" />
-        <div className="relative max-w-6xl mx-auto px-6 sm:px-8">
-          <span className="text-xs tracking-[0.2em] uppercase text-muted block mb-4 font-medium">
-            All Posts
-          </span>
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-[#2D3A31] mb-4">
+        <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
+          <h1 className="font-heading text-3xl sm:text-5xl font-bold leading-[1.35] text-[#2D3A31] mb-1 sm:mb-3">
             所有文章
           </h1>
-          <p className="text-lg text-text max-w-lg">
+          <p className="text-base sm:text-lg text-text max-w-lg">
             {posts.length > 0
-              ? `${posts.length} 篇文章，持續更新中。`
+              ? `${posts.length} 篇，照主題挑，或直接搜尋。`
               : "文章正在同步中..."}
           </p>
         </div>
@@ -87,8 +84,8 @@ export default function BlogClient({ posts, categories }: Props) {
       </section>
 
       {/* ─── POSTS GRID ──────────────────────────────── */}
-      <section className="py-10 lg:py-14">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8">
+      <section className="py-6 sm:py-10 lg:py-12">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
           {posts.length === 0 ? (
             <div className="text-center py-24 bg-white rounded-3xl shadow-soft-sm">
               <span className="block text-5xl mb-4">🌿</span>
@@ -101,20 +98,18 @@ export default function BlogClient({ posts, categories }: Props) {
             <div className="text-center py-24 bg-white rounded-3xl shadow-soft-sm">
               <span className="block text-5xl mb-4">🔍</span>
               <p className="font-heading text-2xl font-bold text-[#2D3A31]">找不到相關文章</p>
-              <p className="text-text mt-2 text-sm">換個關鍵字試試看吧</p>
+              <p className="text-text mt-2 text-sm">換個關鍵字，或按「全部」看看</p>
             </div>
           ) : (
             <>
-              <p className="text-base text-muted mb-8">
-                共 {filtered.length} 篇文章
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              <p role="status" className="sr-only">共 {filtered.length} 篇文章</p>
+              <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
                 {filtered.map((post) => (
-                  <div key={post.slug}>
-                    <PostCard post={post} />
-                  </div>
+                  <li key={post.slug} className="flex">
+                    <PostCard post={post} heading="h2" />
+                  </li>
                 ))}
-              </div>
+              </ul>
             </>
           )}
         </div>
