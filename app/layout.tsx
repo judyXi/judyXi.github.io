@@ -13,7 +13,8 @@ const FONT_CSS =
   "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap";
 // 字型樣式表有 200KB，直接用 link 會擋住整頁，慢網路要多等好幾秒。
 // 改由這一小段放進去：文字先用系統字型出現，字型好了再換（寬度對齊的替身字型在 globals.css）。
-const LOAD_FONTS = `{const l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONT_CSS)};document.head.appendChild(l)}`;
+// 先標成「列印用」，載好才換成全部：iPhone 的瀏覽器會等樣式表，Google 一直不回應時整頁空白，列印用的就不等。
+const LOAD_FONTS = `{const l=document.createElement("link");l.rel="stylesheet";l.media="print";l.onload=()=>{l.media="all"};l.href=${JSON.stringify(FONT_CSS)};document.head.appendChild(l)}`;
 
 // 每頁自己有寫就用自己的；沒寫的頁，至少貼到 LINE 還有圖和一句介紹
 export const metadata: Metadata = {
