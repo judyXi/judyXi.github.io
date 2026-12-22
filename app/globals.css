@@ -14,9 +14,9 @@
   --color-white:      #FFFFFF;
 
   /* Font */
-  --font-heading: 'Playfair Display', 'Noto Serif TC', Georgia, serif;
-  --font-body:    'Source Sans 3', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
-  --font-sans:    'Source Sans 3', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-heading: 'Playfair Display', 'Playfair Fallback', 'Noto Serif TC', Georgia, serif;
+  --font-body:    'Source Sans 3', 'Source Fallback', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-sans:    'Source Sans 3', 'Source Fallback', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
 
   /* 閱讀用文字色：米白底上對比都超過 4.5:1 */
   --color-text:       #34433A;
@@ -33,6 +33,14 @@
   --animate-fade-in: fade-in 0.6s ease-out;
   --animate-slide-up: slide-up 0.7s ease-out;
 }
+
+/* ─── 字型還沒到時的替身 ─────────────────────────────── */
+/* 用手機、電腦內建的字型，把英文和數字的寬度調到跟正式字型一樣，換上去時才不會重新斷行。
+   只管英文、數字和常用半形標點；中文每個字本來就一樣寬，不用調。 */
+@font-face { font-family: 'Source Fallback'; font-weight: 100 500; src: local('Arial'), local('Roboto'); size-adjust: 91.5%; ascent-override: 112%; descent-override: 44%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026; }
+@font-face { font-family: 'Source Fallback'; font-weight: 600 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 91.4%; ascent-override: 112%; descent-override: 44%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026; }
+@font-face { font-family: 'Playfair Fallback'; font-weight: 100 500; src: local('Georgia'), local('Noto Serif'); size-adjust: 100%; ascent-override: 108%; descent-override: 25%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026; }
+@font-face { font-family: 'Playfair Fallback'; font-weight: 600 900; src: local('Georgia Bold'), local('Georgia-Bold'), local('Noto Serif Bold'), local('NotoSerif-Bold'); size-adjust: 88.8%; ascent-override: 122%; descent-override: 28%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026; }
 
 /* ─── Base ───────────────────────────────────────────── */
 * { box-sizing: border-box; }
