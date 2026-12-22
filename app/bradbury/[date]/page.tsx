@@ -107,7 +107,7 @@ export default async function BradburyDayPage({ params }: Props) {
         {/* 只放有寫的：沒寫的那篇心得、今日小結都不出現 */}
         {written.length > 0 && (
           <section>
-            <h2 className={heading}>三篇心得</h2>
+            <h2 className={heading}>今天的心得</h2>
             <div className="space-y-10">
               {written.map(({ key, label }) => (
                 <div key={key}>

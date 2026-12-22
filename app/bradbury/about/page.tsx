@@ -38,7 +38,7 @@ export default function BradburyAboutPage() {
         <section>
           <h2 className={heading}>我的做法</h2>
           <ul className="list-disc pl-6 space-y-2">
-            <li>每天一篇短篇、一篇散文、一首詩。</li>
+            <li>每天讀一篇就算一天，短篇、散文、詩三選一，讀更多是加碼。</li>
             <li>目標是累計 1000 天。</li>
             <li>漏讀不歸零，只累計實際讀了的日子。</li>
             <li>這裡只放原文連結和我的心得，不轉載作品全文。</li>
