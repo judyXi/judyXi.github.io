@@ -66,6 +66,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/relatives",
+    name: "過年親戚連環問",
+    tag: "小遊戲",
+    help: "親戚一直問，看你怎麼撐過 90 秒。",
+    intro: "年終、對象、買房輪流問，三句裡選一句回他。玩完有一張能存的圍爐戰報。",
+    size: "57 題隨機出",
+    time: "一局 90 秒",
+    cta: "坐下吃飯",
+    image: { src: "/images/relatives/share.png", alt: "圍爐桌上，親戚同時問年終、對象和買房，被問的人端出一條魚" },
+  },
+  {
+    added: "2026-12-23",
     href: "/cat-sitter",
     name: "貓保母交接單",
     tag: "免費工具",

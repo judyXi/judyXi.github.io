@@ -72,7 +72,7 @@ const track = (file) => ({ file, start: 0, end: 2 });
 const DEF = {
   folder: "/x/", sounds: ["press", "good", "special", "end"],
   music: { beat: 0.5, enter: 0, base: track("m.mp3"), layers: [track("m1.mp3"), track("m2.mp3")] },
-  mix: { music: 0.6, layers: [[0, 0], [0.5, 0], [0.5, 0.5]] },
+  mix: { music: 0.6, out: 1, layers: [[0, 0], [0.5, 0], [0.5, 0.5]] },
 };
 
 test("找得到每個遊戲的聲音", () => assert.ok(copies.length >= 4, copies.join()));
