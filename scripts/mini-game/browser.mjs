@@ -120,9 +120,9 @@ export async function launch() {
     /** 真的下載一個檔案，搬到指定的位置 */
     const download = async (to, act) => {
       const box = fs.mkdtempSync(path.join(dir, "dl-"));
-      await root.cdp("Browser.setDownloadBehavior", { behavior: "allow", browserContextId, downloadPath: box });
+      await root.cdp("Browser.setDownloadBehavior", { behavior: "allow", browserContextId, downloadPath: box, eventsEnabled: true });
       await act();
-      const name = await until(() => fs.readdirSync(box).find((f) => !f.endsWith(".crdownload") && !f.endsWith(".tmp")), "下載完成");
+      const name = await until(() => fs.readdirSync(box).find((f) => !f.endsWith(".crdownload") && !f.endsWith(".tmp")), "下載完成", 30000);
       await sleep(100);
       fs.mkdirSync(path.dirname(to), { recursive: true });
       fs.copyFileSync(path.join(box, name), to);
