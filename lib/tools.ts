@@ -78,6 +78,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/just-a-drink",
+    name: "我只是想買個東西",
+    tag: "小遊戲",
+    help: "擋掉會員、集點、加購，看你多久才付得到錢。",
+    intro: "拿一瓶飲料去結帳，一路說不用謝謝。最後拿到一張能存的收據。",
+    size: "8 關",
+    time: "約 1 分半",
+    cta: "去結帳",
+    image: { src: "/images/just-a-drink/share.png", alt: "拿著一瓶飲料站在結帳機前面，機器問有會員嗎，後面排了一整排人" },
+  },
+  {
+    added: "2026-12-23",
     href: "/cat-can",
     name: "四隻貓分罐頭",
     tag: "小遊戲",

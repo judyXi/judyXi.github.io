@@ -1,0 +1,315 @@
+/* 「我只是想買個東西」。顏色和 Art.tsx 的 C 同一組。 */
+.jd-page { --wall: #D3E6D6; --green: #2C6249; --green-dark: #214B38; --ink: #1F2B25; --coral: #EC7352; --coral-dark: #CC5637; --mustard: #F3BA4D; --cream: #FFF8EA;
+  color: #1F2B25; background: #F9F8F4; min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); }
+.jd-page-shop { background: #D3E6D6; }
+
+/* ─── 冰箱 ─────────────────────────────────────────── */
+.jd-fridge { position: relative; margin-top: .9rem; padding: .7rem .7rem 4.6rem; border-radius: 1.6rem; background: #8CBF93; overflow: hidden; }
+.jd-fridge ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #E9F6F1; border-radius: 1rem; overflow: hidden; }
+.jd-fridge li + li { border-left: 3px solid #BDD7C3; }
+.jd-pick { width: 100%; padding: .8rem .2rem 0; display: flex; flex-direction: column; align-items: center; gap: .8rem; cursor: pointer; touch-action: manipulation; border-bottom: .8rem solid #BDD7C3; transition: background-color .15s; }
+.jd-pick svg { max-width: 100%; height: clamp(7.5rem, 25svh, 12rem); transition: transform .25s cubic-bezier(.3,1.5,.6,1); transform-origin: 50% 100%; }
+.jd-pick:focus-visible { outline-offset: -5px; border-radius: 1rem; }
+.jd-tag { display: grid; justify-items: center; line-height: 1.4; }
+.jd-tag b { font-size: 1.0625rem; }
+.jd-tag span { margin-top: .2rem; padding: .05rem .8rem; border-radius: 9rem; background: #FFF8EA; font-weight: 700; }
+@media (hover: hover) { .jd-pick:hover { background: #FFF8EA; } .jd-pick:hover svg { transform: translateY(-4px) rotate(-3deg); } }
+.jd-pick.is-taken svg { transform: translateY(1.4rem) scale(1.06); transition-delay: .2s; }
+.jd-hand { position: absolute; bottom: 0; width: 5.6rem; margin-left: -2.8rem; pointer-events: none; transition: left .28s ease-out; }
+.jd-hand svg { display: block; width: 100%; margin-bottom: -4.4rem; animation: jd-reach 1.8s ease-in-out infinite alternate; }
+.jd-hand.is-grabbing svg { animation: none; transform: translateY(-3.2rem); transition: transform .22s ease-out; }
+@keyframes jd-reach { from { transform: translateY(.5rem); } to { transform: translateY(-.7rem) rotate(2deg); } }
+.jd-loading { margin-top: .8rem; font-weight: 700; animation: jd-late .01s 1.5s both; }
+@keyframes jd-late { from { opacity: 0; } to { opacity: 1; } }
+
+/* ─── 櫃檯 ─────────────────────────────────────────── */
+.jd-stage { position: relative; margin: .7rem auto 0; max-width: 40rem; min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); background: #2C6249; transition: background-color .9s; scroll-margin-top: 4rem; overflow: clip; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.jd-board { position: sticky; top: 4rem; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; padding: .25rem 2.9rem .55rem .5rem; background: #1F3329; color: #DDEBDD; font-size: .9375rem; line-height: 1.6; white-space: nowrap; }
+.jd-board b { color: #F3BA4D; font-size: 1.0625rem; }
+/* 靜音鈕：一根手指按得到，圖示只有一半大。計分列上的那顆貼在右邊，跟著計分列固定在畫面上 */
+.jd-sound { flex: none; border-radius: 50%; cursor: pointer; margin: -.5rem -.6rem -.75rem 0; color: #1F2B25; -webkit-tap-highlight-color: transparent; }
+.jd-board .jd-sound { position: absolute; top: 0; right: 0; margin: 0; padding-bottom: .6rem; color: #DDEBDD; }
+@media (hover: hover) { .jd-sound:hover { color: #2C6249; } .jd-board .jd-sound:hover { color: #F3BA4D; } }
+.jd-scene { display: block; width: 100%; height: min(46.9vw, 18.75rem, 25vh); height: min(46.9vw, 18.75rem, 25svh); min-height: 8.6rem; background: #D3E6D6; }
+.jd-counter { padding: 1.05rem .8rem 1rem; }
+.jd-bubble { position: relative; padding: .7rem 1rem 1rem; border-radius: 1.4rem; background: #FFFDF7; min-height: 16.5rem; }
+.jd-bubble::before { content: ""; position: absolute; top: -.95rem; left: 13%; border: .55rem solid transparent; border-top: 0; border-bottom: 1rem solid #FFFDF7; transition: left .3s; }
+.jd-from-clerk::before { left: 32%; }
+
+.jd-progress { display: flex; align-items: center; gap: .55rem; font-size: .8125rem; line-height: 1.5; color: #4C5A52; font-weight: 700; }
+.jd-progress i { flex: 1; height: .5rem; border-radius: 9rem; background: #E3E6DA; overflow: hidden; }
+.jd-progress i b { display: block; height: 100%; border-radius: 9rem; background: #EC7352; transition: width .5s; }
+
+.jd-gate { animation: jd-pop .3s cubic-bezier(.3,1.4,.6,1) both; }
+@keyframes jd-pop { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.jd-line { margin: .45rem 0 .8rem; }
+.jd-line h2 { font-size: 1.3125rem; font-weight: 700; line-height: 1.4; outline: none; }
+.jd-phrase { display: inline-block; }
+.jd-lead, .jd-aside { font-size: 1rem; line-height: 1.55; color: #44524A; }
+.jd-hint { min-height: 1.6rem; text-align: center; font-size: .9375rem; line-height: 1.6; color: #44524A; }
+
+.jd-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.jd-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+
+/* ─── 起伏 ─────────────────────────────────────────── */
+/* 顏色慢慢變熱，換一段才變一次，不會閃 */
+.jd-heat-1 { background: #5A6F31; }
+.jd-heat-2 { background: #A3691C; }
+.jd-heat-3 { background: #A83E22; }
+/* 插頭一拔就安靜下來，這一下要快 */
+.jd-stage.is-quiet { background: #22372D; transition-duration: .2s; }
+.jd-warm { transition: opacity .9s; }
+.is-quiet .jd-warm { transition-duration: .2s; }
+.jd-fuse { position: absolute; left: 0; right: 0; bottom: 0; height: .375rem; background: #37503F; overflow: hidden; }
+.jd-fuse i { display: block; height: 100%; transform-origin: 0 50%; transition: transform .26s linear, background-color .3s; }
+/* 計分列固定在選單下面。底下多留一點，畫面很矮、捲到問題的時候，計分列和靜音鈕才不會被推到選單後面 */
+.jd-top { position: relative; margin-bottom: -.75rem; }
+.jd-top::after { content: ""; display: block; height: .75rem; }
+.jd-tip { position: absolute; z-index: 1; left: .5rem; top: 2.8rem; font-size: .8125rem; font-weight: 700; line-height: 1.5; color: #1F2B25; }
+.jd-tip span { padding: .1rem .6rem; border-radius: 9rem; background: #FFFDF7; }
+.jd-tick { display: inline-block; animation: jd-tick .3s ease-out; }
+@keyframes jd-tick { 30% { transform: scale(1.7); } }
+
+/* 小動作的字從手指那裡飄起來；擋掉和被拐到的字蓋在店裡，計分列正下方，每種大小的畫面都看得到 */
+.jd-fly, .jd-shout { position: absolute; pointer-events: none; white-space: nowrap; font-weight: 900; line-height: 1; visibility: hidden;
+  text-shadow: 0 0 .28rem #FFFDF7, 0 0 .1rem #FFFDF7, .1rem .1rem 0 #FFFDF7, -.1rem -.1rem 0 #FFFDF7, .1rem -.1rem 0 #FFFDF7, -.1rem .1rem 0 #FFFDF7; }
+.jd-fly { z-index: 3; font-size: 1.375rem; color: #2C6249; animation: jd-fly .65s cubic-bezier(.2,.9,.3,1); }
+.jd-shout { left: 46%; top: calc(100% + .7rem); font-size: 1.875rem; color: #2C6249; animation: jd-shout .8s cubic-bezier(.2,.9,.3,1); }
+.jd-shout.is-big { font-size: 2.375rem; color: #B4431F; }
+.jd-shout-lured, .jd-shout-oops { color: #B4431F; animation-name: jd-flop; }
+.jd-shout-off { font-size: 3.25rem; color: #B4431F; }
+@keyframes jd-fly { 0% { visibility: visible; opacity: 0; transform: translate(-50%, 0) rotate(-7deg) scale(.5); } 22% { opacity: 1; transform: translate(-50%, -80%) rotate(-7deg) scale(1.18); } 70% { opacity: 1; transform: translate(-50%, -110%) rotate(-7deg); } 100% { visibility: visible; opacity: 0; transform: translate(-50%, -150%) rotate(-7deg); } }
+@keyframes jd-shout { 0% { visibility: visible; opacity: 0; transform: translate(-50%, .6rem) rotate(-6deg) scale(.4); } 18% { opacity: 1; transform: translate(-50%, 0) rotate(-6deg) scale(1.2); } 32%, 76% { opacity: 1; transform: translate(-50%, 0) rotate(-6deg); } 100% { visibility: visible; opacity: 0; transform: translate(-50%, -.4rem) rotate(-6deg); } }
+@keyframes jd-flop { 0% { visibility: visible; opacity: 0; transform: translate(-50%, -1rem) scale(1.4); } 20% { opacity: 1; transform: translate(-50%, .3rem) scale(1, .86); } 32%, 78% { opacity: 1; transform: translate(-50%, .2rem); } 100% { visibility: visible; opacity: 0; transform: translate(-50%, 1.4rem); } }
+
+.jd-jolt-a { animation: jd-jolt-a .32s linear; }
+.jd-jolt-b { animation: jd-jolt-b .32s linear; }
+@keyframes jd-jolt-a { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
+@keyframes jd-jolt-b { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
+
+/* 店員越問越快，機器越求越急 */
+.jd-rush, .jd-beg { display: inline-block; transform-origin: 0 60%; animation: jd-rush .26s cubic-bezier(.2,1.3,.5,1); }
+.jd-rush-2 { animation-duration: .2s; font-size: 1.08em; }
+.jd-rush-3 { animation-duration: .15s; font-size: 1.16em; }
+.jd-rush-4 { animation-duration: .1s; font-size: 1.24em; }
+@keyframes jd-rush { from { opacity: 0; transform: translateX(3rem) skewX(-18deg); } }
+.jd-beg-3 { font-size: 1.08em; }
+
+/* ─── 按鈕 ─────────────────────────────────────────── */
+.jd-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .5rem 1.1rem; border-radius: 9rem; border: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.35;
+  color: #1F2B25; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; transition: background-color .15s, scale .1s; }
+.jd-btn:active { scale: .97; }
+.jd-btn:disabled { cursor: default; }
+.jd-yes { background: #EC7352; box-shadow: inset 0 -.28rem 0 #CC5637; padding-bottom: .7rem; }
+.jd-yes-2 { min-height: 4.2rem; font-size: 1.5rem; }
+.jd-yes-3 { min-height: 6.6rem; font-size: 2.25rem; animation: jd-jiggle .5s ease-in-out infinite alternate; }
+@keyframes jd-jiggle { from { transform: rotate(-.7deg); } to { transform: rotate(.7deg) scale(1.012); } }
+.jd-no { background: #FFFDF7; box-shadow: inset 0 0 0 2px #2C6249; }
+.jd-plain { background: #F3BA4D; min-height: 3.6rem; font-size: 1.1875rem; }
+.jd-dark { background: #2C6249; color: #FFFDF7; min-height: 3.2rem; }
+/* 看起來很小，按得到的範圍還是一根手指 */
+.jd-tiny { min-height: 2.75rem; min-width: 5.5rem; justify-self: center; padding: 0 .4rem; background: transparent; }
+.jd-tiny span { padding: .18rem .7rem; border-radius: 9rem; font-size: .8125rem; line-height: 1.5; box-shadow: inset 0 0 0 1.5px #7E8B83; background: #FFFDF7; white-space: nowrap; }
+@media (hover: hover) {
+  .jd-yes:hover { background: #F28A6C; } .jd-no:hover, .jd-tiny:hover span { background: #E6F1E6; } .jd-plain:hover { background: #F9CC72; } .jd-dark:hover { background: #214B38; }
+}
+
+/* ─── 各關 ─────────────────────────────────────────── */
+.jd-phone { justify-self: center; max-width: 100%; text-align: center; padding: .25rem 1.1rem; border-radius: .8rem; background: #1F3329; color: #BDF2CC; font-size: 1.1875rem; font-weight: 700; letter-spacing: .04em; }
+.jd-keypad { width: min(100%, 17rem); justify-self: center; margin-top: -.2rem; }
+
+.jd-posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+.jd-poster { position: relative; display: grid; align-content: center; justify-items: center; min-height: 4.4rem; padding: .35rem .2rem; border-radius: .7rem; cursor: pointer; touch-action: manipulation; line-height: 1.35; }
+.jd-poster:nth-child(odd) { rotate: -1.2deg; }
+.jd-poster:nth-child(even) { rotate: 1deg; }
+.jd-poster b { font-size: 1.0625rem; }
+.jd-poster span { font-size: .875rem; font-weight: 500; }
+.jd-poster[aria-pressed="true"] { box-shadow: 0 0 0 3px #FFFDF7, 0 0 0 6px #2C6249; }
+.jd-poster[aria-pressed="true"]::after { content: ""; position: absolute; right: -.35rem; top: -.45rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: #2C6249 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E") center / 78% no-repeat; }
+
+.jd-stuck { position: relative; display: grid; place-items: center; height: 5.6rem; }
+.jd-stuck .jd-no { min-width: 9.5rem; }
+.jd-sticker { position: absolute; top: 50%; left: 50%; width: 4.9rem; height: 4.9rem; border-radius: 50%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 2px 3px rgba(31,43,37,.28)); transition: transform .5s ease-in, opacity .45s .1s ease-in, visibility 0s .55s; }
+.jd-sticker-0 { transform: translate(-117%, -52%) rotate(-14deg); }
+.jd-sticker-1 { transform: translate(-50%, -45%) rotate(8deg); }
+.jd-sticker-2 { transform: translate(17%, -55%) rotate(-7deg); }
+.jd-sticker.is-off { pointer-events: none; opacity: 0; visibility: hidden; }
+.jd-sticker-0.is-off { transform: translate(-190%, 120%) rotate(-120deg); }
+.jd-sticker-1.is-off { transform: translate(-60%, 150%) rotate(80deg); }
+.jd-sticker-2.is-off { transform: translate(90%, 120%) rotate(130deg); }
+
+.jd-rows { display: grid; gap: .45rem; }
+.jd-rows li { position: relative; display: flex; align-items: center; gap: .6rem; padding: .15rem .35rem .15rem .5rem; border-radius: .9rem; background: #F2EEDF; animation: jd-pop .3s both; }
+.jd-rows svg { flex: none; width: 2.6rem; height: 3rem; overflow: visible; }
+.jd-rows li > span { flex: 1; min-width: 0; display: grid; line-height: 1.4; }
+.jd-rows b { font-size: 1rem; }
+.jd-rows small { font-size: .875rem; color: #44524A; }
+
+.jd-rows li > * { transition: opacity .15s; }
+.jd-rows .is-gone > :not(.jd-stamp) { opacity: .28; }
+.jd-stamp { position: absolute; right: 1rem; top: 50%; padding: .05rem .7rem; border: 2.5px solid #B4431F; border-radius: .5rem; color: #B4431F; font-size: 1rem; font-weight: 900; line-height: 1.5; transform: translateY(-50%) rotate(-8deg); animation: jd-stamp .22s cubic-bezier(.3,1.5,.6,1); }
+@keyframes jd-stamp { from { opacity: 0; transform: translateY(-50%) rotate(8deg) scale(2); } }
+
+.jd-track { position: relative; height: 8rem; border-radius: 1rem; background: repeating-linear-gradient(0deg, #E9E6D6 0 2px, transparent 2px 2rem) #F2EEDF; }
+.jd-runner { position: absolute; width: max-content; max-width: 100%; transition: left .32s cubic-bezier(.3,1.2,.5,1), top .32s cubic-bezier(.3,1.2,.5,1), transform .32s cubic-bezier(.3,1.2,.5,1); }
+.jd-runner .jd-btn { position: relative; z-index: 1; scroll-margin: 5rem 0 1rem; }
+.jd-legs { display: block; width: 3.6rem; height: 1.5rem; margin: -2px auto 0; overflow: visible; pointer-events: none; }
+.jd-leg { transform-origin: 20px 0; animation: jd-run .22s linear infinite alternate; }
+.jd-leg-2 { transform-origin: 40px 0; animation-direction: alternate-reverse; }
+@keyframes jd-run { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+.is-tired .jd-leg { animation: none; }
+.is-tired .jd-no { animation: jd-pant .7s ease-in-out infinite alternate; }
+@keyframes jd-pant { from { transform: none; } to { transform: scale(1.03, .95) translateY(2px); } }
+
+.jd-app { position: relative; display: grid; place-items: center; height: 8.6rem; border-radius: 1.2rem; background: #34506B; color: #FFFDF7; text-align: center; overflow: hidden; }
+.jd-app > p { grid-area: 1 / 1; }
+.jd-app-load { display: grid; gap: .5rem; justify-items: center; font-weight: 700; animation: jd-gone .01s 1.3s both; }
+.jd-app-load i { width: 9rem; height: .5rem; border-radius: 9rem; background: linear-gradient(#F3BA4D, #F3BA4D) no-repeat 0 0 / 0% 100% #22384D; animation: jd-fill 1.2s cubic-bezier(.1,.8,.3,1) forwards; }
+.jd-app-open { display: grid; gap: .3rem; line-height: 1.4; }
+.jd-app-open small { font-size: 1rem; }
+.jd-app-open b { font-size: 1.625rem; }
+.jd-app-open, .jd-app-ok { animation: jd-show .2s 1.3s both; }
+@keyframes jd-fill { 70% { background-size: 99% 100%; } 100% { background-size: 100% 100%; } }
+@keyframes jd-gone { to { opacity: 0; visibility: hidden; } }
+@keyframes jd-show { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+
+.jd-whisper { font-size: 1rem; line-height: 1.6; color: #44524A; }
+.jd-whisper b { color: #1F2B25; }
+.jd-pull { display: grid; justify-items: center; gap: .2rem; width: 100%; overflow: hidden; padding: .5rem 1rem .8rem; border-radius: 1.2rem; background: #F3BA4D; font-size: 1.375rem; font-weight: 700; line-height: 1.4; cursor: pointer; touch-action: manipulation; }
+.jd-plug { height: 5.6rem; max-width: 86%; overflow: visible; }
+.jd-plug-head { animation: jd-tug 1s ease-in-out infinite alternate; }
+@keyframes jd-tug { from { transform: none; } to { transform: translateX(9px); } }
+.jd-pull { transition: background-color .15s; }
+.jd-pull .jd-plug { transition: transform .18s cubic-bezier(.2,1.6,.5,1); }
+.jd-pull-2 .jd-plug { transform: translateX(-.4rem) rotate(-3deg) scale(1.05); }
+.jd-pull-3 .jd-plug { transform: translateX(.3rem) rotate(4deg) scale(1.1); }
+.jd-pull-2 .jd-plug-head { animation-duration: .4s; }
+.jd-pull-3 .jd-plug-head { animation-duration: .2s; }
+@media (hover: hover) { .jd-pull:hover { background: #F9CC72; } }
+
+.jd-coins { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; padding: .3rem 0; }
+.jd-coin { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; background: #C9CFC8; box-shadow: inset 0 0 0 .28rem #AEB6AE; font-size: 1.0625rem; font-weight: 700; }
+.jd-coin-50 { width: 3.5rem; height: 3.5rem; background: #F3BA4D; box-shadow: inset 0 0 0 .3rem #D99A2B; }
+.jd-coin-5 { width: 2.7rem; height: 2.7rem; }
+.jd-coin-1 { width: 2.4rem; height: 2.4rem; background: #E7B48E; box-shadow: inset 0 0 0 .24rem #CC8F66; }
+
+/* ─── 店裡的小動作 ─────────────────────────────────── */
+.jd-pop { transform-box: fill-box; transform-origin: 50% 100%; animation: jd-land .35s cubic-bezier(.3,1.6,.6,1) both; }
+@keyframes jd-land { from { transform: translateY(-26px) scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+.jd-sigh { animation: jd-sigh 2.2s ease-out both; }
+@keyframes jd-sigh { 0% { opacity: 0; transform: translateY(12px) scale(.7); } 14% { opacity: 1; transform: none; } 78% { opacity: 1; transform: translateY(-4px); } 100% { opacity: 0; transform: translateY(-12px); } }
+.jd-steam { animation: jd-steam 1.4s ease-in-out infinite alternate; }
+@keyframes jd-steam { from { opacity: .35; transform: translateY(4px); } to { opacity: .95; transform: translateY(-3px); } }
+
+/* 隊伍：走進來、嘆氣的時候整排往前倒、忍不住的時候抖腳。抖腳一秒只換幾格，舊手機才不會喘 */
+.jd-join { animation: jd-join .5s cubic-bezier(.2,1.2,.5,1); }
+@keyframes jd-join { from { transform: translateX(120px); } }
+.jd-heave-a .jd-guest { animation: jd-heave-a .55s ease-out; }
+.jd-heave-b .jd-guest { animation: jd-heave-b .55s ease-out; }
+@keyframes jd-heave-a { 35% { transform: translateY(7px) scaleY(.94); } 65% { transform: translateY(-4px); } }
+@keyframes jd-heave-b { 35% { transform: translateY(7px) scaleY(.94); } 65% { transform: translateY(-4px); } }
+.is-restless .jd-fidget { animation: jd-fidget .56s steps(2, jump-none) infinite alternate; }
+.is-restless .jd-fidget-1 { animation-duration: .42s; }
+.is-restless .jd-fidget-2 { animation-delay: -.3s; }
+@keyframes jd-fidget { from { transform: translate(-1.5px, 0); } to { transform: translate(1.5px, -3px); } }
+/* 機器：被擋掉往後彈、拐到人就跳舞、插頭被拉的時候發抖 */
+.jd-knock, .jd-dance { transform-box: fill-box; transform-origin: 40% 100%; }
+/* 被擋一次，彈回去又靠得更近 */
+.jd-near { transform-box: fill-box; transform-origin: 0 100%; transition: transform .45s cubic-bezier(.3,1.5,.5,1) .12s; }
+.jd-knock { animation: jd-knock .36s cubic-bezier(.2,.9,.4,1); }
+@keyframes jd-knock { 25% { transform: translateX(-13px) rotate(-9deg); } 60% { transform: translateX(3px) rotate(2deg); } }
+.jd-dance { animation: jd-dance .3s ease-in-out 2 alternate; }
+@keyframes jd-dance { to { transform: translateY(-9px) rotate(5deg); } }
+.jd-rattle { animation: jd-rattle .16s linear infinite; }
+@keyframes jd-rattle { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+.jd-ouch { visibility: hidden; animation: jd-ouch .42s linear; }
+@keyframes jd-ouch { 0%, 100% { visibility: visible; } }
+
+/* ─── 終於 ─────────────────────────────────────────── */
+.jd-hooray { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none; overflow: hidden; visibility: hidden; animation: jd-hooray 1.5s linear; }
+@keyframes jd-hooray { 0%, 100% { visibility: visible; } }
+.jd-hooray > * { grid-area: 1 / 1; }
+.jd-hooray b { font-size: clamp(4rem, 22vmin, 9rem); font-weight: 900; line-height: 1.1; color: #EC7352; opacity: 0; animation: jd-finally 1.5s cubic-bezier(.2,1,.4,1);
+  text-shadow: .22rem .22rem 0 #FFFDF7, -.22rem -.22rem 0 #FFFDF7, .22rem -.22rem 0 #FFFDF7, -.22rem .22rem 0 #FFFDF7, 0 .3rem 0 #FFFDF7, 0 .5rem 1.4rem rgba(31,43,37,.35); }
+@keyframes jd-finally { 0% { opacity: 0; transform: scale(.3) rotate(-14deg); } 18% { opacity: 1; transform: scale(1.12) rotate(-7deg); } 30%, 74% { opacity: 1; transform: rotate(-7deg); } 100% { opacity: 0; transform: translateY(-3rem) rotate(-7deg); } }
+.jd-hooray i { width: .8rem; height: 1.15rem; border-radius: .15rem; opacity: 0; animation: jd-paper 1.4s cubic-bezier(.1,.8,.4,1); }
+@keyframes jd-paper { 0% { opacity: 1; transform: none; } 45% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 38vmin)) rotate(calc(var(--r) * 2)); } }
+
+/* ─── 收據 ─────────────────────────────────────────── */
+.jd-printer { border-radius: 1.4rem; overflow: hidden; background: #D3E6D6; min-height: 20rem; }
+.jd-printer > p { padding: 9rem 1rem; text-align: center; font-weight: 700; }
+.jd-printed { display: block; width: 100%; height: auto; animation: jd-print 1.5s steps(14) both; -webkit-touch-callout: default; }
+@keyframes jd-print { from { clip-path: inset(0 0 70% 0); } to { clip-path: inset(0 0 0 0); } }
+.jd-clerk { display: flex; align-items: flex-end; gap: .9rem; }
+.jd-clerk svg { flex: none; width: 5.2rem; border-radius: 1.2rem; background: #D3E6D6; padding-top: .5rem; }
+.jd-clerk p { position: relative; margin-bottom: .6rem; padding: .8rem 1.1rem; border-radius: 1.2rem 1.2rem 1.2rem .3rem; background: #FFFDF7; box-shadow: 0 0 0 2px #D3E6D6; font-size: 1.125rem; font-weight: 700; line-height: 1.55; }
+.jd-clerk small { display: block; margin-top: .15rem; font-size: 1rem; font-weight: 400; }
+.jd-paper { padding: 1.4rem 1.2rem; background: #FFFDF7; box-shadow: 0 4px 20px rgba(45,58,49,.14); line-height: 1.6; }
+.jd-paper > p { display: grid; justify-items: center; text-align: center; }
+.jd-paper > p > b { font-size: 1.375rem; }
+.jd-paper strong { font-size: 1.5rem; color: #B4431F; }
+.jd-paper small { font-size: .875rem; font-weight: 400; color: #5B675F; }
+.jd-paper dl { margin: .7rem 0; padding: .5rem 0; border-block: 2px dashed #C9BFA8; }
+.jd-paper dl > div { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; }
+.jd-paper dt small { margin-left: .5rem; }
+.jd-paper dd { flex: none; }
+
+/* ─── 不同大小的畫面 ───────────────────────────────── */
+@media (min-width: 46rem) {
+  .jd-stage { border-radius: 1.6rem; margin-bottom: 2rem; min-height: 0; }
+  .jd-scene { height: min(18.75rem, 36vh); height: min(18.75rem, 36svh); }
+  .jd-board { font-size: 1.0625rem; gap: 2.4rem; padding-left: 2.9rem; }
+  .jd-board b { font-size: 1.1875rem; }
+  .jd-counter { padding: 1.1rem 4rem 1.3rem; }
+  .jd-line h2 { font-size: 1.5rem; }
+  .jd-bubble { padding: .9rem 1.6rem 1.3rem; }
+  .jd-bubble::before { left: 5%; }
+  .jd-from-clerk::before { left: 27%; }
+}
+@media (max-width: 21.5rem) {
+  .jd-board { gap: .7rem; font-size: .875rem; }
+  .jd-rows svg { width: 2.1rem; } .jd-rows li { gap: .35rem; } .jd-tiny { min-width: 5rem; padding: 0 .1rem; }
+  .jd-line h2 { font-size: 1.1875rem; }
+  .jd-poster b { font-size: .9375rem; } .jd-poster span { font-size: .8125rem; }
+  .jd-counter { padding-inline: .5rem; }
+}
+/* 手機打橫：左邊是店，右邊是問題 */
+@media (orientation: landscape) and (max-height: 33rem) {
+  .jd-stage { max-width: 62rem; margin-top: .4rem; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); align-items: start; min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); border-radius: 0; margin-bottom: 0; }
+  .jd-tip { top: 2.7rem; }
+  .jd-top::after { display: none; }
+  .jd-top { position: sticky; top: 4rem; margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between; height: calc(100vh - 4rem); height: calc(100svh - 4rem); background: #D3E6D6; }
+  /* 牆比插畫高，上面那一截疊同一個暖色、一樣濃，跟插畫一起變熱，中間才不會有一條線 */
+  .jd-top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #EC7352; opacity: var(--warm); transition: opacity .9s; }
+  .is-quiet .jd-top::before { transition-duration: .2s; }
+  .is-quiet .jd-top.is-off { background: #A1BBAA; transition: background-color .2s; }
+  .jd-scene { height: auto; min-height: 0; aspect-ratio: 640 / 300; }
+  .jd-board { gap: .8rem; font-size: .875rem; }
+  .jd-counter { padding: .6rem .7rem .6rem 1rem; }
+  .jd-bubble, .jd-from-clerk { min-height: 0; padding: .6rem .9rem .8rem; }
+  .jd-bubble::before, .jd-from-clerk::before { left: -.95rem; top: 4.4rem; border: .55rem solid transparent; border-left: 0; border-right: 1rem solid #FFFDF7; }
+  .jd-line { margin: .3rem 0 .55rem; }
+  .jd-line h2 { font-size: 1.1875rem; }
+  .jd-track { height: 7rem; }
+  .jd-stack { gap: .5rem; }
+  .jd-keypad { width: 10.5rem; margin-top: -.3rem; }
+  .jd-fridge { padding-bottom: 3.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jd-hand svg, .jd-gate, .jd-rows li, .jd-pop, .jd-yes-3, .jd-leg, .is-tired .jd-no, .jd-plug-head, .jd-steam, .jd-printed { animation: none; }
+  .jd-tick, .jd-jolt-a, .jd-jolt-b, .jd-rush, .jd-beg, .jd-stamp, .jd-join, .jd-guest, .jd-fidget, .jd-knock, .jd-dance, .jd-rattle { animation: none !important; }
+  .jd-fly, .jd-ouch, .jd-hooray i { display: none; }
+  .jd-shout { transform: translateX(-50%); animation: jd-stay .9s linear; }
+  .jd-hooray b { opacity: 1; transform: none; animation: none; }
+  .jd-fuse i, .jd-pull .jd-plug, .jd-bubble::before, .jd-near { transition: none; }
+  .jd-btn { transition: background-color .15s; }
+  .jd-btn:active { scale: none; }
+  .jd-pull-2 .jd-plug, .jd-pull-3 .jd-plug { transform: none; }
+  .jd-runner, .jd-sticker, .jd-hand, .jd-pick svg, .jd-hand.is-grabbing svg { transition: none; }
+  .jd-app-load { display: none; }
+  .jd-app-open, .jd-app-ok { animation: none; }
+  .jd-sigh { animation: jd-still 2.2s linear both; }
+}
+@keyframes jd-stay { 0%, 80% { visibility: visible; opacity: 1; } 100% { visibility: visible; opacity: 0; } }
+@keyframes jd-still { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }

@@ -1,0 +1,10 @@
+/* 分享縮圖。只給 scripts/just-a-drink-cover.mjs 做圖用。 */
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Noto Sans TC", sans-serif; color: #1F2B25; -webkit-font-smoothing: antialiased; }
+.cover { position: relative; width: 1200px; height: 630px; background: #D3E6D6; overflow: hidden; }
+.cover svg { position: absolute; left: 0; bottom: 0; }
+.cover h1 { position: absolute; left: 48px; top: 22px; font-size: 104px; font-weight: 900; line-height: 1.25; white-space: nowrap; }
+.cover .sub { position: absolute; left: 54px; top: 154px; font-size: 38px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.cover .ask, .cover .no { position: absolute; padding: 6px 26px; border-radius: 28px; font-size: 38px; font-weight: 900; line-height: 1.4; white-space: nowrap; }
+.cover .ask { left: 172px; top: 226px; background: #1F3329; color: #BDF2CC; border-bottom-left-radius: 6px; }
+.cover .no { left: 494px; top: 222px; background: #FFF8EA; border-bottom-left-radius: 6px; }
