@@ -47,7 +47,27 @@ var FormKit = (function () {
   }
 
   function str(v) { return v == null ? '' : String(v).trim(); }
-  function toQty(v) { var n = parseInt(String(v == null ? '' : v).replace(/[^\d]/g, ''), 10); return isNaN(n) ? 0 : n; }
+  /**
+   * 數量：認得 2、２、2.0、1,000、「2 份」；空白和「不用」算 0。
+   * 「1.5」「2-3」「兩份」這種看不懂的回 null，不亂猜（以前「1.5」會變成 15 份）。
+   */
+  function parseQty(v) {
+    var s = str(v).replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/，/g, ',');
+    if (!s || /^(無|沒有|不用|不要|不需要|[-—xX])$/.test(s)) return 0;
+    var m = s.match(/^(\d{1,3}(?:,\d{3})+|\d+)(?:\.0+)?\s*[份個盒包組入杯瓶袋顆片條支位]?$/);
+    return m ? parseInt(m[1].replace(/,/g, ''), 10) : null;
+  }
+  function toQty(v) { return parseQty(v) || 0; }
+  /**
+   * 試算表有時會把「00789」存成 789、「0911000001」存成 911000001，這裡把開頭的 0 補回來。
+   * 欄位寫 digits: 5 ＝固定 5 碼；type: 'tel' 只補「9 開頭、9 碼」的手機。
+   */
+  function restoreZeros(f, v) {
+    var s = str(v);
+    if (f.digits && /^\d+$/.test(s)) while (s.length < f.digits) s = '0' + s;
+    if (f.type === 'tel' && /^9\d{8}$/.test(s)) s = '0' + s;
+    return s;
+  }
   function unique(arr) { var out = []; arr.forEach(function (x) { if (x && out.indexOf(x) < 0) out.push(x); }); return out; }
 
   // ---------------------------------------------------------------------------
@@ -59,8 +79,10 @@ var FormKit = (function () {
     if (!v) return null;
     var items = config.items || [];
     for (var i = 0; i < items.length; i++) if (items[i].name === v) return items[i];
-    for (var j = 0; j < items.length; j++) if (v.indexOf(items[j].name) === 0) return items[j];
-    return null;
+    // 「拿鐵咖啡豆（半磅）」同時符合「拿鐵」和「拿鐵咖啡豆」，要選比較長的那個
+    var best = null;
+    items.forEach(function (it) { if (it.name && v.indexOf(it.name) === 0 && (!best || it.name.length > best.name.length)) best = it; });
+    return best;
   }
 
   /** 這張單買了什麼：[{ name, qty, price, subtotal, category }] */
@@ -131,8 +153,10 @@ var FormKit = (function () {
   }
   function isReleased(config, status) {
     var list = (config.status && config.status.released) || [];
-    return list.indexOf(str(status)) >= 0;
+    return list.indexOf(str(status)) >= 0 || str(status) === incompleteStatus(config);
   }
+  /** 資料不完整的單先標這個狀態：不佔限量、不算進報表，等店家問清楚 */
+  function incompleteStatus(config) { return (config.status && config.status.incomplete) || '待確認'; }
 
   /** 每週固定截單：算出這張單是哪一天取貨 */
   function roundOf(rule, time) {
@@ -231,6 +255,17 @@ var FormKit = (function () {
     equals: function (r, config, entry, res) {
       if (str(entry.values[r.field]) === str(r.value)) addFlag(res, r);
     },
+    // 同一個信箱、同樣內容，幾分鐘內又送一次（客人連按兩次、怕沒送出又填一次）
+    duplicate: function (r, config, entry, res, others) {
+      var who = str(entry.values[r.field || 'email']).toLowerCase(), what = linesShort(res.lines), t = toDate(entry.time);
+      if (!who || !what || !t) return;
+      var same = others.filter(function (o) {
+        var ot = toDate(o.time);
+        return !isReleased(config, o.status) && ot && Math.abs(t - ot) <= (r.withinMinutes || 30) * 60000 &&
+          str(o.values[r.field || 'email']).toLowerCase() === who && linesShort(lineItems(config, o.values)) === what;
+      });
+      if (same.length) addFlag(res, r, { detail: '和 ' + fmtDateTime(same[same.length - 1].time) + ' 那張一樣' });
+    },
     // 備註出現關鍵字（過敏、提袋、收據…）
     keywords: function (r, config, entry, res) {
       var text = (r.fields || []).map(function (k) { return str(entry.values[k]); }).join(' ');
@@ -238,6 +273,23 @@ var FormKit = (function () {
       if (hits.length) addFlag(res, r, { detail: hits.join('、') });
     }
   };
+
+  function hasPrices(config) { return (config.items || []).some(function (it) { return typeof it.price === 'number'; }); }
+
+  /** 這張單有沒有「算不出來」的地方：沒填數量、數量看不懂、品項對不到價格 */
+  function whatIsMissing(config, values, lines) {
+    var out = [], asksItems = false;
+    (config.fields || []).forEach(function (f) {
+      if (f.type !== 'items' && f.type !== 'item') return;
+      if (f.required) asksItems = true;
+      if (f.type !== 'items') return;
+      var q = values[f.key] || {};
+      (config.items || []).forEach(function (it) { if (parseQty(q[it.name]) === null) out.push(it.name + '的數量看不懂（填的是「' + str(q[it.name]) + '」）'); });
+    });
+    if (asksItems && !lines.length && !out.length) out.push('沒有填要訂什麼、訂幾份');
+    if (hasPrices(config)) lines.forEach(function (ln) { if (ln.subtotal == null) out.push('「' + ln.name + '」對不到價格'); });
+    return out;
+  }
 
   /**
    * 判斷一張單：分類、金額、付款、標記、處理狀態。
@@ -247,9 +299,11 @@ var FormKit = (function () {
   function evaluate(config, entry, others) {
     var lines = lineItems(config, entry.values || {});
     var priced = lines.filter(function (ln) { return ln.subtotal != null; });
+    var missing = whatIsMissing(config, entry.values || {}, lines);
     var res = {
       lines: lines,
-      total: priced.length ? priced.reduce(function (s, ln) { return s + ln.subtotal; }, 0) : null,
+      // 只要有一樣算不出金額，整張就不給合計，免得少收
+      total: priced.length && priced.length === lines.length && !missing.length ? priced.reduce(function (s, ln) { return s + ln.subtotal; }, 0) : null,
       qty: lines.reduce(function (s, ln) { return s + ln.qty; }, 0),
       category: unique(lines.map(function (ln) { return ln.category; })).join('、') || (config.otherCategory || '其他'),
       flags: [],
@@ -257,6 +311,11 @@ var FormKit = (function () {
       pay: null,
       status: null
     };
+    if (missing.length) {
+      addFlag(res, { type: 'incomplete', label: '資料不完整', level: 'warn', status: incompleteStatus(config),
+        customerNote: '這張單有地方要再跟你確認：{detail}。確認好之前先不算成立，我們會再聯絡你。',
+        shopNote: '要跟客人確認：{detail}' }, { detail: missing.join('、') });
+    }
     (config.rules || []).forEach(function (r) {
       var fn = RULES[r.type];
       if (!fn) throw new Error('設定檔裡有不認得的規則 type：「' + r.type + '」');
@@ -289,7 +348,7 @@ var FormKit = (function () {
   /**
    * 範本可以用的所有 {變數}：
    *   每一題的 key（例如 {name}、{date}、{note}；沒填會顯示「（未填）」）
-   *   以及內建的 {shop} {lines} {linesShort} {total} {qty} {minutes} {category} {status} {pay}
+   *   以及內建的 {shop} {payInfo} {lines} {linesShort} {total} {qty} {minutes} {category} {status} {pay}
    *   {pickupDate} {cutoff} {time} {flagLabels} {flagTail} {flagPrefix} {customerNotes} {shopNotes}
    *   題目 key 不要取跟內建變數一樣的名字（內建的會蓋過去）。
    */
@@ -303,10 +362,11 @@ var FormKit = (function () {
       shop: config.shop.name,
       shopEmail: config.shop.email || '',
       shopPhone: config.shop.phone || '',
+      payInfo: config.shop.payInfo || '',
       time: fmtDateTime(entry.time),
-      lines: linesText(res.lines, true),
+      lines: linesText(res.lines, true) || '（沒有填到品項數量）',
       linesShort: linesShort(res.lines),
-      total: res.total == null ? '' : money(res.total),
+      total: res.total == null ? (hasPrices(config) ? '（待確認）' : '') : money(res.total),
       qty: res.qty,
       minutes: res.lines.reduce(function (s, ln) { return s + (ln.minutes || 0); }, 0) || '',
       category: res.category,
@@ -362,7 +422,7 @@ var FormKit = (function () {
   function autoColumns(config) {
     var L = merge({ category: '分類', total: '金額', pay: '付款', pickupDate: '取貨日', flags: '自動標記', status: '處理狀態', mail: '確認信', reminder: '提醒信' }, config.columns || {});
     var cols = [{ key: 'category', label: L.category }];
-    if ((config.items || []).some(function (it) { return typeof it.price === 'number'; })) cols.push({ key: 'total', label: L.total });
+    if (hasPrices(config)) cols.push({ key: 'total', label: L.total });
     if (findRule(config, 'payment')) cols.push({ key: 'pay', label: L.pay });
     if (findRule(config, 'weeklyRound')) cols.push({ key: 'pickupDate', label: L.pickupDate });
     cols.push({ key: 'flags', label: L.flags }, { key: 'status', label: L.status }, { key: 'mail', label: L.mail });
@@ -394,9 +454,13 @@ var FormKit = (function () {
       for (var i = 0; i <= 7 && !pickup; i++) { var d = addDays(now, i); if (d.getDay() === rule.pickupWeekday) pickup = d; }
       return {
         label: fmtDateW(pickup) + ' 取貨',
-        test: function (row) { return row.res.derived.pickupDate && dayKey(row.res.derived.pickupDate) === dayKey(pickup); }
+        test: function (row) { return row.res.derived.pickupDate && dayKey(row.res.derived.pickupDate) === dayKey(pickup); },
+        // 截單後（例如週四到週六）收到的單是下一輪，不在這張表；講清楚，免得以為漏單
+        later: function (row) { return row.res.derived.pickupDate && startOfDay(row.res.derived.pickupDate) > startOfDay(pickup); }
       };
     }
+    // all：從第一張到現在，沒有固定取貨日的店、驗收測試用
+    if (range.type === 'all') return { label: '全部訂單（到 ' + fmtDate(now) + '）', test: function () { return true; } };
     if (range.type === 'nextDays') {
       var from = startOfDay(now), to = addDays(now, range.days || 7);
       return {
@@ -503,7 +567,17 @@ var FormKit = (function () {
     rows.forEach(function (r) { r._released = isReleased(config, r.status); });
     var active = picked.filter(function (r) { return !r._released; });
     var v = { shop: config.shop.name, range: range.label };
+    var later = range.later ? rows.filter(function (r) { return !r._released && range.later(r); }) : [];
+    var ask = rows.filter(function (r) { return str(r.status) === incompleteStatus(config); });
+    var sections = (rc.sections || []).map(function (s) {
+      var out = SECTION[s.type](s, picked, active, config, rows);
+      out.title = s.title;
+      out.empty = s.empty || '（沒有）';
+      return out;
+    });
+    if (ask.length) sections.push({ kind: 'list', title: '要再問清楚的單（沒算進上面的數字）', empty: '', rows: ask.map(function (r) { return fill('{name}｜{time} 送出', rowVars(config, r)); }) });
     return {
+      note: later.length ? '另有 ' + later.length + ' 張是下一輪以後的單（最近一輪 ' + fmtDateW(later.map(function (r) { return r.res.derived.pickupDate; }).sort(function (a, b) { return a - b; })[0]) + ' 取貨），沒算進這張表。' : '',
       title: fill(rc.title || '{shop} 報表｜{range}', v),
       subject: fill(rc.subject || '【報表】{shop} {range}', v),
       range: range.label,
@@ -511,18 +585,14 @@ var FormKit = (function () {
       kpis: (rc.kpis || []).map(function (k) {
         return { label: k.label, value: KPI[k.type](k, picked, active, rows), warn: !!k.warn };
       }),
-      sections: (rc.sections || []).map(function (s) {
-        var out = SECTION[s.type](s, picked, active, config, rows);
-        out.title = s.title;
-        out.empty = s.empty || '（沒有）';
-        return out;
-      })
+      sections: sections
     };
   }
 
   /** 報表轉成純文字（寄信、執行紀錄用） */
   function reportToText(rep) {
     var t = [rep.title, ''];
+    if (rep.note) t.push(rep.note, '');
     rep.kpis.forEach(function (k) { t.push('・' + k.label + '：' + k.value); });
     rep.sections.forEach(function (s) {
       t.push('', '■ ' + s.title);
@@ -543,7 +613,7 @@ var FormKit = (function () {
 
   /** 報表轉成表格（寫進試算表分頁用） */
   function reportToRows(rep) {
-    var out = [[rep.title, ''], ['產生時間', rep.generatedAt], ['', '']];
+    var out = [[rep.title, ''], ['產生時間', rep.generatedAt], [rep.note || '', '']];
     rep.kpis.forEach(function (k) { out.push([k.label, k.value]); });
     rep.sections.forEach(function (s) {
       out.push(['', ''], ['■ ' + s.title, '']);
@@ -561,14 +631,46 @@ var FormKit = (function () {
     return out;
   }
 
+  // ---------------------------------------------------------------------------
+  // 設定檔檢查：還沒填完的設定不能拿來接單（空白的價格不能變成 0 元訂單）
+  // ---------------------------------------------------------------------------
+  /** 整行都沒填的品項（品名、價格都空著）當作沒用到，直接拿掉 */
+  function cleanConfig(config) {
+    config.items = (config.items || []).filter(function (it) { return str(it.name) || (it.price != null && it.price !== ''); });
+    config.items.forEach(function (it) { it.name = str(it.name); });
+    return config;
+  }
+  /** 回傳還沒填好的地方（白話）；空陣列＝可以用。price: null＝還沒填；整個不寫 price＝這家店不標價 */
+  function configProblems(config) {
+    var out = [], shop = config.shop || {}, items = config.items || [], seen = {};
+    var labels = (config.fields || []).map(function (f) { return f.label; });
+    if (!str(shop.name)) out.push('店名還沒填（shop.name）');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str(shop.email))) out.push('店家收通知的信箱還沒填，或格式不對（shop.email）');
+    if (/\{payInfo\}/.test(JSON.stringify(config.mail || {})) && !str(shop.payInfo)) out.push('付款方式還沒填（shop.payInfo），客人的確認信會用到');
+    var used = items.filter(function (it) { return str(it.name) || (it.price != null && it.price !== ''); });
+    if (!used.length && (config.fields || []).some(function (f) { return f.type === 'items' || f.type === 'item'; })) out.push('還沒填任何品項（items 裡的 name 和 price）');
+    used.forEach(function (it, i) {
+      var who = str(it.name) ? '品項「' + str(it.name) + '」' : '第 ' + (i + 1) + ' 個有價格的品項';
+      if (!str(it.name)) out.push(who + '還沒填品名');
+      if (it.price === null || it.price === '') out.push(who + '還沒填價格');
+      else if (it.price !== undefined && (typeof it.price !== 'number' || !isFinite(it.price))) out.push(who + '的價格要直接寫數字，不要加引號、逗號或「元」');
+      else if (it.price <= 0) out.push(who + '的價格是 ' + it.price + '，先確認是不是忘了填');
+      if (str(it.name) && seen[str(it.name)]) out.push(who + '重複了');
+      seen[str(it.name)] = true;
+      if (labels.indexOf(str(it.name)) >= 0) out.push(who + '和表單題目同名，會對錯欄');
+    });
+    return out;
+  }
+
   return {
-    version: '1.0.0',
+    version: '1.1.0',
     // 計算
     evaluate: evaluate, validate: validate, lineItems: lineItems, findItem: findItem, roundOf: roundOf,
     buildMails: buildMails, dueReminders: dueReminders, buildReminder: buildReminder,
     autoColumns: autoColumns, autoValues: autoValues,
     buildReport: buildReport, reportToText: reportToText, reportToRows: reportToRows,
-    isReleased: isReleased, findRule: findRule, fill: fill,
+    isReleased: isReleased, findRule: findRule, fill: fill, hasPrices: hasPrices, incompleteStatus: incompleteStatus,
+    parseQty: parseQty, restoreZeros: restoreZeros, cleanConfig: cleanConfig, configProblems: configProblems,
     // 日期與格式
     toDate: toDate, startOfDay: startOfDay, addDays: addDays, dayKey: dayKey, daysBetween: daysBetween,
     fmtDate: fmtDate, fmtDateW: fmtDateW, fmtShortW: fmtShortW, fmtDateTime: fmtDateTime, money: money, WEEK: WEEK

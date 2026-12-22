@@ -207,6 +207,8 @@ function fakeGoogle({ uiAvailable = false } = {}) {
     getLastRow() { return this.data.length; }
     getLastColumn() { return Math.max(0, ...this.data.map((r) => r.length)); }
     getMaxRows() { return Math.max(1000, this.data.length); }
+    getMaxColumns() { return 100; }
+    getName() { return this.name; }
     getRange(r, c, nr = 1, nc = 1) { return new Range(this, r, c, nr, nc); }
     appendRow(row) { this.data.push(row.slice()); }
     clear() { this.data = []; }
@@ -229,6 +231,7 @@ function fakeGoogle({ uiAvailable = false } = {}) {
   const globals = {
     SpreadsheetApp: {
       getActiveSpreadsheet: () => ss,
+      flush() {},
       newDataValidation: () => { const r = {}; const b = { requireValueInList: (l) => ((r.list = l), b), setAllowInvalid: (x) => ((r.allowInvalid = x), b), build: () => r }; return b; },
       getUi: () => { if (!uiAvailable) throw new Error("no ui"); return { alert: (m) => logs.push("ALERT " + m), createMenu: () => ({ addItem() { return this; }, addSeparator() { return this; }, addToUi() {} }) }; },
     },
@@ -262,7 +265,7 @@ function formSheet(p) {
 function submitRow(p, sh, answers) {
   const hs = sh.data[0];
   sh.appendRow(hs.map((h) => (h in answers ? answers[h] : "")));
-  p.ctx.onFormSubmitHandler({ range: { getRow: () => sh.getLastRow() } });
+  p.ctx.onFormSubmitHandler({ range: { getRow: () => sh.getLastRow(), getSheet: () => sh } });
   const row = sh.data[sh.data.length - 1];
   const all = sh.data[0];
   return Object.fromEntries(all.map((h, i) => [h, row[i]]));
