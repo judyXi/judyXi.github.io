@@ -39,6 +39,7 @@ export default function HomePage() {
   const latest = [...(pinned ? [pinned] : []), ...posts.filter((p) => p !== pinned)].slice(0, 3);
   const start = SITE.startHere.flatMap((slug) => posts.find((p) => p.slug === slug && !latest.includes(p)) ?? []);
   const tools = TOOLS.slice(0, 5);
+  const older = TOOLS.slice(5);
   const days = getEntries();
 
   return (
@@ -101,6 +102,17 @@ export default function HomePage() {
             </a>
           </li>
         </ul>
+        {/* 卡片只放最新的 5 個，其他的留一行字，每個工具從首頁都點得到 */}
+        {older.length > 0 && (
+          <ul aria-label="其他免費工具" className="mt-3 flex flex-wrap items-center gap-x-5 text-base sm:mt-4">
+            <li className="text-muted" aria-hidden="true">還有</li>
+            {older.map((t) => (
+              <li key={t.href}>
+                <Link href={t.href} className="inline-flex min-h-11 items-center font-medium text-link underline-offset-4 hover:underline">{t.name}</Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {/* ─── 最新文章 ─────────────────────────────────────── */}

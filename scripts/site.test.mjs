@@ -111,6 +111,14 @@ test("工具總頁：每個工具都在，分組不漏不重複", () => {
   assert.equal(toolGroups(fake.slice(0, 4)).length, 1, "工具還很少時不分組");
 });
 
+test("首頁和網站地圖：每個工具都點得到，舊的也在", () => {
+  const home = read("index.html");
+  for (const t of TOOLS) {
+    assert.ok(home.includes(`href="${t.href}"`), `首頁找不到 ${t.name}`);
+    assert.ok(urls.includes(t.href), `網站地圖沒有 ${t.name}`);
+  }
+});
+
 test("再逛逛：不會推薦自己，而且每個工具都有人連過去", () => {
   const fake = Array.from({ length: 16 }, (_, i) => ({ ...TOOLS[0], href: `/t${i}`, tag: i % 3 ? "免費工具" : "小遊戲" }));
   const seen = new Set();
