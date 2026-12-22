@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>表單與試算表自動化｜互動示範（團購接單・美甲預約）</title>
+<meta name="description" content="填一張假訂單或假預約，看試算表自動分類、確認信、店家通知和報表怎麼跟著變。全部在瀏覽器裡模擬，不連網、不寄信。">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<div class="wrap">
+  <section class="intro">
+    <p class="eyebrow">A｜表單與試算表自動化・互動示範</p>
+    <h1>填一張單，看後台自己動起來</h1>
+    <p class="lead"><span class="wide">左邊</span><span class="narrow">下面</span>是客人看到的表單，按「送出」後，<span class="wide">右邊</span><span class="narrow">表單下方</span>的試算表、確認信、店家通知和報表會跟著變。全部在你的瀏覽器裡模擬，不連網、不寄信、不存資料，重新整理就回到原樣。</p>
+    <div class="scenarios" role="group" aria-label="選一個情境">
+      <button type="button" class="scn" data-s="groupbuy" aria-pressed="true"><b>團購接單｜午後小烤箱</b><span>手作甜點・每週三截單、週六取貨、限量、對帳</span></button>
+      <button type="button" class="scn" data-s="booking" aria-pressed="false"><b>美甲預約｜初晴美甲工作室</b><span>時段名額、公休日、新客提醒、前一天提醒信</span></button>
+    </div>
+    <p class="clock" id="clock"></p>
+  </section>
+
+  <ol class="flow" aria-label="自動化流程">
+    <li data-s="1"><span class="n">1</span><b>客人填表</b>Google 表單</li>
+    <li data-s="2"><span class="n">2</span><b>進試算表</b>自動多一列</li>
+    <li data-s="3"><span class="n">3</span><b>自動判斷</b>金額・名額・標記</li>
+    <li data-s="4"><span class="n">4</span><b>寄確認信</b>客人＋店家</li>
+    <li data-s="5"><span class="n">5</span><b>報表／提醒</b>定時自動</li>
+  </ol>
+
+  <main class="grid">
+    <section class="card" aria-labelledby="formTitle">
+      <div class="gform-top"></div>
+      <h2 id="formTitle">表單</h2>
+      <p class="sub" id="formSub"></p>
+      <p class="sub"><span class="tagline tl-demo">示範畫面</span> 實際上是店家自己 Google 帳號裡的 Google 表單。</p>
+      <form id="f" novalidate autocomplete="off">
+        <div id="fields"></div>
+        <div class="sample-hint" id="sampleHint" aria-live="polite"></div>
+        <div class="err" id="err" role="alert"></div>
+        <div class="btns">
+          <button type="button" class="btn" id="fill">帶入一筆假資料</button>
+          <button type="submit" class="btn primary">送出</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="backCard" aria-label="店家後台">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" role="tab" data-t="sheet" aria-selected="true">試算表</button>
+        <button type="button" class="tab" role="tab" data-t="mail" aria-selected="false">給客人的信</button>
+        <button type="button" class="tab" role="tab" data-t="notify" aria-selected="false">店家通知</button>
+        <button type="button" class="tab" role="tab" data-t="report" aria-selected="false">報表／提醒</button>
+        <button type="button" class="tab" role="tab" data-t="kit" aria-selected="false">換店設定</button>
+      </div>
+
+      <div class="pane active" id="p-sheet" role="tabpanel">
+        <div class="sheet-bar">
+          <span class="pill" id="sheetName"></span><span>Google 試算表・表單回覆分頁</span><span id="countInfo"></span>
+          <span class="sp"></span><button type="button" class="btn small" id="viewToggle"></button>
+        </div>
+        <div class="fresh" id="freshPanel" aria-live="polite"></div>
+        <div class="sheet-wrap" id="sheetWrap"><table class="sheet" id="sheet"></table></div>
+        <p class="legend"><span class="tagline tl-sim">模擬結果</span> 綠色標題的欄位是程式自動填的；淡紅色整列＝需要店家處理。「處理狀態」可以點開改，例如改成「已取消」，名額或限量就會釋出給之後的新單。</p>
+      </div>
+
+      <div class="pane" id="p-mail" role="tabpanel">
+        <p class="sub"><span class="tagline tl-sim">模擬結果</span> 選一位客人，看他收到的確認信；預約情境按過「寄提醒信」後，提醒信也會列在這裡。</p>
+        <div class="mail-list" id="mailList"></div><div id="mailView"></div>
+      </div>
+
+      <div class="pane" id="p-notify" role="tabpanel">
+        <p class="sub"><span class="tagline tl-sim">模擬結果</span> 每一張新單，店家信箱都會收到一封通知；要處理的單，標題會先寫原因。</p>
+        <div class="mail-list" id="notifyList"></div><div id="notifyView"></div>
+      </div>
+
+      <div class="pane" id="p-report" role="tabpanel">
+        <div class="btns" style="margin-top:0">
+          <button type="button" class="btn" id="reportBtn">模擬：產生報表</button>
+          <button type="button" class="btn" id="remindBtn">模擬：寄明天的提醒信</button>
+        </div>
+        <p class="sub" id="reportWhen" style="margin-top:8px"></p>
+        <div id="reportView"></div>
+      </div>
+
+      <div class="pane" id="p-kit" role="tabpanel">
+        <div id="kitView"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="truth" aria-label="這個示範哪些是真的">
+    <div class="card">
+      <h3><span class="tagline tl-ok">已驗證</span> 判斷規則</h3>
+      <ul>
+        <li>金額、分類、限量、時段名額、公休日、截單後排到哪一天、信件文字、報表內容，用的是和 Google Apps Script 同一份核心程式。</li>
+        <li>這些規則有自動測試，兩個情境都跑過。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="tagline tl-sim">模擬</span> 這一頁的畫面</h3>
+      <ul>
+        <li>表單、試算表和信箱都是畫在網頁上的樣子，不會真的寄信，也不會存下你填的內容。</li>
+        <li>「示範時間」固定在週一，報表和提醒是按按鈕才跑。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="tagline tl-demo">合作時才做</span> 裝進你的 Google 帳號</h3>
+      <ul>
+        <li>表單、試算表、程式都建在你自己的 Google 帳號，資料歸你。</li>
+        <li>先開「測試模式」只記錄不寄信，用 3 筆測試資料走完整流程，每一步都對了才正式啟用。</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  店家、姓名、電話、信箱全部是虛構的（信箱都是 example.com）。
+  ｜ <a href="/services#pkg-a">看 A 套餐說明</a> ｜ <a href="/services?pkg=A#inquiry">我也想要這個</a>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="formkit-core.js"></script>
+<script src="configs/groupbuy.js"></script>
+<script src="configs/booking.js"></script>
+<script src="demo-data/groupbuy.js"></script>
+<script src="demo-data/booking.js"></script>
+<script src="demo.js"></script>
+<script src="../shared/demo-bar.js" data-pkg="A" data-name="表單與試算表自動化"></script>
+</body>
+</html>

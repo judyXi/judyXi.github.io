@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI 工作流與筆記整理｜互動示範（一人陶藝教室・虛構案例）</title>
+<meta name="description" content="一週散在 LINE、語音備忘、紙條、收據、報名表的東西，怎麼變成每週照著跑的整理流程：AI 分類、抽重點，對外與花錢的事由人確認，最後拿到回顧筆記、學員紀錄和回覆草稿。">
+<style>
+  :root{
+    --bg:#F5F6F1; --card:#fff; --ink:#26302A; --muted:#66705F; --line:#DFE3D6;
+    --accent:#3F6B57; --accent-soft:#E3EEE7; --g:#2F7D4C; --g-soft:#E2F2E7; --y:#8A5D00; --y-soft:#FCEFC9; --r:#B23B2E; --r-soft:#FCE3DF; --b:#2F5E9E; --b-soft:#E2EBF7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:16px/1.75 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif; background:var(--bg); color:var(--ink)}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 18px}
+  button{font:inherit; cursor:pointer}
+  :focus-visible{outline:3px solid #9CC3AE; outline-offset:2px; border-radius:6px}
+  .intro{padding:24px 0 6px}
+  .eyebrow{margin:0; color:var(--accent); font-weight:700; letter-spacing:.06em; font-size:13.5px}
+  h1{margin:6px 0; font-size:27px; line-height:1.4}
+  .lead{margin:0; color:var(--muted); max-width:760px}
+  .case{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 0}
+  .case span{background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 12px; font-size:13.5px}
+  .rules{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:16px 0 0}
+  .rule{background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 12px; font-size:13.5px}
+  .rule b{display:block; font-size:14.5px}
+  .tagline{display:inline-block; font-size:12px; font-weight:700; border-radius:999px; padding:1px 9px; vertical-align:middle}
+  .t-ok{background:var(--g-soft); color:var(--g)} .t-guess{background:var(--y-soft); color:var(--y)} .t-miss{background:var(--r-soft); color:var(--r)} .t-human{background:var(--b-soft); color:var(--b)} .t-sim{background:#ECE7F6; color:#5A4396}
+
+  /* 步驟條 */
+  .steps{display:flex; gap:6px; margin:20px 0 12px; padding:0; list-style:none; overflow-x:auto}
+  .steps li{flex:1 0 120px}
+  .steps button{width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 10px; color:var(--muted); font-size:13px}
+  .steps button b{display:block; color:var(--ink); font-size:14.5px}
+  .steps button[aria-current="step"]{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+  .steps button.done{border-color:#BFD8C8}
+  .steps button:disabled{opacity:.55; cursor:not-allowed}
+  .steps .n{display:inline-flex; width:20px; height:20px; border-radius:50%; background:var(--line); color:var(--ink); font-size:12px; align-items:center; justify-content:center; margin-right:4px}
+  .steps button[aria-current="step"] .n{background:var(--accent); color:#fff}
+
+  .stage{background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; min-height:360px}
+  .stage h2{margin:0 0 4px; font-size:21px}
+  .stage .say{margin:0 0 14px; color:var(--muted)}
+  .nav-row{display:flex; gap:10px; justify-content:space-between; margin-top:18px; flex-wrap:wrap}
+  .btn{border-radius:12px; padding:11px 18px; border:1px solid var(--line); background:#fff; color:var(--ink); font-weight:600}
+  .btn.main{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn:disabled{opacity:.5; cursor:not-allowed}
+
+  /* 收件匣 */
+  .inbox{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .msg{background:#FFFDF6; border:1px solid #ECE4CF; border-radius:14px; padding:10px 12px; font-size:14.5px; box-shadow:0 6px 14px -12px rgba(0,0,0,.4)}
+  .msg:nth-child(3n+1){transform:rotate(-.8deg)} .msg:nth-child(3n){transform:rotate(.7deg)}
+  .msg .src{font-size:12.5px; color:var(--muted); display:flex; gap:6px; align-items:center; margin-bottom:4px}
+  .msg .src b{color:var(--ink)}
+
+  /* 資料夾 */
+  .folders{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+  .folder{background:#F7F9F4; border:1px solid var(--line); border-radius:14px; padding:10px}
+  .folder h3{margin:0 0 8px; font-size:14.5px; display:flex; gap:6px; align-items:center}
+  .file{background:#fff; border:1px solid var(--line); border-radius:10px; padding:7px 9px; margin:6px 0; font-size:13px; animation:drop .45s ease-out both}
+  .file code{display:block; font-size:12.5px; color:var(--accent); font-weight:700; word-break:break-all}
+  .file small{color:var(--muted)}
+  @keyframes drop{from{opacity:0; transform:translateY(-8px)} to{opacity:1; transform:none}}
+  .rulecard{margin-top:14px; background:#F7F9F4; border:1px dashed #B9C8B0; border-radius:12px; padding:10px 14px; font-size:14px}
+  .rulecard code{background:#fff; border-radius:6px; padding:1px 6px}
+
+  /* 抽重點 */
+  .extract{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .ex{border:1px solid var(--line); border-radius:14px; padding:10px 12px}
+  .ex .from{font-size:12.5px; color:var(--muted); margin-bottom:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .ex ul{margin:0; padding:0; list-style:none}
+  .ex li{display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:start; padding:4px 0; font-size:14.5px; border-top:1px dashed #EEF0E8}
+  .ex li:first-child{border-top:none}
+
+  /* 人確認 */
+  .progress{display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:14.5px}
+  .bar{flex:1; height:10px; background:#EEF0E8; border-radius:6px; overflow:hidden}
+  .bar i{display:block; height:100%; background:var(--accent); transition:width .4s}
+  .checks{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .chk{border:2px solid var(--line); border-radius:14px; padding:12px 14px}
+  .chk.ok{border-color:#9FCBAE; background:#F6FBF7}
+  .chk h3{margin:4px 0 4px; font-size:16px}
+  .chk .why{font-size:13.5px; color:var(--muted); margin:0 0 8px}
+  .chk .draft{background:#F7F9F4; border-radius:10px; padding:8px 10px; font-size:14.5px; margin:0 0 8px; white-space:pre-wrap}
+  .chk .note{font-size:13.5px; margin:0 0 8px}
+  .opts{display:flex; gap:8px; flex-wrap:wrap}
+  .opts button{border:1px solid #C9D3C2; background:#fff; border-radius:999px; padding:6px 12px; font-size:14px; color:var(--ink)}
+  .opts button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  /* 產出 */
+  .out-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+  .out-tabs button{border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; font-size:14px; color:var(--ink)}
+  .out-tabs button[aria-selected="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .note-doc{border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:#FCFCFA; font-size:15px}
+  .note-doc .path{font-size:12.5px; color:var(--muted); margin:-4px 0 8px; font-family:ui-monospace,Consolas,monospace}
+  .note-doc h3{margin:0 0 6px; font-size:18px}
+  .note-doc h4{margin:14px 0 4px; font-size:15.5px; color:var(--accent)}
+  .note-doc ul{margin:0; padding-left:20px}
+  .note-doc li{margin:3px 0}
+  .note-doc .cb{list-style:none; padding-left:4px}
+  .note-doc .cb li::before{content:"☐ "; color:var(--muted)}
+  .note-doc .send{background:var(--b-soft); color:var(--b); border-radius:10px; padding:8px 10px; margin:8px 0; font-size:14px}
+  .reply{border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:10px 0; background:#fff}
+  .reply .to{font-size:13px; color:var(--muted)}
+  .reply p{margin:4px 0 0; white-space:pre-wrap}
+
+  /* 流程卡 */
+  pre.card{background:#1F2A24; color:#E6EFE8; border-radius:14px; padding:16px 18px; font:13.5px/1.7 ui-monospace,Consolas,"Microsoft JhengHei",monospace; white-space:pre-wrap; overflow:auto; max-height:520px}
+  .dl{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+  .compare{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+  .compare div{border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:14.5px}
+  .compare b{font-size:22px; display:block}
+
+  .truth{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 22px}
+  .truth div{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:14.5px}
+  .truth h3{margin:0 0 4px; font-size:15.5px}
+  .truth ul{margin:0; padding-left:18px}
+  footer.foot{text-align:center; color:var(--muted); font-size:13.5px; padding:0 18px 32px}
+  footer.foot a{color:var(--accent)}
+
+  @media (max-width:900px){
+    .folders{grid-template-columns:1fr 1fr}
+    .rules{grid-template-columns:1fr 1fr}
+    .inbox,.extract,.checks,.truth{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    h1{font-size:23px}
+    .stage{padding:14px; border-radius:14px}
+    .folders{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr}
+    .steps li{flex-basis:108px}
+  }
+  @media (prefers-reduced-motion:reduce){ .file{animation:none} .bar i{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro">
+    <p class="eyebrow">C｜AI 工作流與筆記整理・互動示範</p>
+    <h1>散在各處的東西，變成每週照著跑的整理流程</h1>
+    <p class="lead">一步一步按下去，看一週的 LINE、語音備忘、紙條、收據和報名表，怎麼被分類、抽出重點；對外回覆和花錢的事停下來給人確認，最後拿到回顧筆記、學員紀錄、回覆草稿，和下週可以重跑的流程卡。</p>
+    <div class="case"><span>範例：一人陶藝教室（虛構）</span><span>範例日期：12/22（二）這一週</span><span>人名都換成代號</span><span><span class="tagline t-sim">模擬</span> AI 的結果是預先寫好的範例</span></div>
+    <div class="rules" aria-label="整理規則">
+      <div class="rule"><span class="tagline t-ok">確定</span><b>資料裡寫得清楚</b>直接整理進筆記</div>
+      <div class="rule"><span class="tagline t-guess">推測</span><b>AI 推出來的</b>一定標出來，不假裝確定</div>
+      <div class="rule"><span class="tagline t-miss">查不到</span><b>看不清楚、找不到</b>留空，不自己編</div>
+      <div class="rule"><span class="tagline t-human">人確認</span><b>對外回覆、會花錢</b>AI 只準備，人按送出</div>
+    </div>
+  </section>
+
+  <ol class="steps" id="steps" aria-label="流程步驟"></ol>
+  <section class="stage" id="stage" aria-live="polite"></section>
+
+  <section class="truth" aria-label="這個示範哪些是真的">
+    <div><h3><span class="tagline t-sim">模擬</span> 這一頁</h3><ul><li>AI 分類、抽重點的結果是預先寫好的範例，沒有即時呼叫 AI，也不會存下你的選擇。</li><li>案例、人名、金額都是虛構的。</li></ul></div>
+    <div><h3><span class="tagline t-ok">照做就能用</span> 流程卡</h3><ul><li>第 6 步可以下載流程卡和資料夾規則，是一般文字檔，Obsidian、Notion 或任何筆記軟體都能用。</li></ul></div>
+    <div><h3><span class="tagline t-human">合作時</span> 換成你的資料</h3><ul><li>用你真的資料夾和你習慣的 AI 工具跑同一套流程，你照文件自己跑完一次、不用問人，才算交件。</li></ul></div>
+  </section>
+</div>
+<footer class="foot">這是作品示範，案例是虛構的。｜<a href="/services#pkg-c">看 C 套餐說明</a>｜<a href="/services?pkg=C#inquiry">我也想要這樣整理</a></footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var TAG = { ok: '<span class="tagline t-ok">確定</span>', guess: '<span class="tagline t-guess">推測</span>', miss: '<span class="tagline t-miss">查不到</span>', human: '<span class="tagline t-human">人確認</span>' };
+
+  // ---------- 1. 這一週丟進收件匣的東西（全部虛構） ----------
+  var INBOX = [
+    { id: 'm1', icon: '💬', src: 'LINE', who: '學員 A', text: '老師～我週四晚上的課可以改到週六下午嗎？另外上次做的杯子什麼時候可以拿？' },
+    { id: 'm2', icon: '💬', src: 'LINE', who: '學員 B 的家長', text: '請問體驗課 8 歲小孩可以參加嗎？需要準備什麼？' },
+    { id: 'm3', icon: '🎙️', src: '語音備忘（轉文字）', who: '自己', text: '白色釉藥快用完了要叫貨……然後窯好像比設定溫度低一點，下次燒之前要檢查。還有記得拍新作品放 IG。' },
+    { id: 'm4', icon: '📝', src: '手寫便條（照片轉文字）', who: '自己', text: '週六 14:00 團體課 6 人　已收訂金 2 位' },
+    { id: 'm5', icon: '🧾', src: '收據照片（轉文字）', who: '材料行', text: '陶土 20kg × 2　合計 1,8?0 元（有一個數字糊掉）' },
+    { id: 'm6', icon: '📊', src: '報名表（Excel 匯出）', who: '線上表單', text: '學員 D｜12/27　學員 E｜2026-12-28　學員 F｜下週日' },
+    { id: 'm7', icon: '📷', src: 'IG 留言', who: '陌生訪客', text: '請問有賣成品嗎？想買杯子送人' },
+    { id: 'm8', icon: '🗒️', src: '隨手筆記', who: '自己', text: '想開親子課，週日早上？一堂 90 分鐘？' },
+    { id: 'm9', icon: '💬', src: 'LINE', who: '學員 C', text: '老師我下週二要請假，不好意思' }
+  ];
+
+  // ---------- 2. 分類規則與結果 ----------
+  var FOLDERS = [
+    { icon: '👥', name: '01 學員', files: [['m1', '12-22 學員A-改期與取件.md'], ['m9', '12-22 學員C-請假.md'], ['m6', '12-22 報名-學員DEF.md']] },
+    { icon: '📅', name: '02 課務', files: [['m4', '12-26 週六團體課-6人.md'], ['m8', '點子-親子課.md']] },
+    { icon: '🧰', name: '03 採購與設備', files: [['m5', '12-22 收據-陶土.md'], ['m3', '待辦-白色釉藥叫貨.md'], ['m3', '待辦-燒窯前檢查溫度.md']] },
+    { icon: '✉️', name: '04 待回覆', files: [['m1', '12-22 回覆-學員A.md'], ['m2', '12-22 詢問-兒童體驗課.md'], ['m7', '12-22 詢問-成品販售.md']] },
+    { icon: '💡', name: '05 內容點子', files: [['m3', 'IG-拍新作品.md'], ['m8', 'IG-親子課預告.md']] }
+  ];
+
+  // ---------- 3. 每一則抽出的重點 ----------
+  var EXTRACT = {
+    m1: [['ok', '學員紀錄：學員 A 想把週四晚上改到週六下午'], ['ok', '學員紀錄：學員 A 的杯子已燒好，待取'], ['guess', '週六下午那堂可能已滿（依便條「6 人」推測）'], ['human', '回覆草稿 → 送出前給人看']],
+    m2: [['miss', '幾歲可以上體驗課：資料裡沒有規定，不填'], ['ok', '常見問題候選：「小朋友可以上體驗課嗎？」'], ['human', '回覆草稿 → 等年齡規定']],
+    m3: [['guess', '採購：白色釉藥，數量推測 2 罐（上次叫 2 罐）'], ['ok', '待辦：下次燒窯前檢查溫度計'], ['ok', '內容點子：拍新作品放 IG']],
+    m4: [['ok', '課務：12/26（六）14:00 團體課 6 人'], ['ok', '待辦：提醒還沒付訂金的 4 位']],
+    m5: [['ok', '支出：陶土 20kg × 2'], ['miss', '金額「1,8?0」有一個數字看不清楚，不猜']],
+    m6: [['ok', '報名：學員 D → 12/27（日）'], ['ok', '報名：學員 E → 12/28（一）'], ['guess', '報名：學員 F 寫「下週日」，可能是 12/27 或 1/3']],
+    m7: [['miss', '有沒有賣成品：查不到，不回答'], ['human', '回覆草稿 → 等你決定']],
+    m8: [['ok', '課務點子：親子課，週日早上、一堂 90 分鐘（還在想，不用確認）']],
+    m9: [['guess', '學員紀錄：學員 C 請假，「下週二」推測是 12/29，已標推測']]
+  };
+
+  // ---------- 4. 要人確認的事 ----------
+  var CHECKS = [
+    { id: 'reply', kind: '對外回覆', title: '回覆學員 A（改期）', why: '對外的訊息：AI 只寫草稿，你看過才送。',
+      note: TAG.guess + ' 週六 14:00 團體課已有 6 人，所以草稿建議改到 10:00。',
+      opts: [
+        { v: 'ok', t: '草稿可以', draft: 'A 你好～週六 14:00 那堂團體課已經滿了，週六 10:00 還有 2 個位子，改到那時候可以嗎？上次的杯子已經燒好，來上課時順便帶走就好。' },
+        { v: 'ask', t: '改成：先問他哪天方便', draft: 'A 你好～週六下午那堂已經滿了，你這週還有哪幾個時段方便？我幫你排。上次的杯子已經燒好，來上課時順便帶走就好。' }
+      ] },
+    { id: 'age', kind: '查不到', title: '家長 B 問：8 歲可以上體驗課嗎？', why: '資料裡找不到年齡規定，AI 不自己編，留給你決定。',
+      opts: [{ v: '6', t: '6 歲以上，家長陪同' }, { v: '10', t: '10 歲以上' }, { v: 'skip', t: '先不回，我自己處理' }] },
+    { id: 'sell', kind: '查不到', title: 'IG 訪客問：有賣成品嗎？', why: '要不要賣成品是店的決定，AI 查不到就不回答。',
+      opts: [{ v: 'no', t: '不賣，歡迎來上課自己做' }, { v: 'custom', t: '可以訂製，私訊討論' }, { v: 'skip', t: '先不回' }] },
+    { id: 'amount', kind: '花錢', title: '收據金額看不清楚：1,8?0 元', why: '跟錢有關的數字看不清楚，AI 不猜，等你對著收據填。',
+      opts: [{ v: '1800', t: '1,800' }, { v: '1850', t: '1,850' }, { v: '1880', t: '1,880' }] },
+    { id: 'glaze', kind: '花錢', title: '白色釉藥要叫幾罐？', why: '會花錢的事一定要人確認。AI 依上次紀錄推測 2 罐。',
+      opts: [{ v: '2', t: '照推測：2 罐' }, { v: '3', t: '改成 3 罐' }, { v: '0', t: '這次先不叫' }] },
+    { id: 'date', kind: '推測', title: '學員 F 寫「下週日」是哪一天？', why: '今天是 12/22（二），「下週日」兩種讀法都說得通，AI 標成推測，請你選。',
+      opts: [{ v: '1227', t: '12/27（日）' }, { v: '0103', t: '1/3（日）' }] }
+  ];
+  var answers = {};
+
+  var STEPS = [
+    { t: '收件匣', s: '全部先丟進來' },
+    { t: 'AI 分類', s: '照規則歸檔、改檔名' },
+    { t: 'AI 抽重點', s: '待辦、紀錄、草稿' },
+    { t: '人確認', s: '對外・花錢・推測' },
+    { t: '拿到成果', s: '回顧、紀錄、草稿' },
+    { t: '下週重跑', s: '流程卡' }
+  ];
+  var cur = 0, reached = 0;
+
+  function renderSteps() {
+    $('steps').innerHTML = STEPS.map(function (s, i) {
+      var locked = i > reached;
+      return '<li><button type="button" data-i="' + i + '"' + (i === cur ? ' aria-current="step"' : '') + (locked ? ' disabled' : '') + ' class="' + (i < reached ? 'done' : '') + '"><span class="n">' + (i + 1) + '</span><b>' + s.t + '</b>' + s.s + '</button></li>';
+    }).join('');
+    $('steps').querySelectorAll('button').forEach(function (b) { b.onclick = function () { go(+b.dataset.i); }; });
+  }
+  function go(i) {
+    cur = i; reached = Math.max(reached, i);
+    renderSteps(); RENDER[i]();
+    var top = $('steps').getBoundingClientRect().top + window.scrollY - 70;
+    if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  function navRow(nextLabel, canNext, hint) {
+    return '<div class="nav-row">' + (cur > 0 ? '<button type="button" class="btn" id="prev">← 上一步</button>' : '<span></span>') +
+      (nextLabel ? '<button type="button" class="btn main" id="next"' + (canNext ? '' : ' disabled') + '>' + nextLabel + '</button>' : '') + '</div>' + (hint ? '<p class="say" style="margin:8px 0 0;text-align:right">' + hint + '</p>' : '');
+  }
+  function bindNav() {
+    if ($('prev')) $('prev').onclick = function () { go(cur - 1); };
+    if ($('next')) $('next').onclick = function () { go(cur + 1); };
+  }
+  function srcOf(id) { return INBOX.filter(function (m) { return m.id === id; })[0]; }
+
+  var RENDER = [
+    function () {
+      $('stage').innerHTML = '<h2>1. 收件匣：這週的東西全部先丟進來</h2><p class="say">LINE、手機語音備忘、紙條拍照、收據、Excel 報名表……這一步不用整理，只要都放進同一個「收件匣」資料夾。</p>' +
+        '<div class="inbox">' + INBOX.map(function (m) { return '<div class="msg"><div class="src">' + m.icon + ' <b>' + esc(m.src) + '</b>・' + esc(m.who) + '</div>' + esc(m.text) + '</div>'; }).join('') + '</div>' +
+        navRow('讓 AI 照規則分類 →', true);
+      bindNav();
+    },
+    function () {
+      var delay = 0;
+      $('stage').innerHTML = '<h2>2. AI 分類：照固定規則歸檔、改檔名</h2><p class="say">9 則雜訊變成 13 個檔案：一則語音備忘裡有 3 件事，會拆開放到不同資料夾。檔名統一成「日期 類別-事情-對象」，之後搜尋得到。</p>' +
+        '<div class="folders">' + FOLDERS.map(function (f) {
+          return '<div class="folder"><h3>' + f.icon + ' ' + esc(f.name) + '</h3>' + f.files.map(function (x) {
+            delay += 0.07;
+            return '<div class="file" style="animation-delay:' + delay.toFixed(2) + 's"><code>' + esc(x[1]) + '</code><small>來自：' + esc(srcOf(x[0]).src) + '</small></div>';
+          }).join('') + '</div>';
+        }).join('') + '</div>' +
+        '<div class="rulecard"><b>資料夾與命名規則（第 6 步可以下載）</b><br>資料夾：<code>00 收件匣</code> <code>01 學員</code> <code>02 課務</code> <code>03 採購與設備</code> <code>04 待回覆</code> <code>05 內容點子</code> <code>99 每週回顧</code><br>檔名：<code>月-日 類別-事情-對象.md</code>；沒有日期的點子用 <code>點子-主題.md</code>。人名一律用代號。</div>' +
+        navRow('抽出重點 →', true);
+      bindNav();
+    },
+    function () {
+      $('stage').innerHTML = '<h2>3. AI 抽重點：每一則變成待辦、紀錄或草稿</h2><p class="say">每一行都會標出把握程度。寫得清楚的直接整理；推出來的標「推測」；看不清楚、找不到的留空，不自己補。</p>' +
+        '<div class="extract">' + INBOX.map(function (m) {
+          return '<div class="ex"><div class="from">' + m.icon + ' ' + esc(m.src) + '・' + esc(m.text) + '</div><ul>' + EXTRACT[m.id].map(function (x) { return '<li>' + TAG[x[0]] + '<span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul></div>';
+        }).join('') + '</div>' +
+        navRow('交給人確認 →', true);
+      bindNav();
+    },
+    function () {
+      var done = CHECKS.filter(function (c) { return answers[c.id]; }).length;
+      $('stage').innerHTML = '<h2>4. 人確認：只看這 6 件事</h2><p class="say">AI 停在這裡等你。對外的回覆、會花錢的、推測和查不到的，都要你點一下才算數；其他的已經整理好，不用一則一則看。</p>' +
+        '<div class="progress"><span>已確認 <b id="doneN">' + done + '</b> / ' + CHECKS.length + '</span><div class="bar"><i id="barI" style="width:' + (done / CHECKS.length * 100) + '%"></i></div></div>' +
+        '<div class="checks">' + CHECKS.map(function (c) {
+          var a = answers[c.id];
+          var opt = c.opts.filter(function (o) { return o.v === a; })[0];
+          var draft = c.id === 'reply' ? (opt || c.opts[0]).draft : null;
+          return '<div class="chk' + (a ? ' ok' : '') + '" id="chk-' + c.id + '"><span class="tagline ' + (c.kind === '對外回覆' ? 't-human' : c.kind === '花錢' ? 't-human' : c.kind === '推測' ? 't-guess' : 't-miss') + '">' + c.kind + '</span>' +
+            '<h3>' + esc(c.title) + '</h3><p class="why">' + esc(c.why) + '</p>' + (c.note ? '<p class="note">' + c.note + '</p>' : '') +
+            (draft ? '<p class="draft">' + esc(draft) + '</p>' : '') +
+            '<div class="opts">' + c.opts.map(function (o) { return '<button type="button" data-c="' + c.id + '" data-v="' + o.v + '" aria-pressed="' + (a === o.v) + '">' + esc(o.t) + '</button>'; }).join('') + '</div></div>';
+        }).join('') + '</div>' +
+        navRow('看成果 →', done === CHECKS.length, done === CHECKS.length ? '' : '6 件都點過才會往下（真的流程也是這樣卡住）');
+      bindNav();
+      $('stage').querySelectorAll('.opts button').forEach(function (b) {
+        b.onclick = function () {
+          answers[b.dataset.c] = b.dataset.v;
+          var y = window.scrollY; RENDER[3](); window.scrollTo(0, y);
+          if (Object.keys(answers).length === CHECKS.length) reached = Math.max(reached, 4);
+          renderSteps();
+        };
+      });
+    },
+    function () { renderOutputs('review'); },
+    function () {
+      var card = flowCard();
+      $('stage').innerHTML = '<h2>6. 下週重跑：照這張流程卡</h2><p class="say">把這週的做法寫成一張流程卡。下週把新東西丟進收件匣，把流程卡貼給 AI，就會照同樣的規則跑；要人確認的地方也寫在卡上，不會被跳過。</p>' +
+        '<pre class="card">' + esc(card) + '</pre>' +
+        '<div class="dl"><button type="button" class="btn main" data-dl="card">下載流程卡（.md）</button><button type="button" class="btn" data-dl="rules">下載資料夾規則（.md）</button><button type="button" class="btn" data-dl="review">下載這週的回顧（.md）</button></div>' +
+        '<div class="compare"><div><span class="tagline t-guess">推估</span> 以前每週自己翻 LINE、紙條、收據整理<b>約 90 分鐘</b></div><div><span class="tagline t-guess">推估</span> 照流程：丟進收件匣＋確認 6 件事<b>約 20 分鐘</b></div></div>' +
+        '<p class="say" style="margin-top:10px">時間是依這個虛構案例推估的，不是實測；真正省多少，看你每週的量。</p>' +
+        navRow('', false);
+      bindNav();
+      $('stage').querySelectorAll('[data-dl]').forEach(function (b) { b.onclick = function () { download(b.dataset.dl); }; });
+    }
+  ];
+
+  // ---------- 5. 成果（依確認的答案組出來） ----------
+  function ans(id) { var c = CHECKS.filter(function (x) { return x.id === id; })[0]; return c.opts.filter(function (o) { return o.v === answers[id]; })[0] || c.opts[0]; }
+  function fDate() { return answers.date === '0103' ? '1/3（日）' : '12/27（日）'; }
+  function replies() {
+    var out = [{ to: '學員 A（LINE）', text: ans('reply').draft }];
+    if (answers.age !== 'skip') out.push({ to: '學員 B 的家長（LINE）', text: answers.age === '10' ? '您好～體驗課是 10 歲以上，8 歲的小朋友可能要再等等，明年有親子課時我再通知您！' : '您好～體驗課 6 歲以上就可以，小朋友需要家長陪同。不用準備東西，穿可以弄髒的衣服就好，圍裙和工具教室都有。' });
+    if (answers.sell !== 'skip') out.push({ to: 'IG 訪客（IG 留言）', text: answers.sell === 'custom' ? '謝謝喜歡！目前沒有現貨，但可以接受訂製，私訊告訴我想要的杯子樣子和數量～' : '謝謝喜歡！目前沒有販售成品，歡迎來上體驗課，自己做一個送人更有心意～' });
+    out.push({ to: '學員 C（LINE）', text: '收到～12/29（二）幫你登記請假，補課時間我們再約。' });
+    return out;
+  }
+  function amount() { return Number(answers.amount || 1800).toLocaleString('en-US'); }
+  function glaze() { return answers.glaze === '0' ? '這次先不叫（下次再看）' : '白色釉藥 ' + (answers.glaze || '2') + ' 罐（待下單）'; }
+  function reviewMd() {
+    return '# 每週回顧｜12/22（二）這一週\n\n' +
+      '## 這週發生的事\n- 週六 12/26 14:00 團體課 6 人，訂金已收 2 位\n- 學員 A 改期（' + (answers.reply === 'ask' ? '先問他哪天方便' : '建議改到週六 10:00') + '）、杯子待取\n- 學員 C 12/29（二）請假（推測日期，已在回覆裡寫明）\n- 新報名：學員 D 12/27、學員 E 12/28、學員 F ' + fDate() + '\n\n' +
+      '## 待辦\n- [ ] 提醒團體課還沒付訂金的 4 位（12/24 前）\n- [ ] 下次燒窯前檢查溫度計\n- [ ] ' + glaze() + '\n- [ ] 送出 ' + replies().length + ' 則回覆草稿（已確認，等你自己按送出）\n\n' +
+      '## 收支\n- 支出：陶土 20kg × 2，' + amount() + ' 元（收據已對過）\n\n' +
+      '## 常見問題更新\n' + (answers.age === 'skip' ? '- 小朋友幾歲可以上體驗課：還沒決定（先不回）\n' : '- 小朋友幾歲可以上體驗課：' + ans('age').t + '\n') +
+      (answers.sell === 'skip' ? '- 有沒有賣成品：還沒決定（先不回）\n' : '- 有沒有賣成品：' + ans('sell').t + '\n') +
+      '\n## 內容點子\n- IG：拍新作品\n- IG：親子課預告（週日早上、90 分鐘，還在想）\n';
+  }
+  function renderOutputs(tab) {
+    var TABS = [['review', '本週回顧'], ['students', '學員紀錄'], ['replies', '回覆草稿'], ['faq', '常見問題'], ['buy', '採購與收支']];
+    var body = '';
+    if (tab === 'review') {
+      body = '<div class="note-doc"><div class="path">99 每週回顧 / 12-22 每週回顧.md</div>' + mdToHtml(reviewMd()) + '</div>';
+    } else if (tab === 'students') {
+      body = '<div class="note-doc"><div class="path">01 學員 / 學員A.md（更新）</div><h3>學員 A</h3><ul><li>12/22：想把週四晚上改到週六（' + (answers.reply === 'ask' ? '等他回覆時段' : '建議 10:00，等他回覆') + '）</li><li>作品：杯子已燒好，待取</li></ul></div>' +
+        '<div class="note-doc" style="margin-top:10px"><div class="path">01 學員 / 學員C.md（更新）</div><h3>學員 C</h3><ul><li>12/29（二）請假 <span class="tagline t-guess">推測</span>（訊息寫「下週二」，回覆時已寫出日期讓他確認）</li><li>待補課</li></ul></div>' +
+        '<div class="note-doc" style="margin-top:10px"><div class="path">01 學員 / 報名總表.md（更新）</div><ul><li>學員 D → 12/27（日）</li><li>學員 E → 12/28（一）</li><li>學員 F → ' + fDate() + '（你確認過）</li></ul></div>';
+    } else if (tab === 'replies') {
+      body = '<div class="note-doc"><div class="path">04 待回覆 / 12-22 回覆草稿.md</div><div class="send">這些都是<b>草稿</b>：你確認過內容，但 AI 不會幫你送出，要你自己貼到 LINE 或 IG 按送出。</div>' +
+        replies().map(function (r) { return '<div class="reply"><div class="to">給 ' + esc(r.to) + '</div><p>' + esc(r.text) + '</p></div>'; }).join('') +
+        ((answers.age === 'skip' || answers.sell === 'skip') ? '<p class="say" style="margin:8px 0 0">你選「先不回」的，就不會產生草稿。</p>' : '') + '</div>';
+    } else if (tab === 'faq') {
+      body = '<div class="note-doc"><div class="path">02 課務 / 常見問題.md（新增 2 題）</div><h4>小朋友可以上體驗課嗎？</h4><p>' + (answers.age === 'skip' ? '（還沒決定，先空著）' : esc(ans('age').t) + '。') + '</p><h4>有賣成品嗎？</h4><p>' + (answers.sell === 'skip' ? '（還沒決定，先空著）' : esc(ans('sell').t) + '。') + '</p><p class="say">下次有人問同樣的問題，AI 會先查這份，查得到就照寫，查不到才問你。</p></div>';
+    } else {
+      body = '<div class="note-doc"><div class="path">03 採購與設備 / 12 月採購與支出.md</div><h4>要買</h4><ul><li>' + esc(glaze()) + '</li></ul><h4>已支出</h4><ul><li>12/22 陶土 20kg × 2：' + amount() + ' 元（你對過收據）</li></ul><h4>設備</h4><ul><li>窯溫好像偏低：下次燒之前檢查溫度計</li></ul></div>';
+    }
+    $('stage').innerHTML = '<h2>5. 拿到成果</h2><p class="say">剛剛你點的每一個選擇，都已經寫進下面的筆記裡。換一個分頁看看。</p>' +
+      '<div class="out-tabs" role="tablist">' + TABS.map(function (t) { return '<button type="button" role="tab" data-t="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + '</button>'; }).join('') + '</div>' + body +
+      navRow('下週怎麼重跑 →', true);
+    bindNav();
+    $('stage').querySelectorAll('.out-tabs button').forEach(function (b) { b.onclick = function () { renderOutputs(b.dataset.t); }; });
+  }
+  function mdToHtml(md) {
+    var html = '', inList = false;
+    md.split('\n').forEach(function (line) {
+      var m;
+      if ((m = line.match(/^- \[ \] (.*)/))) { if (!inList) { html += '<ul class="cb">'; inList = 'cb'; } html += '<li>' + esc(m[1]) + '</li>'; return; }
+      if ((m = line.match(/^- (.*)/))) { if (inList !== 'ul') { if (inList) html += '</ul>'; html += '<ul>'; inList = 'ul'; } html += '<li>' + esc(m[1]) + '</li>'; return; }
+      if (inList) { html += '</ul>'; inList = false; }
+      if ((m = line.match(/^# (.*)/))) html += '<h3>' + esc(m[1]) + '</h3>';
+      else if ((m = line.match(/^## (.*)/))) html += '<h4>' + esc(m[1]) + '</h4>';
+      else if (line.trim()) html += '<p>' + esc(line) + '</p>';
+    });
+    if (inList) html += '</ul>';
+    return html;
+  }
+
+  // ---------- 6. 流程卡與下載 ----------
+  function flowCard() {
+    return '# 每週整理流程卡（範例：一人陶藝教室）\n\n' +
+      '什麼時候跑：每週一早上，或收件匣超過 15 則時\n' +
+      '要準備：把這週的 LINE 截圖、語音備忘、紙條照片、收據照片、報名表匯出，全部放進「00 收件匣」\n\n' +
+      '## 步驟（貼給 AI 照做）\n' +
+      '1. 讀「00 收件匣」每一則，照「資料夾規則」歸檔、改檔名；一則有好幾件事就拆開。\n' +
+      '2. 每一則抽出：待辦（含期限）、學員紀錄、課務、採購／支出、要回覆的訊息、內容點子。\n' +
+      '3. 每一行標一種把握程度：確定／推測／查不到。\n' +
+      '4. 列出「要人確認」清單，然後停下來等我回覆：\n' +
+      '   - 所有對外回覆（只寫草稿，不送出）\n' +
+      '   - 所有會花錢的事、看不清楚的金額\n' +
+      '   - 會影響別人的推測（日期、人數、名額）\n' +
+      '5. 我確認後，更新：學員紀錄、常見問題、採購與支出、這週的「每週回顧」。\n' +
+      '6. 最後回報：改了哪些檔案、還有哪些「查不到」沒處理。\n\n' +
+      '## 規則\n' +
+      '- 查不到、看不清楚的不要猜，留空並寫「查不到」。\n' +
+      '- 推出來的一定標「推測」。\n' +
+      '- 對外的訊息只寫草稿；花錢的事只列清單。都要我確認。\n' +
+      '- 人名一律用代號（學員 A、學員 B…），不要寫電話和地址。\n\n' +
+      '## 完成的樣子\n' +
+      '- 收件匣清空\n- 「99 每週回顧」多一篇\n- 「要人確認」清單全部處理完\n';
+  }
+  function rulesMd() {
+    return '# 資料夾與命名規則（範例）\n\n## 資料夾\n- 00 收件匣：還沒整理的東西，先丟這裡\n- 01 學員：每位學員一個檔，記上課、改期、作品\n- 02 課務：課表、團體課、常見問題、課程點子\n- 03 採購與設備：要買的、已支出、設備狀況\n- 04 待回覆：回覆草稿（確認後自己送出）\n- 05 內容點子：IG、貼文、活動點子\n- 99 每週回顧：每週一篇\n\n## 檔名\n- 有日期：`月-日 類別-事情-對象.md`，例如 `12-22 學員A-改期與取件.md`\n- 沒日期的點子：`點子-主題.md`\n- 人名用代號，不寫電話與地址\n';
+  }
+  function download(kind) {
+    var map = { card: ['每週整理流程卡.md', flowCard()], rules: ['資料夾與命名規則.md', rulesMd()], review: ['每週回顧-範例.md', reviewMd()] };
+    var f = map[kind];
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + f[1]], { type: 'text/markdown;charset=utf-8' }));
+    a.download = f[0];
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  // 網址加 ?step=5&auto=1 可以直接看到成果（截圖和分享用）
+  var qs = new URLSearchParams(location.search);
+  if (qs.get('auto')) CHECKS.forEach(function (c) { answers[c.id] = c.opts[0].v; });
+  var start = Math.min(5, Math.max(0, (+qs.get('step') || 1) - 1));
+  reached = qs.get('auto') ? 5 : start;
+  go(start);
+  window.__aiWorkflow = { answers: answers, checks: CHECKS.length, go: go };
+})();
+</script>
+<script src="../shared/demo-bar.js" data-pkg="C" data-name="AI 工作流與筆記整理" data-note="示範作品・虛構案例・AI 結果是預先寫好的範例"></script>
+</body>
+</html>

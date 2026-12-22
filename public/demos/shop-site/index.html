@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 示範店家是虛構的：不讓搜尋引擎收錄，避免被當成真的店 -->
+<meta name="robots" content="noindex">
+<title>巷口木桌 早午餐・咖啡｜巷子裡的一張木桌，慢慢吃早餐</title>
+<meta name="description" content="巷口木桌是巷子裡的早午餐店，招牌班尼迪克蛋、厚片法式吐司、手沖咖啡。週二到週日營業，可線上訂位。（虛構示範店家）">
+<meta property="og:type" content="website">
+<meta property="og:title" content="巷口木桌 早午餐・咖啡">
+<meta property="og:description" content="巷子裡的一張木桌，慢慢吃一頓早餐。週二到週日營業，可線上訂位。">
+<meta property="og:image" content="/demos/shop-site/og.png"><!-- 正式店家網站：改成完整網址，例如 https://店家網域/og.png，LINE／FB 分享才抓得到圖 -->
+<meta name="theme-color" content="#4A3428">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "巷口木桌 早午餐・咖啡（虛構示範店家）",
+  "description": "巷子裡的早午餐店，招牌班尼迪克蛋、厚片法式吐司、手沖咖啡。",
+  "servesCuisine": ["早午餐", "咖啡"],
+  "priceRange": "$$",
+  "acceptsReservations": "True",
+  "address": { "@type": "PostalAddress", "streetAddress": "晨光路 18 巷 3 號（虛構地址）", "addressCountry": "TW" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "15:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "07:30", "closes": "16:00" }
+  ]
+}
+</script>
+<style>
+  :root{
+    --cream:#FBF7F0; --paper:#FFFDF8; --coffee:#4A3428; --coffee-2:#6B4E3D; --ink:#33261E; --muted:#776457;
+    --mustard:#D9A441; --mustard-soft:#F6E7C6; --sage:#6F8C6B; --sage-soft:#E4ECDF; --line:#EADFCF; --red:#B4483A;
+    --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+    --sans:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--cream); color:var(--ink); font:16.5px/1.75 var(--sans)}
+  a{color:inherit}
+  img,svg{display:block; max-width:100%}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  h1,h2,h3{font-family:var(--serif); line-height:1.35; margin:0}
+  h2{font-size:30px}
+  .kicker{font-size:13px; letter-spacing:.18em; color:var(--sage); font-weight:700; margin:0 0 6px}
+  section{scroll-margin-top:110px}
+  :focus-visible{outline:3px solid var(--mustard); outline-offset:3px; border-radius:6px}
+
+  /* 頁首 */
+  .nav{position:sticky; top:var(--jdb-h,0px); z-index:40; background:rgba(251,247,240,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex; align-items:center; gap:18px; height:64px}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--serif); font-weight:700; font-size:20px; color:var(--coffee)}
+  .logo small{display:block; font:500 11px/1.2 var(--sans); letter-spacing:.2em; color:var(--muted)}
+  .nav nav{display:flex; gap:4px; margin-left:auto}
+  .nav nav a{text-decoration:none; padding:6px 12px; border-radius:999px; font-size:15px; color:var(--coffee-2)}
+  .nav nav a:hover{background:var(--mustard-soft)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:12px 22px; font-weight:700; font-size:16px; text-decoration:none; border:2px solid transparent; cursor:pointer; font-family:var(--sans)}
+  .btn-main{background:var(--coffee); color:#FFF8EC}
+  .btn-main:hover{background:#3A281E}
+  .btn-line{border-color:var(--coffee); color:var(--coffee); background:transparent}
+  .btn-line:hover{background:var(--paper)}
+  .nav .btn{padding:8px 16px; font-size:15px}
+
+  /* 主視覺 */
+  .hero{padding:44px 0 56px; background:radial-gradient(1200px 420px at 80% 0%, #F3E4C9 0%, transparent 60%)}
+  .hero .wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center}
+  .hero h1{font-size:44px; color:var(--coffee); letter-spacing:.02em}
+  .hero p.lead{font-size:18px; color:var(--muted); margin:16px 0 22px; max-width:30em}
+  .open-chip{display:inline-flex; align-items:center; gap:8px; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:14.5px; margin-bottom:18px}
+  .open-chip i{width:10px; height:10px; border-radius:50%; background:var(--muted)}
+  .open-chip.on i{background:#3E9B5B; box-shadow:0 0 0 4px rgba(62,155,91,.18)}
+  .open-chip.off i{background:var(--red)}
+  .hero .ctas{display:flex; gap:12px; flex-wrap:wrap}
+  .hero .facts{display:flex; gap:22px; margin-top:26px; flex-wrap:wrap; font-size:14.5px; color:var(--muted)}
+  .hero .facts b{display:block; font-family:var(--serif); font-size:22px; color:var(--coffee)}
+  .hero-art{background:var(--paper); border-radius:32px; padding:18px; box-shadow:0 20px 50px -24px rgba(74,52,40,.45)}
+
+  /* 招牌 */
+  .signature{padding:64px 0; background:var(--paper)}
+  .sec-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:26px; flex-wrap:wrap}
+  .sec-head p{margin:6px 0 0; color:var(--muted)}
+  .dishes{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+  .dish{background:var(--cream); border:1px solid var(--line); border-radius:22px; padding:14px 14px 18px; position:relative}
+  .dish .art{background:#F4EADB; border-radius:16px; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden}
+  .dish h3{font-size:19px; margin:12px 0 2px; color:var(--coffee)}
+  .dish p{margin:0; font-size:14.5px; color:var(--muted)}
+  .dish .price{font-family:var(--serif); font-weight:700; color:var(--coffee); font-size:18px; margin-top:8px}
+  .badge{position:absolute; top:22px; left:22px; background:var(--mustard); color:#3A2A12; font-size:12.5px; font-weight:700; border-radius:999px; padding:2px 10px}
+  details.menu{margin-top:26px; background:var(--cream); border:1px solid var(--line); border-radius:20px; padding:4px 20px}
+  details.menu summary{cursor:pointer; font-weight:700; padding:14px 0; color:var(--coffee); list-style:none; display:flex; justify-content:space-between}
+  details.menu summary::-webkit-details-marker{display:none}
+  details.menu summary::after{content:"＋"; font-weight:700}
+  details.menu[open] summary::after{content:"－"}
+  .menu-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; padding:4px 0 20px}
+  .menu-cols h4{margin:0 0 8px; font-family:var(--serif); color:var(--coffee); font-size:17px; border-bottom:2px solid var(--mustard); padding-bottom:4px}
+  .menu-cols ul{list-style:none; margin:0; padding:0; font-size:15px}
+  .menu-cols li{display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed var(--line)}
+  .menu-note{font-size:13.5px; color:var(--muted); margin:0 0 16px}
+
+  /* 關於 */
+  .about{padding:64px 0}
+  .about .wrap{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center}
+  .about p{color:var(--muted)}
+  .feats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px}
+  .feat{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:12px 14px; font-size:14.5px}
+  .feat b{display:block; color:var(--coffee); font-size:16px}
+
+  /* 資訊 */
+  .info{padding:64px 0; background:var(--paper)}
+  .info .grid2{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+  table.hours{width:100%; border-collapse:collapse; font-size:16px; margin-top:12px}
+  table.hours td{padding:10px 8px; border-bottom:1px solid var(--line)}
+  table.hours td:last-child{text-align:right}
+  table.hours tr.today td{background:var(--mustard-soft); font-weight:700}
+  table.hours tr.today td:first-child{border-radius:10px 0 0 10px}
+  table.hours tr.today td:last-child{border-radius:0 10px 10px 0}
+  .closed{color:var(--red)}
+  .addr{margin-top:16px; font-size:15.5px}
+  .addr div{display:flex; gap:10px; padding:6px 0}
+  .addr b{min-width:4.5em; color:var(--coffee)}
+  .map{border-radius:22px; overflow:hidden; border:1px solid var(--line); background:#EFE7D8}
+  .map-actions{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+
+  /* FAQ */
+  .faq{padding:64px 0}
+  .faq .list{max-width:780px}
+  .faq details{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:2px 18px; margin:10px 0}
+  .faq summary{cursor:pointer; font-weight:700; padding:13px 0; color:var(--coffee)}
+  .faq details p{margin:0 0 14px; color:var(--muted)}
+
+  /* 訂位 */
+  .booking{padding:64px 0 80px; background:linear-gradient(180deg, var(--cream), #F2E6D2)}
+  .booking .wrap{display:grid; grid-template-columns:.9fr 1.1fr; gap:36px; align-items:start}
+  .contact-list{display:flex; flex-direction:column; gap:10px; margin-top:20px}
+  .contact-list a{display:flex; align-items:center; gap:12px; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:12px 16px; text-decoration:none}
+  .contact-list a:hover{border-color:var(--coffee)}
+  .contact-list b{display:block; color:var(--coffee)}
+  .contact-list span{font-size:14px; color:var(--muted)}
+  .ic{width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0}
+  form.book{background:var(--paper); border:1px solid var(--line); border-radius:26px; padding:24px; box-shadow:0 16px 40px -28px rgba(74,52,40,.5)}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .fld{margin-bottom:14px}
+  .fld label{display:block; font-weight:700; font-size:15px; margin-bottom:5px; color:var(--coffee)}
+  .fld input,.fld select,.fld textarea{width:100%; font:inherit; font-size:16px; padding:11px 12px; border:1px solid #D9CBB6; border-radius:12px; background:#fff; color:var(--ink)}
+  .fld textarea{min-height:76px; resize:vertical}
+  .chips{display:flex; gap:8px; flex-wrap:wrap}
+  .chips label{display:inline-flex; align-items:center; gap:6px; font-weight:500; border:1px solid #D9CBB6; border-radius:999px; padding:5px 12px; background:#fff; font-size:14.5px; cursor:pointer; color:var(--ink)}
+  .form-err{color:var(--red); font-size:14.5px; min-height:22px}
+  .done{display:none; background:var(--sage-soft); border:2px solid var(--sage); border-radius:20px; padding:18px 20px; margin-top:14px}
+  .done.show{display:block}
+  .done h3{font-size:20px; color:#355A3A}
+  .done ul{margin:8px 0; padding-left:20px}
+  .done .next{font-size:14.5px; color:#3B4E3C; background:#fff; border-radius:12px; padding:10px 12px; margin-top:10px}
+
+  /* 頁尾 */
+  footer.site{background:var(--coffee); color:#F2E7D8; padding:40px 0 110px; font-size:14.5px}
+  footer.site .wrap{display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:24px}
+  footer.site b{font-family:var(--serif); font-size:20px; color:#FFF8EC}
+  footer.site p{margin:6px 0; color:#E3D4C0}
+  footer.site .demo-note{grid-column:1/-1; border-top:1px solid rgba(255,248,236,.2); padding-top:14px; color:#CDBBA4; font-size:13.5px}
+  footer.site .demo-note a{color:#FFE3A6}
+
+  /* 手機底部快捷 */
+  .quick{display:none}
+  /* 示範：對話框 */
+  .modal{position:fixed; inset:0; background:rgba(40,28,20,.55); display:none; align-items:center; justify-content:center; z-index:80; padding:20px}
+  .modal.show{display:flex}
+  .modal .box{background:var(--paper); border-radius:22px; max-width:420px; width:100%; padding:22px}
+  .modal h3{font-size:20px; color:var(--coffee)}
+  .modal p{color:var(--muted); margin:8px 0 16px}
+
+  /* 這頁做了什麼 */
+  .tour-btn{position:fixed; left:18px; bottom:18px; z-index:60; background:var(--mustard); color:#33240F; border:none; border-radius:999px; padding:10px 16px; font-weight:700; font-size:14.5px; box-shadow:0 8px 24px -10px rgba(0,0,0,.4); cursor:pointer}
+  .tour{position:fixed; left:18px; bottom:70px; z-index:61; width:min(380px, calc(100vw - 36px)); max-height:70vh; overflow:auto; background:#fff; border-radius:20px; box-shadow:0 24px 60px -20px rgba(0,0,0,.45); padding:16px 18px; display:none; font-size:14.5px}
+  .tour.show{display:block}
+  .tour h3{font-family:var(--sans); font-size:16px; margin:0 0 4px}
+  .tour ol{margin:8px 0 0; padding-left:0; list-style:none; counter-reset:t}
+  .tour li{counter-increment:t; display:grid; grid-template-columns:26px 1fr; gap:8px; padding:7px 0; border-bottom:1px solid #F0E8DC}
+  .tour li::before{content:counter(t); width:22px; height:22px; border-radius:50%; background:var(--coffee); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; font-weight:700; margin-top:2px}
+  .tour li a{color:var(--coffee); font-weight:700}
+  .tour .x{float:right; border:none; background:none; font-size:20px; cursor:pointer; color:var(--muted)}
+  .tour-on [data-tour]{outline:3px dashed var(--mustard); outline-offset:6px; border-radius:12px}
+  .tour-on [data-tour]:not(.quick){position:relative} /* 底部快捷列本來就是 fixed，不能被改掉 */
+  .tour-on [data-tour]::after{content:attr(data-tour); position:absolute; top:-12px; right:8px; background:var(--coffee); color:#fff; font:700 12px/22px var(--sans); width:22px; height:22px; border-radius:50%; text-align:center; z-index:5}
+
+  @media (max-width:980px){
+    .dishes{grid-template-columns:repeat(2,1fr)}
+    .menu-cols{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    body{font-size:16px}
+    .nav nav{display:none}
+    .nav .btn{margin-left:auto}
+    .hero{padding:26px 0 36px}
+    .hero .wrap,.about .wrap,.info .grid2,.booking .wrap{grid-template-columns:1fr}
+    .hero h1{font-size:32px}
+    .hero-art{border-radius:24px; padding:10px; width:100%; max-width:420px; justify-self:center}
+    h2{font-size:25px}
+    .signature,.about,.info,.faq{padding:44px 0}
+    .dishes{gap:12px}
+    .dish{padding:10px 10px 14px; border-radius:18px}
+    .dish h3{font-size:16.5px}
+    .dish p{font-size:13.5px}
+    .badge{top:16px; left:16px}
+    .menu-cols{grid-template-columns:1fr}
+    .feats{grid-template-columns:1fr}
+    .row2{grid-template-columns:1fr 1fr}
+    form.book{padding:18px}
+    footer.site .wrap{grid-template-columns:1fr}
+    .quick{display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:8px; position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,253,248,.97); border-top:1px solid var(--line); padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+    .quick a{display:flex; align-items:center; justify-content:center; gap:6px; border-radius:14px; padding:10px 4px; font-weight:700; text-decoration:none; font-size:15px; border:1px solid var(--line); color:var(--coffee); background:#fff}
+    .quick a.go{background:var(--coffee); color:#FFF8EC; border-color:var(--coffee)}
+    .tour-btn.in-bar{position:static; padding:4px 11px; font-size:13.5px; box-shadow:none}
+    .tour{top:calc(var(--jdb-h, 0px) + 8px); bottom:auto; left:12px; width:calc(100vw - 24px); max-height:calc(100vh - var(--jdb-h, 0px) - 100px)}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="巷口木桌 回到頁首">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#4A3428"/><rect x="9" y="17" width="22" height="4" rx="2" fill="#D9A441"/><rect x="12" y="21" width="3" height="10" rx="1.5" fill="#F3E4C9"/><rect x="25" y="21" width="3" height="10" rx="1.5" fill="#F3E4C9"/><path d="M17 13c0-2 2-2 2-4M22 13c0-2 2-2 2-4" stroke="#F3E4C9" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <span>巷口木桌<small>BRUNCH & COFFEE</small></span>
+    </a>
+    <nav aria-label="主選單">
+      <a href="#menu">招牌菜單</a><a href="#about">關於我們</a><a href="#info">營業資訊</a><a href="#faq">常見問題</a>
+    </nav>
+    <a class="btn btn-main" href="#booking">線上訂位</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 主視覺 -->
+  <section class="hero" data-tour="1">
+    <div class="wrap">
+      <div>
+        <div class="open-chip" id="openChip" role="status"><i></i><span id="openText">營業時間載入中…</span></div>
+        <h1>巷子裡的一張木桌，<br>慢慢吃一頓早餐。</h1>
+        <p class="lead">現點現做的班尼迪克蛋、厚片法式吐司和手沖咖啡。平日不限時，週末建議先訂位，到了就有位子。</p>
+        <div class="ctas">
+          <a class="btn btn-main" href="#booking">線上訂位</a>
+          <a class="btn btn-line" href="#menu">看招牌菜單</a>
+        </div>
+        <div class="facts">
+          <div><b>24</b>個座位</div>
+          <div><b>07:30</b>週末最早開門</div>
+          <div><b>6 分鐘</b>從捷運站走過來</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 520 380" role="img" aria-label="木桌上的早午餐和咖啡插圖">
+          <rect width="520" height="380" rx="22" fill="#C99A6B"/>
+          <g opacity=".22" stroke="#7A5232" stroke-width="3">
+            <path d="M0 64h520M0 128h520M0 192h520M0 256h520M0 320h520"/>
+          </g>
+          <g opacity=".12" fill="#fff"><path d="M380 0h140v380H300z"/></g>
+          <ellipse cx="210" cy="210" rx="132" ry="118" fill="#FFFDF8"/>
+          <ellipse cx="210" cy="210" rx="108" ry="96" fill="#F7F1E6"/>
+          <ellipse cx="170" cy="196" rx="52" ry="26" fill="#D9A15D"/>
+          <ellipse cx="170" cy="188" rx="44" ry="20" fill="#FFF7E2"/>
+          <ellipse cx="170" cy="184" rx="20" ry="10" fill="#F2B632"/>
+          <path d="M130 196c12 18 70 18 82 0" fill="#F6CF62" opacity=".9"/>
+          <ellipse cx="248" cy="228" rx="50" ry="25" fill="#D9A15D"/>
+          <ellipse cx="248" cy="220" rx="42" ry="19" fill="#FFF7E2"/>
+          <ellipse cx="248" cy="216" rx="19" ry="9" fill="#F2B632"/>
+          <path d="M210 228c12 17 66 17 78 0" fill="#F6CF62" opacity=".9"/>
+          <g fill="#6F8C6B"><circle cx="262" cy="160" r="11"/><circle cx="278" cy="170" r="9"/><circle cx="250" cy="172" r="8"/></g>
+          <g fill="#C8452F"><circle cx="150" cy="248" r="8"/><circle cx="166" cy="258" r="7"/></g>
+          <circle cx="410" cy="120" r="62" fill="#FFFDF8"/>
+          <circle cx="410" cy="120" r="48" fill="#6B3F24"/>
+          <ellipse cx="398" cy="108" rx="18" ry="8" fill="#9A6440" opacity=".7"/>
+          <path d="M470 120c18 0 22 24 2 26" stroke="#FFFDF8" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <rect x="360" y="240" width="110" height="80" rx="14" fill="#FFFDF8"/>
+          <rect x="372" y="254" width="70" height="8" rx="4" fill="#D9A441"/>
+          <rect x="372" y="272" width="86" height="6" rx="3" fill="#E6D9C6"/>
+          <rect x="372" y="286" width="60" height="6" rx="3" fill="#E6D9C6"/>
+          <path d="M60 330l40-40M76 342l40-40" stroke="#E9E1D3" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 招牌菜單 -->
+  <section class="signature" id="menu" data-tour="2">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">SIGNATURE</p><h2>第一次來，先點這幾樣</h2><p>每天早上自己烤麵包、自己打醬汁，賣完就換季節限定。</p></div>
+      </div>
+      <div class="dishes">
+        <article class="dish">
+          <span class="badge">最多人點</span>
+          <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="64" rx="70" ry="46" fill="#FFFDF8"/><ellipse cx="62" cy="64" rx="30" ry="15" fill="#D9A15D"/><ellipse cx="62" cy="58" rx="25" ry="12" fill="#FFF7E2"/><ellipse cx="62" cy="56" rx="11" ry="6" fill="#F2B632"/><ellipse cx="100" cy="72" rx="28" ry="14" fill="#D9A15D"/><ellipse cx="100" cy="66" rx="23" ry="11" fill="#FFF7E2"/><ellipse cx="100" cy="64" rx="10" ry="5" fill="#F2B632"/><g fill="#6F8C6B"><circle cx="112" cy="42" r="7"/><circle cx="122" cy="48" r="5"/></g></svg></div>
+          <h3>班尼迪克蛋</h3><p>酸種麵包、溏心蛋、自製荷蘭醬</p><div class="price">NT$ 280</div>
+        </article>
+        <article class="dish">
+          <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="70" rx="68" ry="40" fill="#FFFDF8"/><rect x="42" y="44" width="62" height="40" rx="10" fill="#C98B47"/><rect x="46" y="40" width="62" height="40" rx="10" fill="#E7B46B"/><rect x="52" y="46" width="50" height="28" rx="6" fill="#F3D194"/><path d="M60 52c10 10 30 10 40 0" stroke="#B0662A" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#B4483A"><circle cx="118" cy="64" r="7"/><circle cx="126" cy="76" r="6"/></g><g fill="#4B4E8C"><circle cx="40" cy="86" r="5"/><circle cx="50" cy="92" r="5"/></g></svg></div>
+          <h3>厚片法式吐司</h3><p>季節水果、楓糖、打發鮮奶油</p><div class="price">NT$ 240</div>
+        </article>
+        <article class="dish">
+          <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="72" rx="64" ry="36" fill="#FFFDF8"/><path d="M28 62c0 26 104 26 104 0z" fill="#E8DCC8"/><g fill="#6F8C6B"><ellipse cx="60" cy="56" rx="18" ry="9"/><ellipse cx="96" cy="54" rx="20" ry="9"/><ellipse cx="78" cy="48" rx="16" ry="8" fill="#8FAE79"/></g><g fill="#C98B47"><rect x="58" y="44" width="18" height="10" rx="4"/><rect x="86" y="42" width="20" height="10" rx="4"/></g><g fill="#B4483A"><circle cx="70" cy="64" r="4"/><circle cx="104" cy="62" r="4"/></g></svg></div>
+          <h3>雞腿排溫沙拉</h3><p>香煎雞腿、烤南瓜、柚香油醋</p><div class="price">NT$ 260</div>
+        </article>
+        <article class="dish">
+          <div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M58 22h44l-10 26H68z" fill="#E9E1D3"/><rect x="56" y="18" width="48" height="6" rx="3" fill="#CFC3AF"/><path d="M80 50v8" stroke="#6B3F24" stroke-width="3" stroke-dasharray="3 3"/><path d="M52 62h56v26a18 18 0 0 1-18 18H70a18 18 0 0 1-18-18z" fill="#FFFDF8"/><rect x="56" y="64" width="48" height="10" rx="5" fill="#6B3F24"/><path d="M108 72c14 0 14 18 0 18" stroke="#FFFDF8" stroke-width="6" fill="none"/></svg></div>
+          <h3>手沖單品咖啡</h3><p>每週兩支豆子，淺焙、中焙各一</p><div class="price">NT$ 150 起</div>
+        </article>
+      </div>
+
+      <details class="menu" data-tour="3">
+        <summary>看完整菜單</summary>
+        <p class="menu-note">價格都含稅。平日 11:00 前點任一早午餐，飲品折 30 元。</p>
+        <div class="menu-cols">
+          <div><h4>早午餐</h4><ul>
+            <li><span>班尼迪克蛋</span><span>280</span></li><li><span>煙燻鮭魚班尼迪克</span><span>320</span></li>
+            <li><span>厚片法式吐司</span><span>240</span></li><li><span>雞腿排溫沙拉</span><span>260</span></li>
+            <li><span>番茄燉蛋佐麵包</span><span>250</span></li><li><span>花生醬培根貝果</span><span>200</span></li>
+          </ul></div>
+          <div><h4>甜點・輕食</h4><ul>
+            <li><span>檸檬優格碗</span><span>180</span></li><li><span>司康（兩入）</span><span>140</span></li>
+            <li><span>巴斯克乳酪蛋糕</span><span>160</span></li><li><span>今日湯品</span><span>90</span></li>
+          </ul></div>
+          <div><h4>飲品</h4><ul>
+            <li><span>手沖單品咖啡</span><span>150–180</span></li><li><span>拿鐵</span><span>140</span></li>
+            <li><span>燕麥奶拿鐵</span><span>160</span></li><li><span>熱可可</span><span>130</span></li>
+            <li><span>伯爵紅茶</span><span>120</span></li><li><span>季節水果氣泡飲</span><span>150</span></li>
+          </ul></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 關於 -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <p class="kicker">ABOUT</p>
+        <h2>把早餐吃慢一點</h2>
+        <p>巷口木桌是兩個人開的小店。我們把老房子的一樓改成 24 個座位，留下原本的木頭窗框，早上的光會從巷子那一側照進來。</p>
+        <p>麵包每天早上 6 點開始烤，醬汁自己打，咖啡豆每週換兩支。希望你來的時候不用趕，吃完再多坐一會兒。</p>
+        <div class="feats">
+          <div class="feat"><b>平日不限時</b>週末用餐 90 分鐘</div>
+          <div class="feat"><b>戶外 2 桌</b>可以帶狗狗</div>
+          <div class="feat"><b>有插座</b>靠窗吧台 6 席</div>
+        </div>
+      </div>
+      <svg viewBox="0 0 480 340" role="img" aria-label="店門口插圖：老房子、木頭窗框和戶外座位">
+        <rect width="480" height="340" rx="24" fill="#EFE3CE"/>
+        <rect x="70" y="60" width="340" height="230" rx="8" fill="#FFFDF8"/>
+        <rect x="70" y="60" width="340" height="44" rx="8" fill="#4A3428"/>
+        <text x="240" y="90" text-anchor="middle" font-size="20" fill="#F3E4C9" font-family="Noto Serif TC, serif" font-weight="700">巷口木桌</text>
+        <rect x="96" y="124" width="120" height="104" rx="6" fill="#B98A5A"/><rect x="104" y="132" width="104" height="88" rx="4" fill="#F7E8C8"/>
+        <path d="M156 132v88M104 176h104" stroke="#B98A5A" stroke-width="6"/>
+        <rect x="262" y="124" width="122" height="166" rx="6" fill="#8C5E3C"/><rect x="272" y="134" width="102" height="70" rx="4" fill="#F7E8C8"/>
+        <circle cx="362" cy="224" r="5" fill="#D9A441"/>
+        <rect x="40" y="290" width="400" height="10" rx="5" fill="#C9B596"/>
+        <rect x="104" y="252" width="80" height="8" rx="4" fill="#8C5E3C"/><rect x="112" y="260" width="6" height="30" fill="#8C5E3C"/><rect x="170" y="260" width="6" height="30" fill="#8C5E3C"/>
+        <g fill="#6F8C6B"><circle cx="58" cy="262" r="22"/><circle cx="424" cy="256" r="26"/><circle cx="440" cy="276" r="18"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 營業資訊 -->
+  <section class="info" id="info" data-tour="4">
+    <div class="wrap">
+      <p class="kicker">INFO</p>
+      <h2>營業時間與怎麼來</h2>
+      <div class="grid2">
+        <div>
+          <table class="hours" aria-label="營業時間">
+            <tbody id="hoursBody"></tbody>
+          </table>
+          <p class="menu-note" style="margin-top:10px">最後點餐是打烊前 30 分鐘。國定假日照常營業，臨時公休會先公告在 IG。</p>
+          <div class="addr">
+            <div><b>地址</b><span>晨光路 18 巷 3 號（虛構地址）</span></div>
+            <div><b>交通</b><span>捷運站 2 號出口步行約 6 分鐘，巷子很窄，建議走路或騎車</span></div>
+            <div><b>停車</b><span>巷口有收費停車場；機車可停店門口白線</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="map">
+            <svg viewBox="0 0 520 360" role="img" aria-label="位置示意圖：捷運站出口往東走，第二條巷子右轉就到">
+              <rect width="520" height="360" fill="#EFE7D8"/>
+              <g fill="#E2D6C1"><rect x="20" y="20" width="150" height="110" rx="10"/><rect x="20" y="170" width="150" height="170" rx="10"/><rect x="210" y="20" width="120" height="110" rx="10"/><rect x="370" y="20" width="130" height="110" rx="10"/><rect x="210" y="170" width="120" height="170" rx="10"/><rect x="370" y="250" width="130" height="90" rx="10"/></g>
+              <path d="M0 150h520" stroke="#FFFDF8" stroke-width="26"/>
+              <path d="M190 0v360M350 0v360" stroke="#FFFDF8" stroke-width="18"/>
+              <path d="M350 210h170" stroke="#FFFDF8" stroke-width="12"/>
+              <text x="440" y="146" font-size="14" fill="#8A7663" font-family="sans-serif">晨光路</text>
+              <text x="420" y="232" font-size="13" fill="#8A7663" font-family="sans-serif">18 巷</text>
+              <circle cx="96" cy="150" r="16" fill="#3D6FA8"/><text x="96" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="sans-serif">M</text>
+              <text x="96" y="190" text-anchor="middle" font-size="13" fill="#3D6FA8" font-family="sans-serif">捷運 2 號出口</text>
+              <path d="M112 150h238v60h46" stroke="#B4483A" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
+              <path d="M418 186c0-14 22-14 22 0 0 12-11 24-11 24s-11-12-11-24z" fill="#B4483A"/><circle cx="429" cy="187" r="4" fill="#fff"/>
+              <text x="429" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#4A3428" font-family="Noto Serif TC, serif" dy="-14">巷口木桌</text>
+            </svg>
+          </div>
+          <div class="map-actions">
+            <a class="btn btn-line" href="#" data-demo="map">用 Google 地圖導航</a>
+            <a class="btn btn-line" href="#" data-demo="tel">打電話問路</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" data-tour="5">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2>來之前常被問的事</h2>
+      <div class="list">
+        <details><summary>一定要訂位嗎？</summary><p>平日通常有位子，直接來就可以。週末 9:00–12:00 最滿，建議先線上訂位，保留 10 分鐘。</p></details>
+        <details><summary>有低消嗎？可以只喝咖啡嗎？</summary><p>每人低消一份餐點或飲品。平日只喝咖啡沒問題；週末尖峰時段請以用餐為主。</p></details>
+        <details><summary>可以帶寵物嗎？</summary><p>戶外 2 桌可以帶狗狗，店內只接受寵物推車或提籃。</p></details>
+        <details><summary>有兒童椅、可以推嬰兒車進去嗎？</summary><p>有 2 張兒童椅。店內走道比較窄，嬰兒車可以收起來放在門口。訂位時在備註寫一聲，我們會先排好位子。</p></details>
+        <details><summary>可以包場或訂蛋糕慶生嗎？</summary><p>平日下午可以談包場（12–24 人）。慶生可以自備蛋糕，不收切盤費，訂位時備註就好。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 訂位與聯絡 -->
+  <section class="booking" id="booking">
+    <div class="wrap">
+      <div>
+        <p class="kicker">BOOKING</p>
+        <h2>訂位或問問題</h2>
+        <p style="color:var(--muted)">線上訂位會收到確認信；8 人以上、包場或當天訂位，打電話或傳 LINE 比較快。</p>
+        <div class="contact-list" data-tour="6">
+          <a href="#" data-demo="tel"><span class="ic" style="background:#F6E7C6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z" fill="#4A3428"/></svg></span><span><b>電話</b><span>02-0000-0000（示範號碼）</span></span></a>
+          <a href="#" data-demo="line"><span class="ic" style="background:#DFF3E4"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z" fill="#2E8B57"/></svg></span><span><b>LINE 官方帳號</b><span>@demo-brunch（示範帳號）</span></span></a>
+          <a href="#" data-demo="ig"><span class="ic" style="background:#F3E1E6"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#9B3D5A" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#9B3D5A" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#9B3D5A"/></svg></span><span><b>Instagram</b><span>每週菜單與臨時公休公告</span></span></a>
+        </div>
+      </div>
+
+      <div data-tour="7">
+        <form class="book" id="bookForm" novalidate autocomplete="off">
+          <h3 style="font-size:22px;color:var(--coffee);margin-bottom:14px">線上訂位</h3>
+          <div class="row2">
+            <div class="fld"><label for="bDate">日期</label><input type="date" id="bDate" required></div>
+            <div class="fld"><label for="bTime">時間</label><select id="bTime" required></select></div>
+          </div>
+          <div class="row2">
+            <div class="fld"><label for="bPeople">人數</label><select id="bPeople"></select></div>
+            <div class="fld"><label for="bName">稱呼</label><input id="bName" placeholder="例：林小姐" required></div>
+          </div>
+          <div class="fld"><label for="bPhone">手機</label><input id="bPhone" type="tel" inputmode="tel" placeholder="0900-000-000" required></div>
+          <div class="fld"><span style="display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:var(--coffee)">需要的話勾一下</span>
+            <div class="chips">
+              <label><input type="checkbox" value="兒童椅">兒童椅</label>
+              <label><input type="checkbox" value="戶外寵物桌">戶外寵物桌</label>
+              <label><input type="checkbox" value="慶生">慶生</label>
+              <label><input type="checkbox" value="靠窗插座位">靠窗插座位</label>
+            </div>
+          </div>
+          <div class="fld"><label for="bNote">備註</label><textarea id="bNote" placeholder="例：會晚 10 分鐘、有人吃素"></textarea></div>
+          <div class="form-err" id="bErr" role="alert"></div>
+          <button class="btn btn-main" type="submit" style="width:100%">送出訂位</button>
+          <p class="menu-note" style="margin:10px 0 0;text-align:center">送出代表同意我們用手機號碼聯絡你這次訂位的事。</p>
+        </form>
+        <div class="done" id="bDone" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div><b>巷口木桌 早午餐・咖啡</b><p>晨光路 18 巷 3 號（虛構地址）</p><p>02-0000-0000（示範號碼）</p></div>
+    <div><p><b style="font-size:16px">營業時間</b></p><p>週二–週五 08:00–15:00</p><p>週六、週日 07:30–16:00</p><p>週一公休</p></div>
+    <div><p><b style="font-size:16px">快速連結</b></p><p><a href="#menu">招牌菜單</a>　<a href="#info">怎麼來</a></p><p><a href="#booking">線上訂位</a>　<a href="#faq">常見問題</a></p></div>
+    <p class="demo-note">這是一頁式網站的示範作品：「巷口木桌」是虛構的店，地址、電話、LINE、菜單和價格都是假的，訂位表單不會送出任何資料。｜<a href="/services#pkg-b">看 B 套餐說明</a>｜<a href="/services?pkg=B#inquiry">我也想要這樣的網站</a></p>
+  </div>
+</footer>
+
+<!-- 手機底部快捷 -->
+<div class="quick" aria-label="快速聯絡" data-tour="8">
+  <a href="#" data-demo="tel">📞 電話</a>
+  <a href="#" data-demo="line">💬 LINE</a>
+  <a href="#booking" class="go">📅 線上訂位</a>
+</div>
+
+<!-- 示範用對話框 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <button class="btn btn-main" type="button" id="modalOk" style="width:100%">知道了</button>
+  </div>
+</div>
+
+<!-- 這頁做了什麼 -->
+<button class="tour-btn" type="button" id="tourBtn" aria-expanded="false" aria-controls="tour">這頁做了什麼？</button>
+<aside class="tour" id="tour" aria-label="這一頁包含的功能">
+  <button class="x" type="button" id="tourX" aria-label="關閉">×</button>
+  <h3>B 套餐會做到的事</h3>
+  <p style="margin:0;color:var(--muted)">頁面上虛線框的數字對應下面的說明。</p>
+  <ol>
+    <li><span><a href="#top">開門狀態自動顯示</a>：照營業時間算「營業中／幾點開」，客人不用再問。</span></li>
+    <li><span><a href="#menu">招牌菜單＋價格</a>：第一次來的客人 10 秒內知道要點什麼。</span></li>
+    <li><span><a href="#menu">完整菜單收合</a>：手機上不會一直滑不完，想看再展開。</span></li>
+    <li><span><a href="#info">營業時間、地址、交通、停車</a>：今天那一天自動標出來，附位置示意與導航按鈕。</span></li>
+    <li><span><a href="#faq">常見問題</a>：低消、寵物、兒童椅、包場，一次回答。</span></li>
+    <li><span><a href="#booking">電話、LINE、IG</a>：手機點一下就能撥打或加好友。</span></li>
+    <li><span><a href="#booking">訂位表單</a>：會擋公休日和打烊後的時段；正式版可以接 <a href="/demos/form-kit/index.html?s=booking">A 套餐</a>，自動進試算表、寄確認信。</span></li>
+    <li><span>手機底部快捷鍵：電話、LINE、訂位永遠在拇指旁邊。</span></li>
+    <li><span>搜尋與分享的基本設定：頁面標題、描述、分享縮圖、店家結構化資料（營業時間、地址）。這個示範頁刻意設成不給搜尋引擎收錄。</span></li>
+    <li><span>不用租主機：用免費的靜態網站空間上線，交付原始檔和「怎麼改文字、換照片」的說明。</span></li>
+  </ol>
+</aside>
+
+<script>
+(function () {
+  'use strict';
+  // 營業時間：0＝週日 … 6＝週六；null＝公休
+  var HOURS = { 0: ['07:30', '16:00'], 1: null, 2: ['08:00', '15:00'], 3: ['08:00', '15:00'], 4: ['08:00', '15:00'], 5: ['08:00', '15:00'], 6: ['07:30', '16:00'] };
+  var DAYS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+  var ORDER = [2, 3, 4, 5, 6, 0, 1];
+  var $ = function (id) { return document.getElementById(id); };
+  function mins(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
+  function hhmm(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+
+  // 用台灣時間判斷，不管看的人在哪個時區
+  function taipeiNow() {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday);
+    return { day: wd, min: (+o.hour % 24) * 60 + +o.minute, date: o.year + '-' + o.month + '-' + o.day };
+  }
+  var now = taipeiNow();
+
+  // 1) 開門狀態
+  (function () {
+    var h = HOURS[now.day], chip = $('openChip'), t = $('openText');
+    if (h && now.min >= mins(h[0]) && now.min < mins(h[1])) {
+      chip.className = 'open-chip on'; t.textContent = '營業中・今天 ' + h[0] + '–' + h[1] + '（' + hhmm(mins(h[1]) - 30) + ' 最後點餐）';
+    } else {
+      var next = null;
+      for (var i = 0; i < 8 && !next; i++) {
+        var d = (now.day + i) % 7, hh = HOURS[d];
+        if (!hh) continue;
+        if (i === 0 && now.min >= mins(hh[0])) continue;
+        next = (i === 0 ? '今天' : i === 1 ? '明天' : DAYS[d]) + ' ' + hh[0] + ' 開門';
+      }
+      chip.className = 'open-chip off'; t.textContent = (HOURS[now.day] ? '已經打烊' : '今天公休') + '・' + next;
+    }
+  })();
+
+  // 2) 營業時間表，今天那一列標出來
+  $('hoursBody').innerHTML = ORDER.map(function (d) {
+    var h = HOURS[d];
+    return '<tr class="' + (d === now.day ? 'today' : '') + '"><td>' + DAYS[d] + (d === now.day ? '（今天）' : '') + '</td><td>' + (h ? h[0] + '–' + h[1] : '<span class="closed">公休</span>') + '</td></tr>';
+  }).join('');
+
+  // 3) 訂位表單
+  var dateIn = $('bDate'), timeIn = $('bTime'), peopleIn = $('bPeople');
+  peopleIn.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<option' + (n === 2 ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '<option value="9">9 人以上</option>';
+  dateIn.min = now.date;
+  function dayOf(v) { var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
+  function fillTimes() {
+    var v = dateIn.value;
+    if (!v) { timeIn.innerHTML = '<option value="">先選日期</option>'; return; }
+    var h = HOURS[dayOf(v)];
+    if (!h) { timeIn.innerHTML = '<option value="">週一公休，換一天吧</option>'; return; }
+    var opts = [], start = mins(h[0]), last = mins(h[1]) - 60;   // 打烊前 1 小時停止訂位
+    if (v === now.date) start = Math.max(start, Math.ceil((now.min + 30) / 30) * 30);
+    for (var m = start; m <= last; m += 30) opts.push(hhmm(m));
+    timeIn.innerHTML = opts.length ? opts.map(function (o) { return '<option>' + o + '</option>'; }).join('') : '<option value="">今天可以訂的時段已經過了</option>';
+  }
+  // 預設帶下一個營業日
+  (function () {
+    for (var i = 1; i < 8; i++) {
+      var d = new Date(); d.setDate(d.getDate() + i);
+      if (HOURS[d.getDay()]) { dateIn.value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); break; }
+    }
+    fillTimes();
+  })();
+  dateIn.addEventListener('change', fillTimes);
+
+  $('bookForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = [];
+    if (!dateIn.value) err.push('日期');
+    else if (dateIn.value < now.date) err.push('今天以後的日期');
+    if (!timeIn.value) err.push('可以訂的時間');
+    if (!$('bName').value.trim()) err.push('稱呼');
+    if (!/^0\d[\d\- ]{7,11}$/.test($('bPhone').value.trim())) err.push('正確的手機號碼');
+    if (peopleIn.value === '9') { $('bErr').textContent = '9 人以上請打電話或傳 LINE，我們幫你併桌安排。'; return; }
+    if (err.length) { $('bErr').textContent = '還差：' + err.join('、'); return; }
+    $('bErr').textContent = '';
+    var extras = Array.prototype.map.call(document.querySelectorAll('.chips input:checked'), function (c) { return c.value; });
+    var p = dateIn.value.split('-');
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    $('bDone').innerHTML = '<h3>訂位申請已送出（示範）</h3><ul>' +
+      '<li>' + (+p[1]) + '/' + (+p[2]) + '（' + DAYS[dayOf(dateIn.value)].slice(1) + '）' + esc(timeIn.value) + '，' + esc(peopleIn.value) + ' 位</li>' +
+      '<li>' + esc($('bName').value.trim()) + '・' + esc($('bPhone').value.trim()) + '</li>' +
+      (extras.length ? '<li>' + esc(extras.join('、')) + '</li>' : '') + '</ul>' +
+      '<div class="next"><b>這是示範，資料沒有送出去。</b>正式版送出後，店家的試算表會自動多一筆、手機收到通知，客人收到確認信，前一天晚上再自動提醒。這段可以接 <a href="/demos/form-kit/index.html?s=booking">A 套餐的預約自動化</a>，也可以先改成「送出後打開 LINE」。</div>';
+    $('bDone').classList.add('show');
+    $('bDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // 4) 示範用：電話、LINE、IG、地圖不會真的打開
+  var TEXT = {
+    tel: ['打電話（示範）', '正式網站上，手機點這裡會直接撥打店家電話。這家店是虛構的，所以不撥號。'],
+    line: ['LINE 官方帳號（示範）', '正式網站上會打開店家的 LINE 官方帳號，客人按一下就能加好友、傳訊息。'],
+    ig: ['Instagram（示範）', '正式網站上會打開店家的 Instagram，看每週菜單和臨時公休公告。'],
+    map: ['Google 地圖導航（示範）', '正式網站上會打開 Google 地圖並帶入店家位置。這家店是虛構的，所以不開地圖。']
+  };
+  var lastFocus = null;
+  function openModal(k) {
+    lastFocus = document.activeElement;
+    $('modalTitle').textContent = TEXT[k][0]; $('modalText').textContent = TEXT[k][1];
+    $('modal').classList.add('show'); $('modalOk').focus();
+  }
+  function closeModal() { $('modal').classList.remove('show'); if (lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('[data-demo]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); openModal(a.dataset.demo); }); });
+  $('modalOk').onclick = closeModal;
+  $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); setTour(false); } });
+
+  // 5) 這頁做了什麼
+  function setTour(on) {
+    document.body.classList.toggle('tour-on', on);
+    $('tour').classList.toggle('show', on);
+    $('tourBtn').setAttribute('aria-expanded', String(on));
+    $('tourBtn').textContent = on ? '關閉說明' : '這頁做了什麼？';
+  }
+  $('tourBtn').onclick = function () { setTour(!$('tour').classList.contains('show')); };
+  $('tourX').onclick = function () { setTour(false); };
+  if (/[?&]tour=1/.test(location.search)) setTour(true);
+
+  // 頂端示範說明列的高度，讓選單貼在它下面
+  // 手機上把「這頁做了什麼？」放進示範列（示範說明都在同一條，不蓋住店家內容）
+  var narrow = window.matchMedia('(max-width:760px)');
+  function placeTour() {
+    var bin = document.querySelector('.jdb-in'), b = $('tourBtn');
+    if (narrow.matches && bin) { bin.appendChild(b); b.classList.add('in-bar'); }
+    else if (b.parentNode !== document.body) { document.body.insertBefore(b, $('tour')); b.classList.remove('in-bar'); }
+  }
+  function syncBar() { placeTour(); var b = document.querySelector('.jdb'); document.documentElement.style.setProperty('--jdb-h', (b ? b.offsetHeight : 0) + 'px'); }
+  window.addEventListener('load', syncBar); window.addEventListener('resize', syncBar);
+})();
+</script>
+<script src="../shared/demo-bar.js" data-pkg="B" data-name="小店一頁式網站"></script>
+</body>
+</html>

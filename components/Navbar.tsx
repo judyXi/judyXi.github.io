@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/blog",   label: "文章" },
   { href: "/tags",   label: "標籤" },
   { href: "/bradbury", label: "閱讀挑戰" },
+  { href: "/services", label: "接案服務" },
   { href: "/about",  label: "關於" },
 ];
 
