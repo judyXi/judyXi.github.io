@@ -4,9 +4,10 @@
 
 # Build Chinese paths using Unicode code points to avoid encoding issues
 # U+5275 U+4F5C = chuang zuo (the two characters before \Blog)
-$VaultRoot = "C:\Users\user\Desktop\" + (-join ([char[]](0x8166, 0x888B, 0x74DC, 0x74DC)))
+# Paths follow this machine: vault lives in Documents, blog is the folder this script sits in
+$VaultRoot = [Environment]::GetFolderPath("MyDocuments") + "\" + (-join ([char[]](0x8166, 0x888B, 0x74DC, 0x74DC)))
 $cc1 = [char]0x5275; $cc2 = [char]0x4F5C  # folder name
-$BlogDir    = "C:\Users\user\Desktop\judy-blog"
+$BlogDir    = $PSScriptRoot
 $ObsidianBlog = "$VaultRoot\$cc1$cc2\Blog"
 $ContentDir = "$BlogDir\content\blog"
 $ImgDir     = "$BlogDir\public\images"
