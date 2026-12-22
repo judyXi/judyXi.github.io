@@ -5,7 +5,7 @@ import { GOAL, KINDS, entryTitle, getEntries, getStats, pieceLabel } from "@/lib
 
 export const metadata = {
   title: "閱讀挑戰 — Judy's Blog",
-  description: "每天一篇短篇、一篇散文、一首詩，累計 1000 天。",
+  description: "每天讀一篇就算一天，短篇、散文、詩三選一，讀更多是加碼；累計 1000 天。",
 };
 
 export default function BradburyPage() {
@@ -43,7 +43,7 @@ export default function BradburyPage() {
             </div>
           </div>
           <p className="text-lg text-text">
-            每天一篇短篇、一篇散文、一首詩，累計 1000 天。
+            每天讀一篇就算一天，短篇、散文、詩三選一，讀更多是加碼；累計 1000 天。
           </p>
           <Link href="/bradbury/about" className="inline-block mt-2 text-base text-link hover:underline">
             這個挑戰是什麼？

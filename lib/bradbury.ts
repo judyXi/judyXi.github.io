@@ -57,7 +57,9 @@ export function pieceLabel(e: Entry, key: Kind, label: string): string {
 export function getStats(entries: Entry[]) {
   const count = (k: Kind) => entries.filter((e) => e.pieces[k]?.read).length;
   return {
-    days: entries.filter((e) => KINDS.every(({ key }) => e.pieces[key]?.read)).length,
+    // 2026-12-22 起（Judy 選定）：勾任一篇就算一天；三篇都勾的天數另外保留在 fullDays
+    days: entries.filter((e) => KINDS.some(({ key }) => e.pieces[key]?.read)).length,
+    fullDays: entries.filter((e) => KINDS.every(({ key }) => e.pieces[key]?.read)).length,
     counts: KINDS.map(({ key, label }) => ({ label, count: count(key) })),
   };
 }

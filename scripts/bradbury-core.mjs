@@ -1,6 +1,7 @@
 // 閱讀挑戰共用邏輯：擷取每日筆記的 Bradbury 一節、安全檢查、輸出格式。
 // 隱私原則：只取該節裡的固定欄位。節外內容、節內不屬於欄位的內容一律不輸出。
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -8,9 +9,12 @@ export const START_DATE = "2026-12-07";
 // vault 名稱用跳脫碼寫，避免出現在公開 repo 的文字裡
 const VAULT = "\u8166\u888B\u74DC\u74DC";
 export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const NOTES_DIR = path.join(ROOT, "..", VAULT, "每日筆記");
+// vault 位置：預設「使用者資料夾/Documents/<vault>」（2026-12-22 起這台的 vault 在這裡）。
+// 要換位置就設環境變數 BRADBURY_VAULT（指到 vault 根目錄）；--notes／--blocklist 參數仍可個別覆蓋。
+export const VAULT_DIR = process.env.BRADBURY_VAULT || path.join(os.homedir(), "Documents", VAULT);
+export const NOTES_DIR = path.join(VAULT_DIR, "每日筆記");
 // 敏感字清單放在 vault，不進公開 repo（清單內容本身就是私事）
-export const BLOCKLIST = path.join(ROOT, "..", VAULT, "scripts", "bradbury-blocklist.txt");
+export const BLOCKLIST = path.join(VAULT_DIR, "scripts", "bradbury-blocklist.txt");
 
 const HEADING = /^##\s.*Bradbury\s*閱讀挑戰/;
 // 節的結束：下一個任何層級標題，或分隔線
@@ -18,12 +22,14 @@ const SECTION_END = /^(#{1,6}\s|(-{3,}|\*{3,}|_{3,})\s*$)/;
 // 第二篇是韻文：清單上標「詩」或「詞」（也預留曲、歌、賦），都放在 poem 這一格
 const VERSE = ["詩", "詞", "曲", "歌", "賦"];
 const PIECE = /^[-*]\s+\[([ xX])\]\s*(短篇|詩|詞|曲|歌|賦|散文)[：:]\s*\[(.+?)\]\((https?:\/\/[^)\s]+)\)/;
-const LABEL = /^\*\*\s*(今天的標題|短篇|詩|詞|曲|歌|賦|散文|今日小結[^*]*?|標籤)\s*(?:[：:]\s*\*\*|\*\*\s*[：:])(.*)$/;
+// 「今天這一篇」（2026-12-22 起一天一篇的填寫欄）：心得歸到節裡第一行篇目那一格。
+// 小標「今天這一篇（勾了就算一天）：」有括號，不會被這裡認成填寫欄
+const LABEL = /^\*\*\s*(今天的標題|今天這一篇|短篇|詩|詞|曲|歌|賦|散文|今日小結[^*]*?|標籤)\s*(?:[：:]\s*\*\*|\*\*\s*[：:])(.*)$/;
 // 不認得的粗體欄名（例如之後新增的欄位）：結束上一欄，欄名本身不當成內容，也不輸出
 const OTHER_LABEL = /^\*\*[^*]{1,30}?(?:[：:]\s*\*\*|\*\*\s*[：:])/;
 // 欄位內容遇到這些就停：待辦、表格、程式區塊、callout、嵌入
 const FIELD_STOP = /^\s*([-*]\s+\[.\]|\||```|~~~|>\s*\[!|!\[\[)/;
-const KEYS = { 今天的標題: "title", 短篇: "story", 散文: "essay", 標籤: "tags" };
+const KEYS = { 今天的標題: "title", 今天這一篇: "featured", 短篇: "story", 散文: "essay", 標籤: "tags" };
 for (const k of VERSE) KEYS[k] = "poem";
 
 export function extractSection(text) {
@@ -85,12 +91,16 @@ export function parseSection({ heading, lines }) {
   const tagLine = sameLine.trim() || (/^\s*#[^#\s]/.test(nextLine) ? nextLine : "");
   const tags = [...new Set(tagLine.split(/[\s,，、#]+/).filter(Boolean))];
 
+  // 「今天這一篇」的心得併到第一行篇目那一格（模板把今天這一篇放第一行）
+  const featured = Object.keys(pieces)[0];
+  const note = (key) => [text(key), key === featured ? text("featured") : ""].filter(Boolean).join("\n");
+
   const day = heading.match(/第\s*(\d+)\s*天/);
   return {
     day: day ? Number(day[1]) : null,
     title,
     pieces,
-    notes: { story: text("story"), poem: text("poem"), essay: text("essay") },
+    notes: { story: note("story"), poem: note("poem"), essay: note("essay") },
     summary: text("summary"),
     tags,
   };
