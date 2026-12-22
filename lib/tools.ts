@@ -28,6 +28,19 @@ export const TOOLS_PATH = "/tools";
 export const TOOLS: Tool[] = [
   {
     added: "2026-12-23",
+    topics: ["資安與隱私"],
+    href: "/id-watermark",
+    name: "證件影本用途浮水印",
+    tag: "免費工具",
+    help: "交證件影本前，先印上給誰、做什麼用。",
+    intro: "填三格就鋪滿用途，不用給的欄位用手指塗黑。照片不會上傳，免登入。",
+    size: "填三格",
+    time: "約 1 分鐘",
+    cta: "印上用途",
+    image: { src: "/images/id-watermark/share.png", alt: "一張假的示範證件，斜斜鋪滿「僅供 王房東 租屋簽約使用」，證號和住址被貓掌用麥克筆塗黑" },
+  },
+  {
+    added: "2026-12-23",
     href: "/meter-split",
     name: "共用電表分電費",
     tag: "免費工具",
