@@ -41,6 +41,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/cat-can",
+    name: "四隻貓分罐頭",
+    tag: "小遊戲",
+    help: "劃一刀分罐頭，少吃的那隻會記仇。",
+    intro: "手指劃一刀，把罐頭分給四隻貓。切歪了，結果圖會寫清楚是誰受委屈。",
+    size: "切到時間到",
+    time: "1 分鐘",
+    cta: "開罐",
+    image: { src: "/images/cat-can/share.png", alt: "四隻貓盯著一盤切歪的罐頭肉，少吃的那隻正在瞪你" },
+  },
+  {
+    added: "2026-12-23",
     href: "/life-exam",
     name: "台灣生活罰單考卷",
     tag: "小測驗",
