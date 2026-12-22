@@ -90,6 +90,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/scratch-card",
+    name: "過年刮刮樂戒賭模擬器",
+    tag: "小遊戲",
+    help: "刮一張或刮一整本，看自己會輸多少。",
+    intro: "手指一刮，銀漆就掉。最後收到一張帳單，算給你看這筆錢夠加幾次雞腿。全部是模擬，不能兌獎。",
+    size: "5 種面額",
+    time: "約 2 分鐘",
+    cta: "刮刮看",
+    image: { src: "/images/scratch-card/share.png", alt: "布偶貓趴在一張模擬刮刮樂上，票價 $2,000，刮開中 $1,000。旁邊寫著 $2,000 的刮一整本，平均輸 $9,501" },
+  },
+  {
+    added: "2026-12-23",
     href: "/cat-can",
     name: "四隻貓分罐頭",
     tag: "小遊戲",
