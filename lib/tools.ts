@@ -26,6 +26,19 @@ export type Tool = {
 export const TOOLS_PATH = "/tools";
 
 export const TOOLS: Tool[] = [
+  // 跨年賓果有時效，過完年前都放第一個
+  {
+    added: "2026-12-23",
+    href: "/bingo",
+    name: "你的 2026 中了幾格？",
+    tag: "小遊戲",
+    help: "中了就蓋章，蓋完看你的年度回顧。",
+    intro: "上班、養貓、台灣日常，中了就蓋章。蓋完存成限動，問朋友中幾格。",
+    size: "25 格",
+    time: "約 1 分鐘",
+    cta: "開始蓋章",
+    image: { src: "/images/bingo/share.png", alt: "一張蓋了章、連成線的 2026 日曆賓果，布偶貓舉著肉球準備再蓋一格" },
+  },
   {
     added: "2026-12-23",
     href: "/life-exam",
