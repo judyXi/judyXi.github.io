@@ -1,0 +1,7 @@
+/* 由 scripts/cat-sitter-images.mjs 產生，不要手改。Chiron GoRound TC 的子集，授權見 public/fonts/cat-sitter/OFL.txt */
+@font-face {
+  font-family: "Cat Sitter Round";
+  src: url("/fonts/cat-sitter/sign.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}

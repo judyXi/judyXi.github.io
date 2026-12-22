@@ -66,6 +66,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/cat-sitter",
+    name: "貓保母交接單",
+    tag: "免費工具",
+    help: "出門前填一次，每隻貓一張圖，保母照著餵。",
+    intro: "哪一隻、幾點餵、躲在哪、出事找誰，填一次就好。每隻貓一張圖，傳 LINE 或印 A4 都行，個性警告還能單獨拿去曬。",
+    size: "每隻貓一張",
+    time: "一隻約 5 分鐘",
+    cta: "幫我家貓填一張",
+    image: { src: "/images/cat-sitter/share.png", alt: "一隻白灰長毛貓坐在打開的行李箱裡不肯走，旁邊是牠的交接單和個性警告：聽到開罐聲，會裝成還沒吃過" },
+  },
+  {
+    added: "2026-12-23",
     href: "/cat-can",
     name: "四隻貓分罐頭",
     tag: "小遊戲",
