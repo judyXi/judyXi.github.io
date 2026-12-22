@@ -1,0 +1,92 @@
+/* 「你的 AI 員工有多容易翻車？」：AI 交回來的東西。
+   頁面和結果卡共用這一份，全部用 em，外層的 font-size 決定大小。 */
+.oo-sheet {
+  position: relative; background: #fff; color: #1B1B19; border: .14em solid #1B1B19; border-radius: .9em;
+  padding: .8em .9em; line-height: 1.5; text-align: left; line-break: strict; overflow-wrap: anywhere;
+}
+.oo-sheet p, .oo-sheet ul, .oo-sheet dl, .oo-sheet dd { margin: 0; padding: 0; list-style: none; }
+.oo-sheet small { font-size: .82em; color: #5F6660; font-weight: 400; }
+.oo-phrase { display: inline-block; }
+.oo-tick { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -.16em; }
+.oo-icon { flex: none; width: 1.35em; height: 1.35em; }
+
+.oo-bar { display: flex; align-items: center; gap: .5em; padding-bottom: .5em; border-bottom: .1em solid #E4DFD4; }
+.oo-bar small { margin-left: auto; white-space: nowrap; }
+.oo-logo {
+  flex: none; display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
+  background: #0E9C9C; color: #fff; font-size: .9em; font-weight: 700; line-height: 1;
+}
+
+.oo-sheet .oo-post { white-space: pre-line; margin: .65em 0 0; font-weight: 700; font-size: 1.12em; line-height: 1.45; }
+.oo-sheet .oo-post-path { font-family: Consolas, "Courier New", "Noto Sans TC", monospace; font-size: 1.05em; word-break: keep-all; background: #F3F1EA; border-radius: .5em; padding: .7em .75em; }
+.oo-sheet .oo-post-party { background: linear-gradient(120deg, #F0654A, #FFB03A); color: #fff; text-shadow: 0 .06em .12em rgba(80,20,0,.45); border-radius: .5em; padding: .55em .6em; font-size: 1.15em; font-weight: 900; text-align: center; }
+.oo-post mark { display: inline-block; background: #FFE27A; color: inherit; border-radius: .2em; padding: 0 .1em; }
+
+.oo-ping { display: flex; align-items: baseline; gap: .55em; }
+.oo-sheet > .oo-ping { margin-top: .55em; padding-top: .55em; border-top: .1em solid #E4DFD4; }
+.oo-ping b { flex: none; font-size: .9em; }
+.oo-ping span { background: #EFEDE5; border-radius: .2em .9em .9em .9em; padding: .2em .7em; }
+
+.oo-title { font-weight: 900; font-size: 1.15em; letter-spacing: .3em; text-indent: .3em; text-align: center; padding-bottom: .35em !important; border-bottom: .1em solid #1B1B19; }
+.oo-rows > div { display: flex; justify-content: space-between; gap: 1em; padding: .42em 0; border-bottom: .08em dashed #CFC8BA; }
+.oo-rows > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.oo-rows dt { flex: none; color: #5F6660; }
+.oo-rows dd { font-weight: 700; text-align: right; }
+.oo-rows .oo-sum { border-top: .12em solid #1B1B19; margin-top: -.08em; }
+.oo-rows .oo-sum dt { color: #1B1B19; font-weight: 700; }
+.oo-rows .oo-sum dd, .oo-red { color: #C2321F; }
+.oo-stamp {
+  position: absolute; right: .6em; top: .35em; transform: rotate(9deg); border: .14em solid #C2321F; border-radius: .35em;
+  color: #C2321F; background: rgba(255,255,255,.88); font-weight: 900; padding: .1em .5em; line-height: 1.4;
+}
+.oo-body { margin: .6em 0 .1em !important; font-size: 1.12em; font-weight: 700; }
+
+.oo-greet { background: #FFF6DD; }
+.oo-to { font-weight: 700; }
+.oo-hand { margin-top: .3em !important; font-size: 1.15em; line-height: 1.6; font-weight: 500; }
+.oo-wall { display: grid; grid-template-columns: 1fr 1fr; gap: .55em; margin-top: .5em !important; }
+.oo-wall li { background: #fff; border-radius: .5em; padding: .4em .65em; display: flex; flex-direction: column; box-shadow: 0 .08em .25em rgba(60,40,0,.16); }
+.oo-wall small { text-align: right; }
+.oo-wall .oo-mine { grid-column: 1 / -1; border: .12em solid #1B1B19; font-weight: 700; }
+.oo-wall .oo-mine > span { font-size: 1.15em; }
+
+.oo-lines { display: grid; gap: .45em; }
+.oo-bar + .oo-lines { margin-top: .6em; }
+.oo-when { display: flex; align-items: baseline; gap: .6em; }
+.oo-when small { flex: none; width: 5.4em; }
+.oo-when span { background: #EFEDE5; border-radius: .2em .9em .9em .9em; padding: .2em .7em; }
+.oo-progress { margin-top: .7em !important; border: .12em solid #1B1B19; border-radius: 9em; text-align: center; font-weight: 700; background: #F9F8F4; padding: .15em !important; }
+.oo-pay { margin-top: .6em !important; border-radius: .5em; background: #E6E2D8; color: #5F6660; text-align: center; padding: .35em !important; font-weight: 700; }
+
+.oo-files { display: grid; gap: .35em; margin-top: .6em !important; }
+.oo-files li { display: flex; align-items: center; gap: .55em; }
+
+/* ─── 以下只有頁面用 ─────────────────────────────────── */
+.oo-say {
+  width: 100%; min-height: 3.35rem; padding: .6rem 1.1rem; text-align: left; font-size: 1.0625rem; font-weight: 700; line-height: 1.45;
+  color: #1B1B19; background: #fff; border: 2px solid #1B1B19; border-radius: 1.1rem 1.1rem .3rem 1.1rem;
+  box-shadow: 0 3px 0 #1B1B19; cursor: pointer; transition: background-color .15s, transform .1s, box-shadow .1s;
+}
+.oo-say:active { background: #A8E27A; transform: translateY(3px); box-shadow: none; }
+@media (hover: hover) { .oo-say:hover { background: #A8E27A; } }
+
+/* 先看到「已完成」，停一下，才看到實物，最後才是那句話 */
+.oo-step { animation: oo-in .32s ease-out both; }
+.oo-step-1 { animation-delay: .6s; }
+.oo-step-2 { animation-delay: 1.2s; }
+.oo-step-3 { animation-delay: 1.95s; }
+@keyframes oo-in {
+  from { opacity: 0; visibility: hidden; transform: translateY(8px); }
+  to { opacity: 1; visibility: visible; transform: none; }
+}
+.oo-typing { position: absolute; left: .4rem; top: 50%; display: flex; gap: .3rem; animation: oo-out .01s .6s both; }
+.oo-typing i { width: .5rem; height: .5rem; border-radius: 50%; background: #8C9A84; animation: oo-dot .6s infinite alternate; }
+.oo-typing i:nth-child(2) { animation-delay: .15s; }
+.oo-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes oo-dot { to { opacity: .25; transform: translateY(-3px); } }
+@keyframes oo-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .oo-step { animation: none; }
+  .oo-typing { display: none; }
+  .oo-say { transition: none; }
+}
