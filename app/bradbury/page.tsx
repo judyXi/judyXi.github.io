@@ -29,8 +29,8 @@ export default function BradburyPage() {
         <div className="relative max-w-[47rem] mx-auto px-5 sm:px-8 py-10 lg:py-14">
           <div className="flex items-center gap-5 mb-6">
             <Image
-              src="/images/blog-about-avatar.webp"
-              alt="Judy 的長草火柴人頭像"
+              src="/images/blog-avatar-cat-small.webp"
+              alt="戴圓框眼鏡的女生抱著布偶貓的插畫"
               width={80}
               height={80}
               className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full object-cover"
