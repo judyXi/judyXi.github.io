@@ -28,6 +28,18 @@ export const TOOLS_PATH = "/tools";
 export const TOOLS: Tool[] = [
   {
     added: "2026-12-23",
+    href: "/life-exam",
+    name: "台灣生活罰單考卷",
+    tag: "小測驗",
+    help: "5 題生活兩難，猜猜罰單開給誰。",
+    intro: "寫一題蓋一個章，寫完有一張能丟進群組的成績單。",
+    size: "5 題",
+    time: "約 1 分鐘",
+    cta: "開始作答",
+    image: { src: "/images/life-exam/share.png", alt: "一張考卷寫著：在捷運車廂喝一小口白開水，也會被罰？旁邊有隻戴眼鏡的貓在監考" },
+  },
+  {
+    added: "2026-12-23",
     href: "/big-sign",
     name: "手機變大字牌",
     tag: "免費工具",

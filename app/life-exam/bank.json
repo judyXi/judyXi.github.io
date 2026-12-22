@@ -1,0 +1,814 @@
+{
+  "checked": "2026-12-23",
+  "questions": [
+    {
+      "id": "horn",
+      "code": "hn",
+      "kind": "tf",
+      "topic": "按喇叭叫前車",
+      "q": "前車綠燈不走，按喇叭叫他，按超過半秒會被罰。",
+      "answer": 0,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "300～600 元",
+        "who": "開車的人"
+      },
+      "why": "規定寫得很細：喇叭每次不能按超過半秒，也不能連按三次。",
+      "extra": {
+        "label": "例外",
+        "text": "能按的只有三種情況：急彎或上坡看不到前面、郊外超車、遇到緊急危險。叫醒前車不在名單上。"
+      },
+      "loss": 300,
+      "laws": [
+        {
+          "label": "道路交通安全規則 第 92 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040013&flno=92",
+          "quote": "一、行近急彎，上坡道頂端視距不良者。二、在郊外道路同一車道上行車欲超越前行車時。三、遇有緊急或危險情況時。……應以單響為原則，並不得連續按鳴三次，每次時間不得超過半秒鐘。"
+        },
+        {
+          "label": "道路交通管理處罰條例 第 41 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=41",
+          "quote": "按鳴喇叭不依規定，或按鳴喇叭超過規定音量者，處新臺幣三百元以上六百元以下罰鍰。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "bike-drunk",
+      "code": "bd",
+      "kind": "tf",
+      "topic": "酒後騎腳踏車",
+      "q": "尾牙喝了酒，不開車改騎腳踏車回家，就不會被罰。",
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "2,400～12,000 元",
+        "who": "騎車的人"
+      },
+      "why": "腳踏車也有酒駕。酒測超過標準就罰，而且當場不能再騎。",
+      "extra": {
+        "label": "小心",
+        "text": "拒絕酒測更貴，直接 24,000 元。"
+      },
+      "loss": 2400,
+      "laws": [
+        {
+          "label": "道路交通管理處罰條例 第 73 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=73",
+          "quote": "駕駛慢車經測試檢定酒精濃度超過規定標準，或吸食毒品、迷幻藥、麻醉藥品及其相類似之管制藥品者，處新臺幣二千四百元以上一萬二千元以下罰鍰，並當場禁止其駕駛……慢車駕駛人有下列各款情形之一者，處新臺幣二萬四千元罰鍰，並當場禁止其駕駛"
+        },
+        {
+          "label": "道路交通安全規則 第 120 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040013&flno=120",
+          "quote": "飲用酒類或其他類似物後其吐氣所含酒精濃度達每公升零點一五毫克"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "flowerpot",
+      "code": "fp",
+      "kind": "tf",
+      "topic": "花盆占車位",
+      "q": "自己家門口的馬路，擺兩盆花先占車位，不會被罰。",
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "1,200～2,400 元",
+        "who": "擺東西的人"
+      },
+      "why": "門口的馬路不是自己的。東西放到妨礙交通就罰，還要馬上搬走。",
+      "extra": {
+        "label": "小心",
+        "text": "退到騎樓也沒用，法條裡騎樓也算道路。"
+      },
+      "loss": 1200,
+      "laws": [
+        {
+          "label": "道路交通管理處罰條例 第 82 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=82",
+          "quote": "處行為人或其雇主新臺幣一千二百元以上二千四百元以下罰鍰……在道路堆積、置放、設置或拋擲足以妨礙交通之物。"
+        },
+        {
+          "label": "道路交通管理處罰條例 第 3 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=3",
+          "quote": "指公路、街道、巷衖、廣場、騎樓、走廊或其他供公眾通行之地方。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "metro-water",
+      "code": "mw",
+      "kind": "tf",
+      "topic": "捷運上喝白開水",
+      "q": "口渴到不行，在捷運車廂喝一小口白開水，也會被罰。",
+      "answer": 0,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "1,500～7,500 元",
+        "who": "喝水的人"
+      },
+      "why": "車廂裡禁止飲食，捷運公司說白開水也算。過了閘門前的黃線就不能喝。",
+      "extra": {
+        "label": "例外",
+        "text": "身體不舒服要吃藥、寶寶要吃東西，先找站務人員幫忙。餵母乳不受限。"
+      },
+      "loss": 1500,
+      "laws": [
+        {
+          "label": "大眾捷運法 第 50 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0120001&flno=50",
+          "quote": "處行為人或駕駛人新臺幣一千五百元以上七千五百元以下罰鍰……於大眾捷運系統禁止飲食區內飲食，嚼食口香糖或檳榔"
+        },
+        {
+          "label": "捷運公司問答：禁止飲食範圍",
+          "url": "https://www.metro.taipei/News_Content.aspx?n=566DA580861CEE77&sms=87415A8B9CE81B16&s=CBB430D2363C29FC",
+          "quote": "一律禁止飲食（包含喝白開水、礦泉水）"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "shoe-rack",
+      "code": "sr",
+      "kind": "tf",
+      "topic": "樓梯間的鞋櫃",
+      "q": "公寓樓梯間放一個小鞋櫃，罰款起跳就是 4 萬元。",
+      "answer": 0,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "4 萬～20 萬元",
+        "who": "放東西的住戶"
+      },
+      "why": "樓梯間和走廊不能堆東西，自家門口外面也算。法院多半認為鞋櫃也不行。",
+      "extra": {
+        "label": "順序",
+        "text": "通常管委會會先叫你收。叫不動，才報給主管機關處理。"
+      },
+      "loss": 40000,
+      "laws": [
+        {
+          "label": "公寓大廈管理條例 第 16 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070118&flno=16",
+          "quote": "住戶不得於私設通路、防火間隔、防火巷弄、開放空間、退縮空地、樓梯間、共同走廊、防空避難設備等處所堆置雜物"
+        },
+        {
+          "label": "公寓大廈管理條例 第 49 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0070118&flno=49",
+          "quote": "處新臺幣四萬元以上二十萬元以下罰鍰"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "id-card",
+      "code": "ic",
+      "kind": "tf",
+      "topic": "出門沒帶身分證",
+      "q": "出門沒帶身分證，被警察查到會罰錢。",
+      "answer": 1,
+      "stamp": {
+        "tone": "none",
+        "mark": "沒罰",
+        "text": "沒有這條罰則",
+        "who": "忘記帶的人"
+      },
+      "why": "法律有寫「應隨身攜帶」，可是翻完整部戶籍法，沒寫沒帶要罰多少。",
+      "extra": {
+        "label": "小心",
+        "text": "報假名字就不一樣了，最高罰 12,000 元，還可能被拘留。"
+      },
+      "loss": null,
+      "laws": [
+        {
+          "label": "戶籍法 第 56 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0030006&flno=56",
+          "quote": "國民身分證應隨身攜帶，非依法律不得扣留。"
+        },
+        {
+          "label": "社會秩序維護法 第 67 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080067&flno=67",
+          "quote": "處三日以下拘留或新臺幣一萬二千元以下罰鍰……就其姓名、住所或居所為不實之陳述或拒絕陳述者。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "finder",
+      "code": "fr",
+      "kind": "tf",
+      "topic": "還錢包要謝禮",
+      "q": "路上撿到錢包，隔天還給失主，可以開口要一成當謝禮。",
+      "answer": 0,
+      "stamp": {
+        "tone": "free",
+        "mark": "可以",
+        "text": "最多一成",
+        "who": "撿到的人"
+      },
+      "why": "民法真的有寫。上限是東西價值的十分之一，想不想開口看你。",
+      "extra": {
+        "label": "例外",
+        "text": "店員在店裡撿到、拖超過 7 天才通知，或失主是低收入戶等弱勢家庭，都不能要。"
+      },
+      "loss": null,
+      "laws": [
+        {
+          "label": "民法 第 805 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=805",
+          "quote": "拾得人得請求報酬。但不得超過其物財產上價值十分之一"
+        },
+        {
+          "label": "民法 第 805-1 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=805-1",
+          "quote": "由其管理人或受僱人拾得遺失物。二、拾得人未於七日內通知、報告或交存拾得物，或經查詢仍隱匿其拾得遺失物之事實。三、有受領權之人為特殊境遇家庭、低收入戶、中低收入戶"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "home-alone",
+      "code": "ha",
+      "kind": "tf",
+      "topic": "五歲小孩看家",
+      "q": "下樓倒個垃圾，留五歲小孩自己在家，也可能被罰。",
+      "answer": 0,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "3,000～15,000 元",
+        "who": "爸媽或顧小孩的人"
+      },
+      "why": "六歲以下的小孩不能自己待著。法條沒寫「幾分鐘內沒關係」。",
+      "extra": {
+        "label": "例外",
+        "text": "主管機關會叫你去上 4～50 小時的親職課，準時上完就免罰。"
+      },
+      "loss": 3000,
+      "laws": [
+        {
+          "label": "兒童及少年福利與權益保障法 第 51 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=51",
+          "quote": "不得使六歲以下兒童或需要特別看護之兒童及少年獨處或由不適當之人代為照顧。"
+        },
+        {
+          "label": "兒童及少年福利與權益保障法 第 99 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=99",
+          "quote": "違反第五十一條規定者，處新臺幣三千元以上一萬五千元以下罰鍰。"
+        },
+        {
+          "label": "兒童及少年福利與權益保障法 第 102 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=102",
+          "quote": "主管機關應命其接受四小時以上五十小時以下之親職教育輔導"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "indoor-cat",
+      "code": "ct",
+      "kind": "tf",
+      "topic": "宅貓要不要登記",
+      "q": "家裡的貓從來不出門，不用幫牠辦寵物登記。",
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "3,000～15,000 元",
+        "who": "貓的主人"
+      },
+      "why": "2026 年起，貓跟狗一樣都要植晶片、辦登記。宅貓也算。",
+      "extra": {
+        "label": "期限",
+        "text": "小貓出生四個月內要辦好。還沒辦的，去寵物登記站就能補辦。"
+      },
+      "loss": 3000,
+      "laws": [
+        {
+          "label": "指定犬貓為應辦理登記之寵物",
+          "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg030235/ch07/type1/gov88/num26/Eg.htm",
+          "quote": "貓：中華民國一百十五年一月一日起。"
+        },
+        {
+          "label": "動物保護法 第 31 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0060027&flno=31",
+          "quote": "處新臺幣三千元以上一萬五千元以下罰鍰……有關辦理寵物之出生、取得、轉讓、遺失或死亡登記期限之規定。"
+        },
+        {
+          "label": "寵物登記管理辦法 第 3 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0060029&flno=3",
+          "quote": "飼主應於寵物出生日起四個月內"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "record-call",
+      "code": "rc",
+      "kind": "tf",
+      "topic": "偷錄自己的電話",
+      "q": "跟老闆講電話，偷偷錄下來當證據，法律不罰。",
+      "answer": 0,
+      "stamp": {
+        "tone": "free",
+        "mark": "免罰",
+        "text": "錄自己的通話",
+        "who": "講電話的人"
+      },
+      "why": "你就是通話的其中一方，只要不是拿來做壞事，就不罰。",
+      "extra": {
+        "label": "例外",
+        "text": "別人講電話，你沒參加卻偷錄，就不行。那是刑事案件，最重關 5 年。"
+      },
+      "loss": null,
+      "laws": [
+        {
+          "label": "通訊保障及監察法 第 29 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0060044&flno=29",
+          "quote": "監察者為通訊之一方或已得通訊之一方事先同意，而非出於不法目的。"
+        },
+        {
+          "label": "通訊保障及監察法 第 24 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0060044&flno=24",
+          "quote": "違法監察他人通訊者，處五年以下有期徒刑。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "bike-two",
+      "code": "bt",
+      "kind": "tf",
+      "topic": "腳踏車雙載",
+      "q": "腳踏車後面載另一半，騎慢一點就不會被罰。",
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "300～600 元",
+        "who": "騎車的人"
+      },
+      "why": "腳踏車本來就不能載人，騎多慢都一樣。",
+      "extra": {
+        "label": "例外",
+        "text": "滿 18 歲騎合格車、裝合格兒童座椅，後座可以載一個小孩。限 1～6 歲、22 公斤以下。"
+      },
+      "loss": 300,
+      "laws": [
+        {
+          "label": "道路交通安全規則 第 122 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040013&flno=122",
+          "quote": "自行車不得附載坐人。……以附載一歲以上六歲以下且重量二十二公斤以下幼童為限"
+        },
+        {
+          "label": "道路交通管理處罰條例 第 76 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=76",
+          "quote": "處新臺幣三百元以上六百元以下罰鍰……乘坐人數超過規定數額。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "concert",
+      "code": "cc",
+      "kind": "tf",
+      "topic": "轉讓演唱會票",
+      "q": "三千元的演唱會票，加兩百讓給朋友，不算違法。",
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "票價的 10～50 倍",
+        "who": "賣票的人"
+      },
+      "why": "賣超過票面金額就算，加兩百也一樣。三千元的票，一張罰 3 萬元起。",
+      "extra": {
+        "label": "例外",
+        "text": "照原價或更便宜讓出去，就沒事。"
+      },
+      "loss": 30000,
+      "laws": [
+        {
+          "label": "文化創意產業發展法 第 10-1 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0170075&flno=10-1",
+          "quote": "將藝文表演票券以超過票面金額或定價販售者，按票券張數，由主管機關處票面金額或定價之十倍至五十倍罰鍰。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "vape",
+      "code": "vp",
+      "kind": "tf",
+      "topic": "在房間抽電子煙",
+      "q": "躲在自己房間抽電子煙，被抓到一樣要罰。",
+      "answer": 0,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "2,000～10,000 元",
+        "who": "抽的人"
+      },
+      "why": "法條寫的是「任何人不得使用」，沒有「在自己家」這個例外。",
+      "extra": {
+        "label": "小心",
+        "text": "拿一支給朋友更貴，1 萬～25 萬元。"
+      },
+      "loss": 2000,
+      "laws": [
+        {
+          "label": "菸害防制法 第 15 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070021&flno=15",
+          "quote": "任何人不得使用類菸品及前項第三款之指定菸品。"
+        },
+        {
+          "label": "菸害防制法 第 40 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070021&flno=40",
+          "quote": "使用類菸品或同條第一項第三款之指定菸品者，處新臺幣二千元以上一萬元以下罰鍰。"
+        },
+        {
+          "label": "菸害防制法 第 37 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070021&flno=37",
+          "quote": "處新臺幣一萬元以上二十五萬元以下罰鍰……違反第十五條第一項第二款規定，供應類菸品或其組合元件。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "jerky",
+      "code": "jk",
+      "kind": "tf",
+      "topic": "日本帶回牛肉乾",
+      "q": "從日本帶真空包裝的牛肉乾回台灣，沒拆封就可以。",
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "1 萬～100 萬元",
+        "who": "帶回來的旅客"
+      },
+      "why": "真空包裝還是肉製品，入境要申報檢疫。沒申報，拆不拆封都罰。",
+      "extra": {
+        "label": "例外",
+        "text": "高溫滅菌的肉罐頭可以，軟式罐頭也算。"
+      },
+      "loss": 10000,
+      "laws": [
+        {
+          "label": "動物傳染病防治條例 第 45-1 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0130003&flno=45-1",
+          "quote": "未依第三十四條第二項規定申請檢疫者，處新臺幣一萬元以上一百萬元以下罰鍰。"
+        },
+        {
+          "label": "海關問答：真空包裝肉製品",
+          "url": "https://web.customs.gov.tw/taipei/singlehtml/3130?cntId=cus2_177199_3130",
+          "quote": "旅客攜帶肉類或加工肉類(含真空包裝)入境時，應向防檢署申報檢疫"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "car-door",
+      "code": "cd",
+      "kind": "who",
+      "topic": "開車門撞到機車",
+      "q": "坐朋友的車，路邊停好你一開門，撞到機車。罰單開給誰？",
+      "options": [
+        "開門的你",
+        "開車的朋友",
+        "騎機車的人"
+      ],
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "2,400～4,800 元",
+        "who": "開車的朋友"
+      },
+      "why": "乘客開門出事，法條罰的是駕駛。朋友什麼都沒做，罰單還是他的。",
+      "extra": {
+        "label": "例外",
+        "text": "坐計程車，司機提醒過你還亂開，就換罰你。"
+      },
+      "loss": null,
+      "laws": [
+        {
+          "label": "道路交通管理處罰條例 第 56-1 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=56-1",
+          "quote": "駕駛人或乘客未依規定開啟或關閉車門因而肇事者，處汽車駕駛人新臺幣二千四百元以上四千八百元以下罰鍰。但計程車駕駛人或租賃車輛代僱駕駛人已盡告知義務，乘客仍未依規定開啟或關閉車門因而肇事者，處罰該乘客。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "drunk-ride",
+      "code": "dr",
+      "kind": "who",
+      "topic": "坐酒駕朋友的車",
+      "q": "朋友酒後開車載你，被攔下來，酒測 0.3。罰單開給誰？",
+      "options": [
+        "只有朋友",
+        "只有你",
+        "兩個都有"
+      ],
+      "answer": 2,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "6,000～15,000 元",
+        "who": "你和朋友，一人一張"
+      },
+      "why": "酒測到 0.25 以上，滿 18 歲的乘客也罰。朋友那張更貴，開汽車 36,000 元起。",
+      "extra": {
+        "label": "例外",
+        "text": "朋友沒到 0.25、你滿 70 歲或心智障礙，就不罰你。搭公車、計程車遇到也不罰乘客。"
+      },
+      "loss": 6000,
+      "laws": [
+        {
+          "label": "道路交通管理處罰條例 第 35 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=35",
+          "quote": "汽車駕駛人處新臺幣三萬六千元以上十五萬元以下罰鍰……年滿十八歲之同車乘客處新臺幣六千元以上一萬五千元以下罰鍰。但年滿七十歲、心智障礙或汽車運輸業之乘客，不在此限……吐氣所含酒精濃度達每公升零點二五毫克或血液中酒精濃度達百分之零點零五以上。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "cinema",
+      "code": "cn",
+      "kind": "who",
+      "topic": "電影院禁外食",
+      "q": "電影院自己有賣吃的，卻貼「全面禁止外食」。你帶了冷三明治，誰違規？",
+      "options": [
+        "帶三明治的你",
+        "貼公告的電影院",
+        "都沒有"
+      ],
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "3 萬～30 萬元",
+        "who": "電影院"
+      },
+      "why": "電影院不能全面禁止外食。被要求改還不改，就罰。",
+      "extra": {
+        "label": "例外",
+        "text": "味道嗆辣或濃郁、熱湯、吃起來會有聲音的，電影院可以不准帶。"
+      },
+      "loss": null,
+      "laws": [
+        {
+          "label": "電影院外食規定（公告）",
+          "url": "https://www.ey.gov.tw/Page/DFB720D019CCCB0A/adcb1ae2-4651-4e48-9bf4-6b90da036f5b",
+          "quote": "電影片映演業不得為禁止消費者攜帶食物進入映演場所食用之揭示、標示或口頭告知。",
+          "manual": true
+        },
+        {
+          "label": "消費者保護法 第 56-1 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0170001&flno=56-1",
+          "quote": "經主管機關令其限期改正而屆期不改正者，處新臺幣三萬元以上三十萬元以下罰鍰"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "wage",
+      "code": "wg",
+      "kind": "who",
+      "topic": "徵人寫薪資面議",
+      "q": "徵人廣告寫「薪資面議」，問了也不說，結果月薪三萬二。罰單開給誰？",
+      "options": [
+        "去應徵的你",
+        "徵人的公司",
+        "都不會"
+      ],
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "6 萬～30 萬元",
+        "who": "徵人的公司"
+      },
+      "why": "月薪不到 4 萬元，就要公開或告訴你薪水範圍，不能只丟一句面議。",
+      "extra": {
+        "label": "例外",
+        "text": "月薪 4 萬元以上，寫面議就可以。"
+      },
+      "loss": null,
+      "laws": [
+        {
+          "label": "就業服務法 第 5 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0090001&flno=5",
+          "quote": "提供職缺之經常性薪資未達新臺幣四萬元而未公開揭示或告知其薪資範圍。"
+        },
+        {
+          "label": "就業服務法 第 67 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0090001&flno=67",
+          "quote": "處新臺幣六萬元以上三十萬元以下罰鍰。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "buy-smoke",
+      "code": "bs",
+      "kind": "who",
+      "topic": "19 歲買菸",
+      "q": "19 歲的大學生去買菸，店員照賣。罰單開給誰？",
+      "options": [
+        "買菸的學生",
+        "賣菸的店員",
+        "這家店的負責人"
+      ],
+      "answer": 2,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "1 萬～25 萬元",
+        "who": "店的負責人"
+      },
+      "why": "18 歲就成年，可是買菸要滿 20 歲。店裡賣錯，罰的是負責人。",
+      "extra": {
+        "label": "小心",
+        "text": "學生要是抽了，會被通知去上戒菸教育。沒正當理由不去，就罰 2,000 元起。"
+      },
+      "loss": null,
+      "laws": [
+        {
+          "label": "菸害防制法 第 17 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070021&flno=17",
+          "quote": "任何人不得供應菸品、指定菸品必要之組合元件予未滿二十歲之人"
+        },
+        {
+          "label": "菸害防制法 第 37 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070021&flno=37",
+          "quote": "處新臺幣一萬元以上二十五萬元以下罰鍰……營業場所供應菸品、指定菸品必要之組合元件予未滿二十歲之人，處罰其負責人。"
+        },
+        {
+          "label": "菸害防制法 第 42 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070021&flno=42",
+          "quote": "無正當理由未依前項通知接受戒菸教育者，處新臺幣二千元以上一萬元以下罰鍰"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "taxi-belt",
+      "code": "tb",
+      "kind": "who",
+      "topic": "計程車安全帶",
+      "q": "坐計程車，司機提醒過了，你在後座還是沒繫安全帶。罰單開給誰？",
+      "options": [
+        "司機",
+        "坐後座的你",
+        "兩個都有"
+      ],
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "1,500 元",
+        "who": "沒繫的你"
+      },
+      "why": "司機講過了，罰單就換乘客收。上了國道，變成 3,000 元起。",
+      "extra": {
+        "label": "例外",
+        "text": "坐朋友的車就相反：後座沒繫，罰的是開車的朋友。"
+      },
+      "loss": 1500,
+      "laws": [
+        {
+          "label": "道路交通管理處罰條例 第 31 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=31",
+          "quote": "處駕駛人新臺幣一千五百元罰鍰……計程車或租賃車輛代僱駕駛人已盡告知義務，乘客仍未繫安全帶時，處罰該乘客。……汽車行駛於高速公路或快速公路……處駕駛人新臺幣三千元以上六千元以下罰鍰。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "kid-dog",
+      "code": "kd",
+      "kind": "who",
+      "topic": "六歲小孩遛狗",
+      "q": "六歲小孩自己牽狗去公園散步。罰單開給誰？",
+      "options": [
+        "六歲小孩",
+        "狗的主人",
+        "都不會"
+      ],
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "3,000～15,000 元",
+        "who": "狗的主人"
+      },
+      "why": "寵物去公共場所，旁邊要有七歲以上的人陪。六歲還差一歲。",
+      "extra": {
+        "label": "小心",
+        "text": "有攻擊性的狗更嚴，要大人陪，還要做好防護。"
+      },
+      "loss": null,
+      "laws": [
+        {
+          "label": "動物保護法 第 20 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0060027&flno=20",
+          "quote": "寵物出入公共場所或公眾得出入之場所，應由七歲以上之人伴同。具攻擊性之寵物出入公共場所或公眾得出入之場所，應由成年人伴同，並採取適當防護措施。"
+        },
+        {
+          "label": "動物保護法 第 31 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0060027&flno=31",
+          "quote": "處新臺幣三千元以上一萬五千元以下罰鍰……使寵物無七歲以上人伴同，出入於公共場所或公眾得出入之場所。"
+        }
+      ],
+      "video": null
+    },
+    {
+      "id": "gum",
+      "code": "gm",
+      "kind": "who",
+      "topic": "車窗吐口香糖",
+      "q": "朋友坐你的車，把口香糖從車窗吐出去，你沒說是誰吐的。罰單可能開給誰？",
+      "options": [
+        "車主，就是你",
+        "車上每人一張",
+        "抓不到人就算了"
+      ],
+      "answer": 0,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "1,200～10 萬元",
+        "who": "吐的人或車主"
+      },
+      "why": "口香糖亂丟本來就罰。從車上丟的，法條寫可以罰丟的人，也可以罰車主。",
+      "extra": {
+        "label": "例外",
+        "text": "車主在期限內拿出資料，證明是誰丟的，車主就免罰。"
+      },
+      "loss": 1200,
+      "laws": [
+        {
+          "label": "廢棄物清理法 第 27 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=O0050001&flno=27",
+          "quote": "拋棄紙屑、煙蒂、口香糖、瓜果或其皮、核、汁、渣或其他一般廢棄物。"
+        },
+        {
+          "label": "廢棄物清理法 第 50 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=O0050001&flno=50",
+          "quote": "處新臺幣一千二百元以上十萬元以下罰鍰……處罰行為人或車輛所有人。"
+        }
+      ],
+      "video": {
+        "id": "H8XgpkXHsGY",
+        "title": "嚼完口香糖找不到垃圾桶，你會吐在路邊嗎？",
+        "publicAt": "2026-12-19 18:00"
+      }
+    },
+    {
+      "id": "courier",
+      "code": "cr",
+      "kind": "who",
+      "topic": "快遞送手寫信",
+      "q": "你請快遞送一封手寫信給外縣市的朋友，他們也收了。誰違規？",
+      "options": [
+        "寫信的你",
+        "送信的快遞公司",
+        "都沒有"
+      ],
+      "answer": 1,
+      "stamp": {
+        "tone": "fine",
+        "mark": "罰",
+        "text": "20 萬～100 萬元",
+        "who": "送信的快遞公司"
+      },
+      "why": "國內幫人寄普通信件收費，只有郵局和它委託的業者能做。",
+      "extra": {
+        "label": "例外",
+        "text": "寄國外的信沒這條限制。包裹裡附的通知單也可以。"
+      },
+      "loss": null,
+      "laws": [
+        {
+          "label": "郵政法 第 6 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0050001&flno=6",
+          "quote": "除中華郵政公司及受其委託者外，任何人不得以遞送下列文件為營業。"
+        },
+        {
+          "label": "郵政法 第 40 條",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0050001&flno=40",
+          "quote": "違反第六條規定者，處新臺幣二十萬元以上一百萬元以下罰鍰"
+        }
+      ],
+      "video": null
+    }
+  ]
+}

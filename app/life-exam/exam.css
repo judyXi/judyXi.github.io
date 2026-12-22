@@ -1,0 +1,295 @@
+/* 台灣生活罰單考卷：綠色切割墊、油印藍字的考卷、紅筆和印章 */
+.lx {
+  --navy: #27375e; --red: #c8322b; --green: #2f7a4d; --blue: #2c5fa8; --pencil: #4a4a4f; --paper: #fbf9f0; --rule: #b9c0d0;
+  --print: "LXGW WenKai TC", "BiauKai", "DFKai-SB", "Kaiti TC", "KaiTi", "Noto Serif TC", serif;
+  --hand: "Iansui", var(--print);
+  position: relative; color: var(--navy); font-family: var(--print); font-size: 1.125rem; line-height: 1.65;
+  background-color: #3f6f55;
+  background-image:
+    linear-gradient(#5a8a6e 1.5px, transparent 1.5px), linear-gradient(90deg, #5a8a6e 1.5px, transparent 1.5px),
+    linear-gradient(#4a7a60 1px, transparent 1px), linear-gradient(90deg, #4a7a60 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+/* 印章砸下來會放大，不能讓它把手機畫面撐寬 */
+.lx { overflow-x: clip; }
+@supports not (overflow-x: clip) { .lx-desk { overflow-x: hidden; } }
+.lx button, .lx input { font: inherit; color: inherit; }
+.lx button, .lx a, .lx summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.lx p, .lx h1, .lx h2, .lx ol, .lx ul { margin: 0; padding: 0; }
+.lx ol, .lx ul { list-style: none; }
+.lx :focus-visible { outline: 3px solid #f2b632; outline-offset: 2px; border-radius: 3px; }
+.lx [tabindex="-1"]:focus { outline: none; }
+.lx-desk { position: relative; max-width: 680px; margin: 0 auto; padding: 10px 8px 28px; }
+.lx-back { min-height: 44px; margin-left: 8px; color: #fff; font-family: var(--font-body); }
+.lx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 監考貓：趴在紙的上緣，腳掌壓在紙上。--cat-ratio、--cat-dip 是圖的高寬比和壓進紙裡的深度，換圖會自己對齊 */
+.lx { --cat-w: 118px; --cat-x: 26px; }
+.lx-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.lx-cat { position: absolute; z-index: 2; bottom: 100%; right: var(--cat-x); width: var(--cat-w); height: calc(var(--cat-w) * var(--cat-ratio)); margin-bottom: calc(var(--cat-w) * var(--cat-dip) * -1); pointer-events: none; }
+.lx-cat svg, .lx-cat img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; transform-origin: 50% 92%; }
+.lx-cat img[hidden] { visibility: hidden; }
+.lx-cat-pleased .lx-cat-head { animation: lx-nod .5s ease-out; }
+.lx-cat-stunned .lx-cat-head { animation: lx-shake .4s ease-out; }
+.lx-cat-pleased img { animation: lx-puff .5s ease-out; }
+.lx-cat-stunned img { animation: lx-lean .4s ease-out; }
+/* 牆上的鐘，秒針一格一格走。只有氣氛，不倒數 */
+.lx-clock { flex: none; width: 44px; height: 44px; margin-right: calc(var(--cat-w) + var(--cat-x) + 2px); filter: drop-shadow(1px 3px 2px rgba(16, 36, 26, .4)); }
+.lx-hand { transform-origin: 50px 50px; animation: lx-tick 60s steps(60) infinite; }
+.lx-clock-held .lx-hand { animation-play-state: paused; }
+.lx-paper {
+  position: relative; margin-top: 30px; padding: 18px 16px 22px; background: var(--paper);
+  box-shadow: 0 1px 0 #fff inset, 0 10px 26px rgba(16, 36, 26, .42), 3px 4px 0 -1px #ece8d8, 6px 8px 0 -2px #dfdac7;
+}
+.lx-head h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.3; letter-spacing: .02em; }
+.lx-head > p { font-size: 1.0625rem; }
+.lx-id { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 14px; margin-top: 4px; padding-bottom: 10px; border-bottom: 5px double var(--navy); }
+.lx-name { flex: 1 1 7.5em; min-width: 0; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.lx-name input {
+  flex: 1; min-width: 0; width: 100%; height: 44px; padding: 0 4px; border: 0; border-bottom: 1.5px solid var(--navy); border-radius: 0; background: none;
+  color: var(--pencil); font-family: var(--hand); font-size: 1.25rem;
+}
+.lx-name input::placeholder { color: #646a7b; opacity: 1; font-size: 1.0625rem; }
+.lx-got { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.lx-got b { display: grid; place-items: center; min-width: 68px; min-height: 44px; padding: 0 5px; border: 1.5px solid var(--navy); color: var(--red); font: 400 2rem/1 var(--hand); }
+.lx-dare { margin-top: 12px !important; padding: 8px 12px !important; border: 2px dashed var(--red); color: var(--red); font-family: var(--hand); font-size: 1.1875rem; }
+.lx-dare b { font-size: 1.5rem; font-weight: 400; }
+.lx-dare small { display: block; font-size: .9375rem; line-height: 1.5; }
+.lx h2 { margin-top: 16px; font-size: 1.25rem; font-weight: 700; }
+.lx h2 small { margin-left: 10px; font-size: 1rem; font-weight: 400; }
+
+/* 題目 */
+.lx-q { padding: 12px 0 18px; border-bottom: 1.5px dashed var(--rule); scroll-margin-top: 74px; }
+.lx-ask { position: relative; padding-left: 1.7em !important; font-size: 1.25rem; font-weight: 700; line-height: 1.5; text-wrap: pretty; }
+.lx-no { position: absolute; left: 0; top: 0; }
+.lx-no .lx-mark { position: absolute; left: -9px; top: -7px; width: 40px; height: 40px; }
+.lx-mark { display: block; overflow: visible; }
+.lx-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.lx-picks { display: flex; gap: 10px; }
+.lx-pick { position: relative; border: 2px solid var(--navy); border-radius: 0; background: #fff; cursor: pointer; }
+.lx-q-tf .lx-pick { width: max(76px, 1.7em); height: max(76px, 1.7em); font: 400 2.75rem/1 var(--hand); }
+.lx-q-who .lx-picks { flex: 1 1 9em; min-width: 0; flex-direction: column; gap: 8px; }
+.lx-q-who .lx-pick { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 8px; text-align: left; font-size: 1.125rem; line-height: 1.35; }
+.lx-num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--rule); font-size: 1rem; }
+@media (hover: hover) { .lx-pick:not([aria-disabled="true"]):hover { background: #eef2fb; } }
+.lx-pick:not([aria-disabled="true"]):active, .lx-pick[data-early] { background: #dfe6f6; }
+.lx-pick[aria-disabled="true"] { cursor: default; border-color: var(--rule); color: #5f677c; background: none; }
+.lx-pick.lx-mine { color: var(--pencil); border-color: var(--pencil); border-width: 3px; background: #fff; }
+.lx-mine .lx-num { border: 3px solid var(--pencil); }
+.lx-pick.lx-ans { color: var(--red); border-color: var(--red); background: #fff; }
+.lx-ans .lx-num { border-color: var(--red); }
+.lx-pick.lx-mine::after {
+  content: "你選的"; position: absolute; right: -4px; bottom: -11px; padding: 0 5px; background: var(--paper); color: var(--pencil);
+  font: 400 .875rem/1.35 var(--print); white-space: nowrap;
+}
+.lx-q-who .lx-pick.lx-mine::after { right: 34px; }
+.lx-pad { position: relative; flex: 1 1 0; min-width: 6.6em; min-height: max(76px, 4.2em); display: grid; place-items: center; border: 1.5px dashed var(--rule); }
+.lx-q-who .lx-pad { flex: 0 0 max(126px, 7em); min-width: 0; margin-left: auto; }
+.lx-pad > span { color: #646a7b; font-size: 1rem; }
+.lx-told-on .lx-pad { border-color: transparent; }
+
+/* 等章蓋下來：別的先暗下去，只剩這一題 */
+.lx-paper > *:not(.lx-cat), .lx-q { transition: opacity .35s ease-out; }
+.lx-hush .lx-head, .lx-hush .lx-dare, .lx-hush h2, .lx-hush .lx-paper > .lx-fine, .lx-hush .lx-q:not(.lx-held) { opacity: .32; }
+.lx-held .lx-pad { border-color: var(--red); }
+.lx-held .lx-pad > span { visibility: hidden; }
+.lx-held .lx-mine { animation: lx-press .16s ease-out; }
+/* 木章：飛進來、懸著、往上一提，砸下去 */
+.lx-stamper { position: absolute; z-index: 3; right: -6px; top: 50%; width: 154px; pointer-events: none; }
+.lx-stamper svg { position: absolute; left: 0; bottom: -30px; width: 100%; transform-origin: 50% 100%; animation: lx-loom var(--beat, 1s) linear both; filter: drop-shadow(0 2px 1px rgba(30, 20, 10, .35)); }
+.lx-stamper i { position: absolute; left: 4%; bottom: -34px; width: 92%; height: 20px; border-radius: 50%; background: #2b2a26; animation: lx-shade var(--beat, 1s) linear both; }
+.lx-stamper-up svg { animation: lx-lift .44s ease-in both; }
+.lx-stamper-up i { animation: lx-shade-off .3s .1s ease-out both; }
+.lx-thrice svg { animation: lx-thrice .8s both; }
+.lx-thrice i { animation-delay: .46s; }
+
+/* 印章 */
+.lx-stamp {
+  position: absolute; right: -4px; top: 50%; min-width: 112px; padding: 5px 7px 6px; border: 4px double currentColor; outline: 2px solid currentColor; outline-offset: 2px;
+  text-align: center; line-height: 1.15; white-space: nowrap; mix-blend-mode: multiply; transform: translateY(-50%) rotate(-7deg);
+  -webkit-mask: var(--stamp-mask) center / 100% 100%; mask: var(--stamp-mask) center / 100% 100%; -webkit-mask-clip: no-clip; mask-clip: no-clip;
+}
+.lx-stamp b { display: block; font-size: 2.5rem; font-weight: 700; letter-spacing: .08em; text-indent: .08em; }
+.lx-stamp span { display: block; font-size: 1rem; font-weight: 700; }
+.lx-fine.lx-stamp { color: var(--red); } .lx-free { color: var(--green); } .lx-none { color: var(--blue); }
+.lx-just .lx-stamp { animation: lx-slam .2s ease-out both; }
+.lx-just .lx-told { animation: lx-in .3s .22s ease-out both; }
+.lx-just .lx-no .lx-mark path { stroke-dasharray: 300; animation: lx-draw .35s .28s ease-out both; }
+
+/* 為什麼 */
+.lx-told { margin-top: 18px; }
+.lx-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 3px .5em; color: var(--red); font: 400 1.375rem/1.4 var(--hand); }
+.lx-run { padding: 1px 9px 2px; background: #3b3a3f; color: #fff; font-weight: 400; font-size: 1.1875rem; line-height: 1.5; transform: rotate(-1.5deg); }
+.lx-run-ok { background: var(--red); }
+.lx-just .lx-run { animation: lx-pop .34s .42s cubic-bezier(.2, 1.5, .4, 1) both; }
+.lx-cost { margin: 2px 0 4px !important; line-height: 1.5; }
+.lx-cost b { margin-right: .4em; color: var(--red); font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.lx-cost small { font-family: var(--font-body); font-size: .9375rem; color: #4e5a78; }
+.lx-cost b + small { display: inline-block; }
+.lx-who b { margin-left: .4em; border-bottom: 3px solid rgba(200, 50, 43, .45); }
+.lx-extra { margin-top: 8px !important; }
+.lx-extra b { margin-right: .6em; padding: 1px 7px 2px; background: var(--navy); color: #fff; font-size: 1rem; }
+.lx-video {
+  display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 10px 12px; min-height: 56px; background: #fff; border: 2px solid var(--red);
+  color: var(--navy); font-weight: 700; line-height: 1.4; text-decoration: none;
+}
+.lx-video svg { flex: none; box-sizing: content-box; padding: 8px; border-radius: 50%; background: var(--red); color: #fff; fill: #fff; }
+.lx-video small { display: block; font-size: .9375rem; font-weight: 400; }
+.lx-law { margin-top: 6px; font-family: var(--font-body); font-size: 1rem; }
+.lx-law summary { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; }
+.lx-law summary::-webkit-details-marker { display: none; }
+.lx-law[open] summary svg { transform: rotate(180deg); }
+.lx-law li { padding: 0 0 10px 12px; border-left: 3px solid var(--rule); }
+.lx-law a { display: inline-block; padding: 4px 0; color: #1f4e96; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.lx-law q { display: block; quotes: "「" "」"; line-height: 1.6; overflow-wrap: anywhere; }
+.lx-fine:not(.lx-stamp) { margin-top: 18px; font-family: var(--font-body); font-size: .9375rem; line-height: 1.6; color: #4e5a78; }
+
+/* 底下那條 */
+.lx-bar { position: sticky; bottom: 0; z-index: 5; background: #22352b; color: #fff; padding-bottom: env(safe-area-inset-bottom); }
+.lx-bar-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: 680px; margin: 0 auto; padding: 7px 12px; }
+.lx-tally { display: flex; flex-direction: column; gap: 3px; margin-right: auto; }
+.lx-slots { display: flex; gap: 4px; }
+.lx-slots li { display: grid; place-items: center; width: 26px; height: 26px; background: var(--paper); color: var(--navy); font-size: 1rem; line-height: 1; }
+.lx-slots .lx-mark { width: 21px; height: 21px; }
+/* 遊戲罰款：答錯就一路往上跳 */
+.lx-meter { font-family: var(--font-body); font-size: .9375rem; line-height: 1.5; white-space: nowrap; }
+.lx-meter b { display: inline-block; min-width: 1.6em; margin-right: .2em; padding: 0 5px; background: var(--paper); color: var(--navy); font-size: 1.0625rem; font-weight: 700; line-height: 1.35; text-align: right; font-variant-numeric: tabular-nums; transform-origin: 0 50%; }
+.lx-meter-on b { color: var(--red); }
+.lx-meter-hot b { animation: lx-count .17s linear infinite; }
+.lx-sound { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff !important; cursor: pointer; }
+.lx-go {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 16px; border: 2px solid var(--navy); border-radius: 0;
+  background: #fff; color: var(--navy) !important; font-size: 1.125rem !important; font-weight: 700; line-height: 1.3; text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.lx-go:active { transform: translateY(2px); }
+.lx-go-red { background: var(--red); border-color: var(--red); color: #fff !important; }
+.lx-go[aria-disabled="true"] { opacity: .6; }
+
+/* 12 秒程式還沒載到，底下那條改成請人重新整理 */
+.lx-late { display: none; }
+.lx-slow .lx-html .lx-bar-in > :not(.lx-late) { display: none; }
+.lx-retry { min-height: 44px; margin-left: auto; padding: 4px 16px; border: 0; background: #fff; color: var(--navy) !important; font-weight: 700 !important; cursor: pointer; }
+.lx-slow .lx-html .lx-late { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; width: 100%; font-size: 1.0625rem; line-height: 1.4; }
+
+/* 飛出來的東西：鈔票、紙屑、小紅花。蓋在最上面，不擋按鈕 */
+.lx-air { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.lx-bit { position: absolute; left: 0; top: 0; display: block; }
+.lx-bill { width: 46px; height: 24px; border: 2px solid #2f6b46; background: #d9ead0; color: #2f6b46; font: 700 16px/20px var(--font-body); font-style: normal; text-align: center; box-shadow: inset 0 0 0 2px #d9ead0, inset 0 0 0 3px #86b08f; }
+.lx-bill::before { content: "$"; }
+.lx-dust { width: 9px; height: 7px; background: #efe9d6; box-shadow: 0 1px 1px rgba(40, 40, 30, .35); }
+.lx-flower { width: 26px; height: 26px; background: var(--red); -webkit-mask: var(--flower) center / contain no-repeat; mask: var(--flower) center / contain no-repeat; }
+.lx { --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill-rule='evenodd' d='M20 2a7 7 0 0 1 7 8 7 7 0 0 1 10 8 7 7 0 0 1-5 7 7 7 0 0 1-5 11 7 7 0 0 1-7-3 7 7 0 0 1-7 3 7 7 0 0 1-5-11 7 7 0 0 1-5-7 7 7 0 0 1 10-8 7 7 0 0 1 7-8Zm0 13a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z'/%3E%3C/svg%3E"); }
+
+/* 成績單 */
+.lx-report .lx-sound { margin: 0 2px 0 auto; }
+.lx-fresh .lx-card { animation: lx-drop .3s cubic-bezier(.5, 0, .9, .6) both; }
+.lx-versus { padding: 8px 12px !important; background: var(--paper); color: var(--red); font: 400 1.1875rem/1.5 var(--hand); }
+.lx-versus b { font-size: 1.5rem; font-weight: 400; }
+.lx-card { width: min(100%, 520px); margin: 6px auto 0; box-shadow: 0 10px 26px rgba(16, 36, 26, .45); background: var(--paper); animation: lx-in .35s ease-out; }
+.lx-card img { display: block; width: 100%; height: auto; -webkit-touch-callout: default; user-select: auto; }
+.lx-card p { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.75rem; font-weight: 700; }
+.lx-card p b { color: var(--red); font: 400 7rem/1.1 var(--hand); }
+.lx-card p small { margin-top: 1rem; font-size: 1.0625rem; font-weight: 400; }
+.lx-do { display: flex; flex-wrap: wrap; gap: 10px; width: min(100%, 520px); margin: 16px auto 0; }
+.lx-do .lx-go { flex: 1 1 calc(50% - 5px); padding: 6px 8px; }
+.lx-do .lx-wide, .lx-note { flex-basis: 100%; }
+.lx-wide { min-height: 56px; white-space: normal; font-size: 1.25rem !important; }
+.lx-note { min-height: 1.6em; color: #fff; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; text-align: center; overflow-wrap: anywhere; user-select: text; }
+.lx-after { margin: 14px auto 0; width: min(100%, 520px); }
+.lx-after a:not(.lx-video) { color: #1f4e96; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.lx-small { margin-top: 6px !important; font-family: var(--font-body); font-size: .9375rem; line-height: 1.6; color: #4e5a78; }
+.lx-look { display: block; width: 100%; min-height: 48px; margin-top: 14px; border: 0; background: none; font-weight: 700 !important; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+
+/* 這次不是預設那張考卷，等真的題目進來再露出 */
+.lx-wait .lx-html .lx-list { visibility: hidden; }
+.lx-wait .lx-html h2::after { content: "　發考卷中…"; font-size: 1rem; font-weight: 400; }
+
+@media (min-width: 640px) {
+  .lx-desk { padding: 18px 16px 48px; }
+  .lx-paper { padding: 26px 36px 30px; margin-top: 52px; }
+  .lx { --cat-w: 158px; --cat-x: 56px; }
+  .lx-clock { width: 60px; height: 60px; }
+  .lx-head h1 { font-size: 2.25rem; }
+  .lx-ask { font-size: 1.375rem; }
+  .lx-q-who .lx-pad { flex-basis: max(190px, 7em); }
+  .lx-stamp { right: 6px; padding: 6px 14px 8px; }
+  .lx-stamper { right: 2px; width: 176px; }
+  .lx-bar-in { gap: 12px; padding: 8px 20px; }
+  .lx-tally { flex-direction: row; align-items: center; gap: 16px; }
+  .lx-slots li { width: 34px; height: 34px; }
+  .lx-slots .lx-mark { width: 26px; height: 26px; }
+  .lx-meter { font-size: 1rem; }
+  .lx-meter b { font-size: 1.25rem; }
+}
+/* 罰款到五位數時，底下那條還是只佔一行 */
+@media (max-width: 389px) { .lx-bar .lx-go { padding: 6px 10px; } }
+@media (max-width: 374px) { .lx-more { display: none; } }
+@media (max-width: 345px) {
+  .lx-head h1 { font-size: 1.5rem; }
+  .lx-paper { margin-top: 14px; padding-top: 10px; }
+  .lx { --cat-w: 94px; --cat-x: 18px; }
+  .lx-clock { width: 38px; height: 38px; }
+  .lx-head > p { font-size: 1rem; }
+  .lx h2 { margin-top: 10px; }
+  .lx-q { padding-top: 6px; }
+  .lx-q-tf .lx-pick { width: max(64px, 1.4em); height: max(64px, 1.4em); }
+  .lx-pad { min-height: max(64px, 3.5em); }
+  .lx-q-who .lx-pad { flex-basis: max(92px, 5.1em); }
+  .lx-do .lx-go { gap: 6px; padding: 6px 4px; }
+  .lx-stamper { width: 118px; }
+  .lx-stamp { min-width: 0; padding: 4px 6px; }
+  .lx-stamp b { font-size: 2rem; } .lx-stamp span { font-size: .875rem; }
+  .lx-bar-in { gap: 4px; padding: 6px 8px; }
+  .lx-slots { gap: 3px; }
+  .lx-slots li { width: 23px; height: 24px; }
+  .lx-meter { font-size: .875rem; }
+  .lx-meter b { font-size: 1rem; padding: 0 4px; }
+  .lx-go { padding: 6px 12px; font-size: 1.0625rem !important; }
+}
+/* 手機橫放：畫面很矮，底下那條縮薄 */
+@media (max-height: 440px) {
+  .lx-bar-in { padding: 4px 12px; }
+  .lx-bar .lx-go { min-height: 44px; }
+  .lx-tally { flex-direction: row; align-items: center; gap: 12px; }
+}
+
+@keyframes lx-slam { from { transform: translateY(-50%) rotate(-7deg) scale(1.12); } }
+@keyframes lx-press { 50% { transform: scale(.93); } }
+/* 最後一段從最高點砸到紙上只用一成多的時間 */
+@keyframes lx-loom {
+  0% { opacity: 0; transform: translateY(-120px) rotate(16deg) scale(1.1); animation-timing-function: ease-out; }
+  26% { opacity: 1; transform: translateY(-34px) rotate(-4deg) scale(1.08); animation-timing-function: ease-in-out; }
+  44% { transform: translateY(-40px) rotate(-2deg) scale(1.08); animation-timing-function: ease-in-out; }
+  60% { transform: translateY(-34px) rotate(-5deg) scale(1.08); animation-timing-function: ease-in-out; }
+  86% { transform: translateY(-66px) rotate(-9deg) scale(1.16); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  100% { opacity: 1; transform: rotate(-7deg); }
+}
+@keyframes lx-shade { 0% { opacity: 0; transform: scale(.5); } 26%, 60% { opacity: .16; transform: scale(.8); } 86% { opacity: .1; transform: scale(.66); } 100% { opacity: .4; transform: scale(1.04); } }
+@keyframes lx-lift { 0%, 26% { opacity: 1; transform: rotate(-7deg) scale(1.03, .94); animation-timing-function: ease-in; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-96px) rotate(10deg); visibility: hidden; } }
+/* 跟音效對拍：第 0、0.17、0.36 秒各蓋一下 */
+@keyframes lx-thrice {
+  0%, 4%, 21%, 26%, 45%, 54% { opacity: 1; transform: rotate(-7deg) scale(1.03, .94); }
+  12% { transform: translateY(-26px) rotate(-3deg); animation-timing-function: ease-in; }
+  35% { transform: translateY(-32px) rotate(-10deg); animation-timing-function: ease-in; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-96px) rotate(10deg); visibility: hidden; }
+}
+@keyframes lx-shade-off { from { opacity: .4; } to { opacity: 0; } }
+@keyframes lx-pop { from { opacity: 0; transform: rotate(-9deg) scale(1.4); } }
+@keyframes lx-count { 0%, 100% { transform: scale(1.06); } 50% { transform: scale(1.06) translateY(-2px); } }
+@keyframes lx-drop { from { opacity: 0; transform: translateY(-46px) rotate(-3deg) scale(1.1); } }
+@keyframes lx-tick { to { transform: rotate(360deg); } }
+@keyframes lx-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes lx-draw { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
+@keyframes lx-nod { 30% { transform: translateY(7px); } 60% { transform: translateY(-3px); } }
+@keyframes lx-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@keyframes lx-puff { 30% { transform: scaleY(.94); } 60% { transform: scaleY(1.03); } }
+@keyframes lx-lean { 20%, 60% { transform: skewX(-2.5deg); } 40%, 80% { transform: skewX(2.5deg); } }
+/* 關閉動態效果：不震、不飛、不變暗，等章的時候只有一行「批改中」 */
+@media (prefers-reduced-motion: reduce) {
+  .lx-stamper, .lx-air { display: none; }
+  .lx-hush .lx-paper > *, .lx-hush .lx-q:not(.lx-held) { opacity: 1 !important; }
+  .lx-held .lx-pad > span { visibility: visible; }
+  .lx-held .lx-pad .lx-sr { position: static; width: auto; height: auto; clip-path: none; font-style: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .lx *, .lx *::after { animation: none !important; transition: none !important; } }
