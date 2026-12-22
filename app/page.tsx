@@ -3,27 +3,13 @@ import { ArrowRight } from "lucide-react";
 import PostCard from "@/components/PostCard";
 import Image from "next/image";
 import { getPosts, getTags, categories } from "@/lib/posts";
+import { TOOLS, TOOLS_PATH } from "@/lib/tools";
 import { TEMPLATE_LINK } from "./ai-brief/template-link";
 
 const offers = [
-  {
-    href: "/ai-oops",
-    tag: "小測驗",
-    title: "你的 AI 員工有多容易翻車？",
-    body: "交代 5 件辦公室小事，看它交回什麼。玩完有一張能存的翻車報告。",
-    cta: "玩一輪",
-    note: "約 1 分鐘",
-    external: false,
-  },
-  {
-    href: "/ai-brief",
-    tag: "免費工具",
-    title: "AI 派工單產生器",
-    body: "填五格，把一句話變成 AI 看得懂的交辦單，免登入。",
-    cta: "免費使用",
-    note: "",
-    external: false,
-  },
+  ...TOOLS.map((t) => ({
+    href: t.href, tag: t.tag, title: t.name, body: t.intro, cta: t.cta, note: t.time, external: false,
+  })),
   {
     href: TEMPLATE_LINK.url,
     tag: "範本",
@@ -175,6 +161,14 @@ export default async function HomePage() {
               </span>
             </Link>
           ))}
+        </div>
+        <div className="max-w-6xl mx-auto mt-3 px-6 sm:px-8">
+          <Link
+            href={TOOLS_PATH}
+            className="inline-flex min-h-11 items-center gap-2 text-base font-medium text-link hover:gap-3 transition-all duration-500"
+          >
+            看全部免費工具 <ArrowRight size={14} />
+          </Link>
         </div>
       </section>
 

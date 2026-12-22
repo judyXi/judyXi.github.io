@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Copy, Download, RotateCcw, Send } from "lucide-react";
+import AllToolsLink from "@/components/AllToolsLink";
 import { TEMPLATE_LINK } from "../ai-brief/template-link";
 import HandoverView, { Phrases, Tick } from "./Handover";
 import { MascotHead } from "./Mascot";
@@ -146,6 +147,7 @@ export default function OopsQuiz() {
   return (
     <section className="bg-[linear-gradient(165deg,#FF8F6B_0%,#FFB061_52%,#FFD35C_100%)] px-4 pb-10 pt-4 text-[#1B1B19] sm:pb-16 sm:pt-10">
       <div className="mx-auto max-w-[35rem]">
+        <AllToolsLink className="-mt-2 py-1 sm:mb-3 sm:mt-0" />
         <h1 className="text-[1.5rem] font-bold leading-snug sm:text-center sm:text-[2.25rem]">{QUIZ_TITLE}</h1>
         <p className="mb-3.5 mt-0.5 text-[0.9375rem] leading-relaxed sm:mb-6 sm:mt-2 sm:text-center sm:text-lg">
           交代 5 件辦公室小事，看它交回什麼。約 1 分鐘。
@@ -316,6 +318,9 @@ function ResultView({
 
   return (
     <section className="px-4 pb-14 pt-5 text-[#1B1B19] sm:px-8 sm:pt-10 lg:pb-20">
+      <div className="mx-auto max-w-[35rem] lg:max-w-5xl">
+        <AllToolsLink className="-mt-2 mb-2 py-1 text-link sm:mt-0 sm:mb-4" />
+      </div>
       <div className="mx-auto grid max-w-[35rem] gap-8 lg:max-w-5xl lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-14">
         <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <h1

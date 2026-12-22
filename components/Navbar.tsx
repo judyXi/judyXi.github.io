@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
+import { TOOLS_PATH, isNavActive } from "@/lib/tools";
 
 const navLinks = [
   { href: "/",       label: "首頁" },
   { href: "/blog",   label: "文章" },
   { href: "/tags",   label: "標籤" },
   { href: "/bradbury", label: "閱讀挑戰" },
-  { href: "/ai-brief", label: "免費工具" },
+  { href: TOOLS_PATH, label: "免費工具" },
   { href: "/services", label: "接案服務" },
   { href: "/about",  label: "關於" },
 ];
@@ -35,7 +36,7 @@ export default function Navbar() {
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-1.5">
           {navLinks.map(({ href, label }) => {
-            const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+            const active = isNavActive(pathname, href);
             return (
               <Link
                 key={href}
@@ -68,7 +69,7 @@ export default function Navbar() {
       {open && (
         <div className="lg:hidden bg-[#F9F8F4] border-t border-[#8C9A84]/20 animate-fade-in">
           {navLinks.map(({ href, label }) => {
-            const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+            const active = isNavActive(pathname, href);
             return (
               <Link
                 key={href}
