@@ -48,6 +48,7 @@ export default function Footer() {
                 { label: "所有文章", href: "/blog" },
                 { label: "標籤", href: "/tags" },
                 { label: "閱讀挑戰", href: "/bradbury" },
+                { label: "免費工具", href: "/ai-brief" },
                 { label: "接案服務", href: "/services" },
                 { label: "關於", href: "/about" },
                 { label: "聯絡", href: "/about#contact" },

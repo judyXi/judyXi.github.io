@@ -4,6 +4,23 @@ import PostCard from "@/components/PostCard";
 import Image from "next/image";
 import { getPosts, getTags, categories } from "@/lib/posts";
 
+const offers = [
+  {
+    href: "/ai-brief",
+    tag: "免費工具",
+    title: "AI 派工單產生器",
+    body: "填五格，把一句話變成 AI 看得懂的交辦單，免登入。",
+    cta: "免費使用",
+  },
+  {
+    href: "/services",
+    tag: "接案服務",
+    title: "表單、網站和 AI 工作流",
+    body: "幫小店把每天重複的事，做成會自己跑的流程。",
+    cta: "看服務內容",
+  },
+];
+
 export default async function HomePage() {
   const posts    = getPosts();
   // 優先用 frontmatter featured: true，沒有就用最新的一篇
@@ -49,6 +66,13 @@ export default async function HomePage() {
                 關於我
               </Link>
             </div>
+            {/* 選單收進漢堡鈕的寬度，第一屏補一個看得到的入口 */}
+            <Link
+              href="/ai-brief"
+              className="lg:hidden mt-4 inline-flex items-center gap-2 py-2 text-base font-medium text-link"
+            >
+              免費工具：AI 派工單產生器 <ArrowRight size={14} />
+            </Link>
           </div>
           <Image
             src="/images/blog-about-avatar.webp"
@@ -107,6 +131,28 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ─── 免費工具・接案服務 ───────────────────────────── */}
+      <section aria-label="免費工具與接案服務" className="pb-12 lg:pb-16">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8">
+          {offers.map(({ href, tag, title, body, cta }) => (
+            <Link
+              key={href}
+              href={href}
+              className="post-card group flex flex-col rounded-3xl bg-white px-6 py-5 lg:px-8 lg:py-6 shadow-soft-sm"
+            >
+              <span className="text-sm tracking-[0.2em] text-muted font-medium">{tag}</span>
+              <h2 className="mt-1 font-heading text-xl font-bold leading-[1.5] text-[#2D3A31] group-hover:text-link transition-colors duration-500">
+                {title}
+              </h2>
+              <p className="mt-1 text-base leading-[1.8] text-text">{body}</p>
+              <span className="mt-auto flex items-center gap-2 pt-3 text-base font-medium text-link group-hover:gap-3 transition-all duration-500">
+                {cta} <ArrowRight size={14} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* ─── RECENT POSTS ────────────────────────────────── */}
       <section className="pb-16 lg:pb-20">
