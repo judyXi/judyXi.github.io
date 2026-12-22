@@ -34,8 +34,8 @@ export default function AboutPage() {
             <div className="flex justify-center">
               <div className="w-48 h-48 rounded-full overflow-hidden">
                 <Image
-                  src="/images/blog-about-avatar.webp"
-                  alt="Judy 的長草火柴人頭像"
+                  src="/images/blog-avatar-cat.webp"
+                  alt="戴圓框眼鏡的女生抱著布偶貓的插畫"
                   width={192}
                   height={192}
                   className="w-full h-full object-cover"

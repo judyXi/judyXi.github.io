@@ -26,7 +26,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          <Image src="/images/blog-about-avatar.webp" alt="" width={40} height={40} className="w-10 h-10 rounded-full object-cover" />
+          <Image src="/images/blog-avatar-cat-small.webp" alt="" width={40} height={40} className="w-10 h-10 rounded-full object-cover" />
           <span className="font-heading text-2xl font-bold tracking-tight text-[#2D3A31] group-hover:text-link transition-colors duration-500">
             Judy&apos;s Blog
           </span>
