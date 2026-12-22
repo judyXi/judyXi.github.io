@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/blog",   label: "文章" },
   { href: "/tags",   label: "標籤" },
   { href: "/bradbury", label: "閱讀挑戰" },
+  { href: "/ai-brief", label: "免費工具" },
   { href: "/services", label: "接案服務" },
   { href: "/about",  label: "關於" },
 ];
@@ -32,7 +33,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1.5">
+        <nav className="hidden lg:flex items-center gap-1.5">
           {navLinks.map(({ href, label }) => {
             const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
             return (
@@ -40,7 +41,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 className={`
-                  px-3.5 py-1.5 rounded-full text-base font-medium tracking-wide transition-colors duration-200
+                  whitespace-nowrap px-3.5 py-1.5 rounded-full text-base font-medium tracking-wide transition-colors duration-200
                   ${active
                     ? "bg-[#2D3A31] text-[#F9F8F4]"
                     : "text-text hover:bg-[#EDE6DD] hover:text-[#2D3A31]"
@@ -55,7 +56,7 @@ export default function Navbar() {
 
         {/* Mobile Hamburger */}
         <button
-          className="md:hidden w-10 h-10 flex items-center justify-center rounded-full text-[#2D3A31] hover:bg-[#8C9A84]/10 transition-colors duration-300"
+          className="lg:hidden w-10 h-10 flex items-center justify-center rounded-full text-[#2D3A31] hover:bg-[#8C9A84]/10 transition-colors duration-300"
           onClick={() => setOpen(!open)}
           aria-label="開關選單"
         >
@@ -65,7 +66,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {open && (
-        <div className="md:hidden bg-[#F9F8F4] border-t border-[#8C9A84]/20 animate-fade-in">
+        <div className="lg:hidden bg-[#F9F8F4] border-t border-[#8C9A84]/20 animate-fade-in">
           {navLinks.map(({ href, label }) => {
             const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
             return (
