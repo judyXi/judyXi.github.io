@@ -3,7 +3,8 @@
 // 三個原則：
 // 1. 玩家按下按鈕之前，不建立聲音、不出聲。
 // 2. 聲音是加分的。載不到、被擋、瀏覽器太舊，全部安靜略過，遊戲照常，不會丟出錯誤。
-// 3. 看不到這一頁就不出聲。切走、來電、鎖螢幕都停，回來從停的地方接下去。
+// 3. 看不到這一頁就不出聲。切走、來電、鎖螢幕都停，回來音樂從停的地方接下去；
+//    還沒響完的音效到此為止，不會在回來時把尾巴放完（搜尋 leave）。
 //
 // 檢查：node --test tests/
 
@@ -68,6 +69,8 @@ export function createGameSound(def: GameSounds) {
   let ctx: AudioContext | null = null;
   let master: GainNode | null = null;
   let bus: GainNode | null = null;
+  /** 最外面那道門，離開的時候關上 */
+  let door: AudioParam | null = null;
 
   /** 音樂該不該在放（玩家按過開始，而且還沒結束） */
   let on = false;
@@ -77,6 +80,8 @@ export function createGameSound(def: GameSounds) {
   let second: number | null = null;
   /** 上一次叫醒失敗。iPhone 接完電話後偶爾會這樣，要整個重建 */
   let stuck = false;
+  /** 已經叫它停了。停下來要一點時間，這段時間它還會說自己在放 */
+  let asleep = false;
 
   let playing: Playing[] = [];
   /** 音樂走到哪裡：在 at 這個時間點，已經走了 pos 秒，之後用 rate 的速度走 */
@@ -181,7 +186,10 @@ export function createGameSound(def: GameSounds) {
         last.clear(); // 新的一份從 0 秒開始算
         master = ctx.createGain();
         master.gain.value = loudness();
-        master.connect(ctx.destination);
+        const out = ctx.createGain();
+        door = out.gain;
+        master.connect(out);
+        out.connect(ctx.destination);
         bus = ctx.createGain();
         bus.gain.value = def.mix.music;
         bus.connect(master);
@@ -196,7 +204,16 @@ export function createGameSound(def: GameSounds) {
     }
     clearTimeout(suspendTimer);
     const c = ctx;
-    if (c.state === "running") return;
+    if (c.state === "running" && !asleep) return;
+    if (asleep && door) {
+      // 離開前的一小截還在路上，等它流光再開門
+      const t = c.currentTime;
+      door.cancelScheduledValues(t);
+      door.setValueAtTime(0, t);
+      door.setValueAtTime(0, t + 0.02);
+      door.linearRampToValueAtTime(1, t + 0.05);
+    }
+    asleep = false;
     if (gesture) {
       setTimeout(() => {
         if (c === ctx) stuck = audible() && c.state !== "running";
@@ -215,6 +232,7 @@ export function createGameSound(def: GameSounds) {
     const old = ctx;
     ctx = null;
     stuck = false;
+    asleep = false;
     try {
       void old?.close().catch(() => {});
     } catch {
@@ -223,12 +241,21 @@ export function createGameSound(def: GameSounds) {
     clock = { at: 0, pos, rate: RATE[tension] };
   }
 
+  /** 停住整份聲音。沒響完的音效到此為止，回來才不會多響一小聲 */
+  function leave() {
+    if (!ctx) return;
+    hushVoices();
+    door?.setValueAtTime(0, ctx.currentTime);
+    asleep = true;
+    void ctx.suspend().catch(() => {});
+  }
+
   function sleep(fade: boolean) {
     const c = ctx;
     clearTimeout(suspendTimer);
     if (!c || !master) return;
     const off = () => {
-      if (c === ctx && !audible()) void c.suspend().catch(() => {});
+      if (c === ctx && !audible()) leave();
     };
     if (!fade) return off();
     suspendTimer = setTimeout(off, 160);
@@ -274,6 +301,7 @@ export function createGameSound(def: GameSounds) {
         p.gain.gain.cancelScheduledValues(t);
         p.gain.gain.setTargetAtTime(0, t, 0.02);
         p.source.stop(t + 0.12);
+        fading(p.source);
       } catch {
         // 還沒開始就停，不要緊
       }
@@ -281,7 +309,13 @@ export function createGameSound(def: GameSounds) {
     playing = [];
   }
 
-  /** 上一局沒響完的音效 */
+  /** 正在收掉的音樂，也算還沒響完的聲音 */
+  function fading(source: AudioBufferSourceNode) {
+    voices.add(source);
+    source.onended = () => voices.delete(source);
+  }
+
+  /** 沒響完的音效、還沒收乾淨的音樂，現在就停 */
   function hushVoices() {
     for (const v of voices) {
       try {
@@ -345,9 +379,6 @@ export function createGameSound(def: GameSounds) {
   // ── 看不到這一頁就停 ────────────────────────────────
 
   const onVisible = () => (seen() ? back() : sleep(false));
-  const onHide = () => {
-    if (ctx) void ctx.suspend().catch(() => {});
-  };
   const back = () => {
     if (ctx && audible()) wake();
   };
@@ -359,7 +390,7 @@ export function createGameSound(def: GameSounds) {
   function listen(yes: boolean) {
     const f = yes ? "addEventListener" : "removeEventListener";
     document[f]("visibilitychange", onVisible);
-    window[f]("pagehide", onHide);
+    window[f]("pagehide", leave);
     window[f]("pageshow", back);
     for (const e of WAKE_ON) window[f](e, onTouch, true);
   }
@@ -368,8 +399,8 @@ export function createGameSound(def: GameSounds) {
     /** 按「開始」的時候呼叫，一定要直接寫在 onClick 裡。再玩一次也呼叫這個 */
     start() {
       known();
-      drop();
       hushVoices();
+      drop();
       on = true;
       held = false;
       tension = 0;
@@ -426,6 +457,7 @@ export function createGameSound(def: GameSounds) {
           p.gain.gain.cancelScheduledValues(t);
           p.gain.gain.setTargetAtTime(0, t, 0.11);
           p.source.stop(t + 0.6);
+          fading(p.source);
         }
         playing = [];
       }
@@ -488,6 +520,7 @@ export function createGameSound(def: GameSounds) {
       on = false;
       held = false;
       stuck = false;
+      asleep = false;
       drop();
       voices.clear();
       if (!ctx) return;
