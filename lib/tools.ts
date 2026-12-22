@@ -27,6 +27,18 @@ export const TOOLS_PATH = "/tools";
 
 export const TOOLS: Tool[] = [
   {
+    added: "2026-12-23",
+    href: "/meter-split",
+    name: "共用電表分電費",
+    tag: "免費工具",
+    help: "填帳單和各房讀數，算好直接貼進 LINE。",
+    intro: "公電、換表、沒抄到、住一半搬走都能算。貼進 LINE，連誰多付 1 元都說得清楚。",
+    size: "帳單加讀數",
+    time: "約 2 分鐘",
+    cta: "來分電費",
+    image: { src: "/images/meter-split/share.png", alt: "晚上的房子剖面，一個人皺眉看電費單、貓坐在走廊燈下、室友吹著冷氣" },
+  },
+  {
     added: "2026-12-22",
     topics: ["AI", "職涯"],
     href: "/ai-oops",
