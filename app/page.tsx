@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import PostCard from "@/components/PostCard";
 import Image from "next/image";
 import { getPosts, getTags, categories } from "@/lib/posts";
+import { TEMPLATE_LINK } from "./ai-brief/template-link";
 
 const offers = [
   {
@@ -11,13 +12,17 @@ const offers = [
     title: "AI 派工單產生器",
     body: "填五格，把一句話變成 AI 看得懂的交辦單，免登入。",
     cta: "免費使用",
+    note: "",
+    external: false,
   },
   {
-    href: "/services",
-    tag: "接案服務",
-    title: "表單、網站和 AI 工作流",
-    body: "幫小店把每天重複的事，做成會自己跑的流程。",
-    cta: "看服務內容",
+    href: TEMPLATE_LINK.url,
+    tag: "範本",
+    title: "AI 員工交辦範本",
+    body: "常為同一件事糾正 AI？16 條規則範例，複製後改成你自己的。",
+    cta: "到 Portaly 看範本",
+    note: `${TEMPLATE_LINK.price}・${TEMPLATE_LINK.format}`,
+    external: true,
   },
 ];
 
@@ -132,13 +137,14 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ─── 免費工具・接案服務 ───────────────────────────── */}
-      <section aria-label="免費工具與接案服務" className="pb-12 lg:pb-16">
+      {/* ─── 免費工具・範本 ───────────────────────────── */}
+      <section aria-label="免費工具與範本" className="pb-12 lg:pb-16">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8">
-          {offers.map(({ href, tag, title, body, cta }) => (
+          {offers.map(({ href, tag, title, body, cta, note, external }) => (
             <Link
               key={href}
               href={href}
+              {...(external && { target: "_blank", rel: "noopener noreferrer" })}
               className="post-card group flex flex-col rounded-3xl bg-white px-6 py-5 lg:px-8 lg:py-6 shadow-soft-sm"
             >
               <span className="text-sm tracking-[0.2em] text-muted font-medium">{tag}</span>
@@ -146,8 +152,11 @@ export default async function HomePage() {
                 {title}
               </h2>
               <p className="mt-1 text-base leading-[1.8] text-text">{body}</p>
-              <span className="mt-auto flex items-center gap-2 pt-3 text-base font-medium text-link group-hover:gap-3 transition-all duration-500">
-                {cta} <ArrowRight size={14} />
+              <span className="mt-auto flex flex-wrap items-center justify-between gap-x-4 pt-3">
+                <span className="flex items-center gap-2 text-base font-medium text-link group-hover:gap-3 transition-all duration-500">
+                  {cta} <ArrowRight size={14} />
+                </span>
+                {note && <span className="text-[0.9375rem] text-muted">{note}</span>}
               </span>
             </Link>
           ))}
