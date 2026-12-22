@@ -66,7 +66,7 @@ export default function SignView({ sign, received, onClose }: { sign: Sign; rece
   useLayoutEffect(() => {
     document.getElementById("bs-boot")?.classList.remove("on");
     const html = document.documentElement;
-    const others = document.querySelectorAll<HTMLElement>("body > header, body > footer");
+    const others = document.querySelectorAll<HTMLElement>("body > :is(header, aside, footer)");
     const y = window.scrollY;
     others.forEach((el) => (el.inert = true));
     html.classList.add("bs-open");
