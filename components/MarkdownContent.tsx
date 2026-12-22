@@ -71,7 +71,8 @@ export default function MarkdownContent({ content }: { content: string }) {
       const callout = quote[0]?.match(/^\[!([^\]]+)\]\s*(.*)$/i);
       blocks.push(callout ? (
         <aside key={i} className={`obsidian-callout callout-${callout[1].toLowerCase()}`}>
-          <div className="callout-title">⚡ {callout[2] || callout[1]}</div>
+          {/* 解答頁的「先講答案」不加閃電圖示 */}
+          <div className="callout-title">{callout[1].toLowerCase() === "answer" ? "" : "⚡ "}{callout[2] || callout[1]}</div>
           {quote.slice(1).length > 0 && <p>{inline(quote.slice(1).join("\n"))}</p>}
         </aside>
       ) : <blockquote key={i}>{quote.map((q, n) => <p key={n}>{inline(q)}</p>)}</blockquote>);

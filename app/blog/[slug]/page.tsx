@@ -5,6 +5,8 @@ import { getPosts, getPostBySlug, getAllSlugs, tagSlug } from "@/lib/posts";
 import MarkdownContent, { getHeadings } from "@/components/MarkdownContent";
 import TocBox from "@/components/TocBox";
 import PostSidebar from "@/components/PostSidebar";
+import { AnswerBadges, AnswerJsonLd, DraftBanner, ShortsBlock } from "@/components/answer/AnswerParts";
+import { postUrl } from "@/lib/answer";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -19,9 +21,24 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return { title: "找不到文章" };
+  const url = postUrl(post.slug);
   return {
     title: `${post.title} — Judy's Blog`,
     description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: post.title,
+      description: post.excerpt,
+      siteName: "Judy's Blog",
+      locale: "zh_TW",
+      publishedTime: post.publishedDate || post.date,
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
+      ...(post.coverImage ? { images: [new URL(post.coverImage, url).toString()] } : {}),
+    },
+    // 本機草稿預覽不給搜尋引擎收
+    ...(post.preview ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
@@ -39,9 +56,14 @@ export default async function BlogPostPage({ params }: Props) {
   // case so the body line is not rendered as part of the heading on the blog.
   const normalized = post.content.replace(/^(#{1,3}\s+[^\n]+)\n(?=\S)/gm, "$1\n\n");
   const headings = getHeadings(normalized).filter((h) => h.level <= 3);
+  const isAnswer = post.layout === "answer";
+  // 解答頁標題下的「官方資料查核」連到依據那一節
+  const sourcesId = headings.find((h) => h.level === 2 && /依據|來源|查核/.test(h.text))?.id;
 
   return (
     <article className="min-h-screen">
+      {isAnswer && <AnswerJsonLd post={post} content={normalized} />}
+      {post.preview && <DraftBanner />}
 
       {/* ─── COVER ───────────────────────────────────── */}
       <div className="relative overflow-hidden bg-[#DCCFC2]/20 paper-grain">
@@ -81,6 +103,7 @@ export default async function BlogPostPage({ params }: Props) {
               閱讀約 {post.readTime} 分鐘
             </div>
           </div>
+          {isAnswer && <AnswerBadges post={post} sourcesId={sourcesId} />}
         </div>
       </div>
 
@@ -90,13 +113,15 @@ export default async function BlogPostPage({ params }: Props) {
       {/* 桌機：文章左（約 42rem）＋側欄右（18rem）；窄螢幕：側欄在文章下方 */}
       <div className="max-w-[44.5rem] lg:max-w-[68rem] mx-auto px-5 sm:px-8 py-10 lg:py-14 grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,40.5rem)_18rem] lg:justify-between lg:gap-10">
       <div className="min-w-0">
-        {post.excerpt && (
+        {/* 解答頁的「先講答案」寫在內文最上面，摘要只給搜尋結果用，不重複顯示 */}
+        {post.excerpt && !isAnswer && (
           <div className="reading bg-[#EDE6DD]/60 rounded-2xl p-5 sm:p-6 mb-8 border border-[#DCCFC2]">
             <p>{post.excerpt}</p>
           </div>
         )}
 
-        {headings.length > 1 && (
+        {/* 解答頁要讓答案出現在手機第一屏，目錄只留在桌機側欄 */}
+        {headings.length > 1 && !isAnswer && (
           <TocBox headings={headings} />
         )}
 
@@ -108,6 +133,8 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="text-text mt-2 text-sm">請確認 Obsidian 頁面裡有寫文章內容</p>
           </div>
         )}
+
+        {isAnswer && <ShortsBlock post={post} />}
 
         {/* Tags */}
         <div className="mt-16 pt-8">
