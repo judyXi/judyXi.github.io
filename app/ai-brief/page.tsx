@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import AllToolsLink from "@/components/AllToolsLink";
 import BriefBuilder from "./BriefBuilder";
 
 const description =
@@ -47,7 +48,7 @@ export default function AiBriefPage() {
       <section className="relative overflow-hidden paper-grain">
         <div className="absolute right-10 top-16 h-64 w-64 rounded-full bg-[#DCCFC2]/25 blur-3xl" />
         <div className="relative mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10 lg:py-14">
-          <span className="mb-4 block text-sm font-medium uppercase tracking-[0.2em] text-muted">Free Tool</span>
+          <AllToolsLink className="mb-2 py-2 text-link" />
           <h1 className="mb-5 font-heading text-4xl font-bold leading-[1.35] text-[#2D3A31] sm:text-5xl">
             AI 派工單產生器
           </h1>

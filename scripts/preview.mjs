@@ -17,7 +17,9 @@ http.createServer((req, res) => {
   const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
   const base = path.join(OUT, url);
   const isFile = (f) => f.startsWith(OUT) && fs.existsSync(f) && fs.statSync(f).isFile();
-  const hit = [base, `${base.replace(/[\\/]$/, "")}.html`, path.join(base, "index.html")].find(isFile);
+  // Windows 匯出時，換頁用的小檔會放進子資料夾（__next.a/__PAGE__.txt），線上則是 __next.a.__PAGE__.txt
+  const nested = base.replace(/__next\.(.+)\.txt$/, (_, s) => `__next.${s.replaceAll(".", "/")}.txt`);
+  const hit = [base, nested, `${base.replace(/[\\/]$/, "")}.html`, path.join(base, "index.html")].find(isFile);
   const file = hit ?? path.join(OUT, "404.html");
   res.writeHead(hit ? 200 : 404, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream", "cache-control": "no-store" });
   fs.createReadStream(file).pipe(res);
