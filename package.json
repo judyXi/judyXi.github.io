@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/site-images.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/site-images.mjs",
     "build": "next build",

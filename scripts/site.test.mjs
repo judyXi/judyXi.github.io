@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { TOOLS, isFun, isNew, moreTools, toolForPost, toolGroups } from "../lib/tools.ts";
+import { TOOLS, cardImage, isFun, isNew, moreTools, toolForPost, toolGroups } from "../lib/tools.ts";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "out");
@@ -71,6 +71,22 @@ test("文章圖片只載輕的那份，第一張以外都等捲到才載", () =>
       assert.match(a, i ? /loading="lazy"/ : /loading="eager"/, `${u} 第 ${i + 1} 張`);
       if (/src="\/images\//.test(a)) assert.match(a, /src="\/images\/_light\//, `${u} 第 ${i + 1} 張`);
     });
+  }
+});
+
+test("工具小卡用小圖，不拿分享用的大圖；三種大小都在", () => {
+  let cards = 0;
+  for (const { u, html } of [...pages, { u: "/404", html: read("404.html") }])
+    for (const [, a] of html.matchAll(/<span class="tool-item-pic"><img ([^>]*)>/g)) {
+      const files = [attr(a, /src="([^"]*)"/), ...(attr(a, /srcSet="([^"]*)"/i) ?? "").split(",").map((s) => s.trim().split(" ")[0])];
+      assert.equal(files.length, 4, `${u}：${a}`);
+      for (const f of files) assert.ok(f.startsWith("/images/_light/cards/") && exists(f), `${u}：${f}`);
+      cards++;
+    }
+  assert.ok(cards >= TOOLS.length * 2, `只看到 ${cards} 張小卡`);
+  for (const t of TOOLS) {
+    const sizes = cardImage(t.image.src).srcSet.split(", ").map((s) => fs.statSync(path.join(OUT, s.split(" ")[0])).size);
+    assert.ok(sizes[0] < 35_000 && sizes[1] < 60_000 && sizes[2] < 110_000, `${t.name} 的小卡圖太大：${sizes}`);
   }
 });
 

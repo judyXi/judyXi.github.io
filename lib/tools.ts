@@ -1,4 +1,4 @@
-// 免費工具清單。加一個新工具：在 TOOLS 最上面加一筆，圖用 1200×630。
+// 免費工具清單。加一個新工具：在 TOOLS 最上面加一筆，圖用 1200×630（小卡用的小圖，build 時會自動做）。
 // /tools 總頁、首頁、文章最後推薦的工具、每個工具頁最下面的「再逛逛」、選單亮燈都讀這一份，不用另外改。
 // 只放已經上線的工具。順序就是新到舊。
 
@@ -24,6 +24,12 @@ export type Tool = {
 };
 
 export const TOOLS_PATH = "/tools";
+
+/** 小卡用的小圖，scripts/site-images.mjs 在 build 前做好。分享預覽還是用原本的大圖 */
+export function cardImage(src: string): { src: string; srcSet: string } {
+  const file = (w: number) => `/images/_light/cards/${src.replace("/images/", "").replace(/\.[^.]+$/, "").replaceAll("/", "-")}-${w}.webp`;
+  return { src: file(640), srcSet: [372, 640, 1000].map((w) => `${file(w)} ${w}w`).join(", ") };
+}
 
 export const TOOLS: Tool[] = [
   // 跨年賓果有時效，過完年前都放第一個
