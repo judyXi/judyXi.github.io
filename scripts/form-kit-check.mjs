@@ -30,10 +30,18 @@ if (ids.length !== 1) {
   console.log(`✗ 這個檔案要剛好定義一家店，現在是 ${ids.length} 家：${ids.join("、") || "（沒有）"}`);
   process.exit(1);
 }
-const cfg = ctx.FORMKIT_CONFIGS[ids[0]];
+const cfg = FK.cleanConfig(ctx.FORMKIT_CONFIGS[ids[0]]);
+
+// ---------- 0. 有沒有填完（和 Apps Script 裡擋的是同一套檢查）----------
+const unfilled = FK.configProblems(cfg);
+if (unfilled.length) {
+  console.log(`這份設定還沒填好，貼進 Apps Script 也不會啟動：`);
+  unfilled.forEach((x) => console.log("✗ 要填：" + x));
+  process.exit(1);
+}
 
 // ---------- 1. 寫法檢查 ----------
-const BUILTIN = ["shop", "shopEmail", "shopPhone", "time", "lines", "linesShort", "total", "qty", "minutes", "category", "status", "pay", "pickupDate", "cutoff", "flagLabels", "flagTail", "flagPrefix", "customerNotes", "shopNotes"];
+const BUILTIN = ["shop", "shopEmail", "shopPhone", "payInfo", "time", "lines", "linesShort", "total", "qty", "minutes", "category", "status", "pay", "pickupDate", "cutoff", "flagLabels", "flagTail", "flagPrefix", "customerNotes", "shopNotes"];
 if (!cfg.shop || !cfg.shop.name) errors.push("shop.name（店名）沒填");
 if (!cfg.shop || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cfg.shop.email || "")) errors.push("shop.email（店家收通知的信箱）格式不對");
 if (!cfg.sheet || !cfg.sheet.name) errors.push("sheet.name（表單回覆分頁名稱）沒填");
@@ -82,6 +90,7 @@ for (const f of cfg.fields || []) {
   else if (f.type === "tel") values[f.key] = "0911-000-000";
   else if (f.options && f.options.length) values[f.key] = f.options[0];
   else if (f.type === "textarea") values[f.key] = "";
+  else if (f.digits) values[f.key] = "12345678".slice(0, f.digits);
   else values[f.key] = "測試";
 }
 const entry = { time: now, values };

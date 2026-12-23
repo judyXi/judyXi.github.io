@@ -41,7 +41,7 @@ FORMKIT_CONFIGS.groupbuy = {
     { key: 'items', label: '訂購數量', type: 'items', required: true },
     { key: 'point', label: '取貨點', type: 'select', required: true,
       options: ['門市自取', '河堤社區管理室', '學府路口（上午 9–11 點）'] },
-    { key: 'paycode', label: '匯款後五碼', type: 'text', placeholder: '匯款後再填也可以' },
+    { key: 'paycode', label: '匯款後五碼', type: 'text', digits: 5, placeholder: '匯款後再填也可以' },
     { key: 'note', label: '備註', type: 'textarea', placeholder: '例：要附提袋、過敏原、需要收據…' }
   ],
 
