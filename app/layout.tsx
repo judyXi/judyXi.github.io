@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import BackButtonFix from "@/components/BackButtonFix";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MoreTools, { type ToolRead } from "@/components/MoreTools";
@@ -49,6 +50,7 @@ export default function RootLayout({
         </noscript>
       </head>
       <body className="min-h-full flex flex-col bg-[#F9F8F4] font-sans antialiased text-[#2D3A31]">
+        <BackButtonFix />
         <Navbar />
         <main className="flex-1">{children}</main>
         <MoreTools reads={reads} />
