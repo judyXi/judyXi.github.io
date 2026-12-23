@@ -89,7 +89,7 @@ export async function launch() {
     };
     const go = async (url) => {
       await cdp("Page.navigate", { url });
-      await until(() => eval_(`document.readyState === "complete" && location.href !== "about:blank"`), "頁面載入");
+      await until(() => eval_(`document.readyState === "complete" && location.href !== "about:blank"`), "頁面載入", 40000); // 網路慢或電腦忙的時候會很久
     };
     /** 真的用手指點在畫面上那個位置，不是直接呼叫 click() */
     const tapAt = async (x, y) => {

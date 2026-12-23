@@ -66,6 +66,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/draw-taiwan",
+    name: "憑記憶畫台灣",
+    tag: "小遊戲",
+    help: "看過幾千次了，你畫得出來嗎？",
+    intro: "一筆畫完，放手就算分。沒畫好的縣市，會掉到海裡。",
+    size: "15 種畫法、7 個離島",
+    time: "約 30 秒",
+    cta: "開始畫",
+    image: { src: "/images/draw-taiwan/share.png", alt: "拿著鉛筆的布偶貓，旁邊是牠畫的、不太像的台灣" },
+  },
+  {
+    added: "2026-12-23",
     href: "/relatives",
     name: "過年親戚連環問",
     tag: "小遊戲",

@@ -1,0 +1,176 @@
+/* 「憑記憶畫台灣」。只有這一頁用，class 都用 dt- 開頭。 */
+.dt {
+  position: relative;
+  --sea: #3E9DB3; --deep: #2B7F96; --foam: #FFF6E3; --sand: #F4D48A; --sun: #FFD45E; --red: #D8402B; --ink: #20343A; --soft: #4B626A; --paper: #FFF9EC;
+  /* 圓形按鈕多大。標題要靠它算位置，手機把字放大的時候才不會頂出畫面 */
+  --round: clamp(44px, 2.75rem, 13vw);
+  color: var(--ink); font-family: "Huninn Taiwan", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.5; line-break: strict; -webkit-tap-highlight-color: transparent;
+}
+.dt :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
+.dt [tabindex="-1"]:focus { outline: none; }
+:where(.dt) button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+html.dt-lock, html.dt-lock body { overflow: hidden; overscroll-behavior: none; }
+/* 粉圓體只有一種粗細，大字用同色描邊加粗 */
+.dt h1, .dt h2, .dt-best b { -webkit-text-stroke: .035em currentColor; font-weight: 400; }
+/* 字級放大之後會換行，不要最後只剩一個字 */
+.dt-btn, .dt h2 { text-wrap: balance; }
+.dt-ph { display: inline-block; max-width: 100%; }
+
+.dt-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; padding: .6rem 1.4rem;
+  border: 2px solid var(--ink); border-radius: 1rem; background: var(--paper); color: var(--ink); font-size: 1.125rem; text-decoration: none;
+  transition: background-color .15s, transform .1s;
+}
+.dt-btn:active { transform: translateY(2px); }
+.dt-btn-dark { background: var(--ink); color: var(--paper); }
+.dt-btn-gold { width: 100%; min-height: 3.75rem; background: var(--sun); border-color: var(--sun); font-size: 1.5rem; -webkit-text-stroke: .02em currentColor; }
+.dt-btn[aria-disabled="true"], .dt-btn:disabled { opacity: .6; pointer-events: none; }
+@media (hover: hover) {
+  .dt-btn:hover { background: #FFE9B5; }
+  .dt-btn-dark:hover { background: #3D5962; }
+  .dt-btn-gold:hover { background: #FFE08A; border-color: #FFE08A; }
+}
+.dt-round { flex: none; display: inline-grid; place-items: center; width: var(--round); height: var(--round); border: 0; border-radius: 50%; background: rgba(255, 249, 236, .85); color: var(--ink); }
+.dt-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.dt-back { min-height: 2.75rem; font-family: inherit; color: inherit; }
+
+/* ─── 畫的時候 ───────────────────────────────────────── */
+.dt-play { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: var(--sea); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dt-play canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.dt-play canvas:focus-visible { outline: none; }
+.dt-head { position: absolute; left: 0; right: 0; top: 0; padding: calc(.5rem + env(safe-area-inset-top)) .8rem 0; pointer-events: none; transition: opacity .2s; }
+.dt-bar { display: flex; justify-content: space-between; }
+.dt-bar button { pointer-events: auto; }
+.dt-title { min-height: 5rem; margin: calc(.35rem - var(--round)) calc(var(--round) + .65rem) 0; color: var(--foam); text-align: center; }
+.dt-title h1 { font-size: min(2.125rem, 8.6vw); line-height: 1.3; }
+.dt-title p { margin: .15rem calc(-.25rem - var(--round)) 0; font-size: min(1.125rem, 4.7vw); }
+.dt-score b { font-weight: 400; font-size: 1.9em; line-height: 1; color: var(--sun); font-variant-numeric: tabular-nums; }
+.dt-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: .7rem; max-width: 40rem; padding: 0 .8rem calc(.6rem + env(safe-area-inset-bottom)) .6rem; pointer-events: none; transition: opacity .2s; }
+.dt-foot img { flex: none; width: min(6.2rem, 25vw); height: auto; animation: dt-bob 2.6s ease-in-out infinite; }
+.dt-foot img[data-look="shock"] { animation: dt-jolt .3s linear 2, dt-bob 2.6s ease-in-out .6s infinite; }
+@keyframes dt-bob { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: translateY(-5px) rotate(2.5deg); } }
+@keyframes dt-jolt { 0%, 100% { transform: none; } 25% { transform: translateX(-6px) rotate(-5deg); } 75% { transform: translateX(6px) rotate(5deg); } }
+.dt-side { display: grid; justify-items: start; gap: .5rem; min-width: 0; padding-bottom: .5rem; }
+.dt-bubble { position: relative; padding: .4rem 1rem .5rem; border-radius: 1.1rem; background: #fff; font-size: min(1.1875rem, 5vw); line-height: 1.35; animation: dt-pop .2s cubic-bezier(.3, 1.5, .5, 1); }
+.dt-bubble::after { content: ""; position: absolute; right: calc(100% - 3px); bottom: .8rem; border: .45rem solid transparent; border-right: .7rem solid #fff; border-left: 0; }
+@keyframes dt-pop { from { opacity: .3; transform: translateY(.3rem) scale(.94); } to { transform: none; } }
+.dt-skip { pointer-events: auto; min-height: 2.875rem; padding: .3rem 1.1rem; font-size: 1.0625rem; }
+/* 正在畫：字和貓讓開，不要擋到線 */
+.dt-play[data-drawing] :is(.dt-head, .dt-foot) { opacity: .28; }
+.dt-play[data-drawing] :is(.dt-bar button, .dt-skip) { pointer-events: none; }
+
+/* 橫的畫面：字和貓放左邊，地圖放右邊 */
+@media (min-aspect-ratio: 11 / 10) {
+  .dt-head { right: auto; width: clamp(15rem, 32vw, 26rem); padding-left: calc(1rem + env(safe-area-inset-left)); }
+  .dt-bar { justify-content: flex-start; gap: .6rem; }
+  .dt-title { margin: .8rem 0 0; text-align: left; }
+  .dt-title h1 { font-size: clamp(1.75rem, 3.6vw, 3rem); }
+  .dt-title p { margin: 0; font-size: 1.125rem; }
+  .dt-foot { right: auto; width: clamp(15rem, 32vw, 26rem); flex-direction: column-reverse; align-items: flex-start; gap: .4rem; padding-left: calc(1rem + env(safe-area-inset-left)); }
+  .dt-foot img { width: clamp(5.5rem, 13vw, 12rem); }
+  .dt-bubble::after { right: auto; left: 2.4rem; bottom: auto; top: calc(100% - 3px); border: .5rem solid transparent; border-top: .75rem solid #fff; border-bottom: 0; }
+  .dt-side { display: flex; flex-direction: column-reverse; padding-bottom: 0; }
+}
+@media (min-aspect-ratio: 11 / 10) and (max-height: 480px) {
+  .dt-title { margin-top: .3rem; min-height: 0; }
+  .dt-title h1 { font-size: 1.625rem; }
+  .dt-title p { font-size: 1rem; }
+  .dt-foot img { width: 5rem; }
+  .dt-bubble { font-size: 1.0625rem; }
+}
+@media (min-aspect-ratio: 11 / 10) and (max-height: 350px) {
+  .dt-foot img { width: 3.6rem; }
+  .dt-side { gap: .3rem; }
+  .dt-bubble { padding: .25rem .8rem .3rem; font-size: 1rem; }
+  .dt-skip { min-height: 2.75rem; padding: .2rem 1rem; }
+}
+/* 很矮的直式畫面 */
+@media (max-height: 540px) and (max-aspect-ratio: 11 / 10) {
+  .dt-title { min-height: 4rem; }
+  .dt-title h1 { font-size: 1.5rem; }
+  .dt-title p { font-size: 1rem; }
+  .dt-foot img { width: 4.6rem; }
+}
+
+/* ─── 開頭 ───────────────────────────────────────────── */
+.dt-intro { display: grid; grid-template: auto minmax(16rem, 1fr) auto / minmax(0, 1fr); min-height: calc(100vh - 4rem); background: var(--sea); overflow: hidden; }
+@supports (height: 1svh) { .dt-intro { min-height: calc(100svh - 4rem); } }
+.dt-intro-top { position: relative; z-index: 2; width: 100%; max-width: 40rem; margin: 0 auto; padding: .35rem 1.1rem 0; color: var(--foam); }
+/* 六個字剛好排滿一行。手機把字放大到排不下，就分成平均的兩行，不能切掉 */
+.dt-intro h1 { font-size: min(5rem, 14.6vw, (100vw - 2.3rem) / 6.06); line-height: 1.18; text-wrap: balance; }
+.dt-intro-top > p { margin-top: .1rem; font-size: clamp(1.1875rem, 5vw, 1.5rem); }
+.dt-poster { position: relative; container-type: size; width: 100%; max-width: 34rem; margin: 0 auto; }
+.dt-poster-in { position: absolute; left: 50%; bottom: 0; width: 100%; width: min(100cqw, 118.2cqh); aspect-ratio: 390 / 330; transform: translateX(-50%); }
+.dt-poster svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dt-poster-shoal { fill: none; stroke: #6CC0CE; stroke-width: 34; stroke-linejoin: round; }
+.dt-poster-land { fill: var(--sand); stroke: var(--foam); stroke-width: 7; stroke-linejoin: round; }
+.dt-poster img { position: absolute; left: -6.2%; bottom: -3%; width: 51.8%; height: auto; }
+.dt-poster-say { position: absolute; left: 3%; top: 4%; padding: .3rem 1rem .4rem; border-radius: 1.1rem; background: #fff; font-size: clamp(1.0625rem, 4.8cqw, 1.4rem); white-space: nowrap; }
+.dt-intro-panel { position: relative; z-index: 3; padding: .5rem 1.1rem 1.5rem; color: var(--foam); text-align: center; }
+.dt-intro-panel .dt-btn { max-width: 24rem; }
+.dt-intro-panel p { margin-top: .7rem; font-size: 1.0625rem; line-height: 1.6; }
+.dt-intro-panel span { display: block; }
+.dt-intro-panel .dt-intro-torn { margin: 0 auto .6rem; max-width: 24rem; padding: .4rem .9rem .5rem; border-radius: 1rem; background: var(--foam); color: var(--ink); }
+.dt-intro-panel .dt-intro-torn span { display: inline-block; }
+.dt-intro-panel .dt-intro-best { margin-top: .3rem; color: var(--sun); }
+
+/* ─── 結果 ───────────────────────────────────────────── */
+.dt-result { min-height: calc(100vh - 4rem); padding: .35rem 1.1rem 3rem; background: #E4F1F1; }
+.dt-row, .dt-cols { max-width: 62rem; margin: 0 auto; }
+.dt-result .dt-round { background: #fff; }
+.dt-cols { display: grid; gap: 1.6rem; margin-top: .3rem; }
+.dt-cardbox { position: relative; aspect-ratio: 3 / 4; display: grid; place-items: center; border-radius: 1.25rem; background: var(--sea); color: var(--foam); overflow: hidden; }
+.dt-cardbox img { display: block; width: 100%; height: 100%; }
+.dt-cardbox p { padding: 1.5rem; font-size: 1.125rem; }
+.dt-cardside { width: 100%; max-width: 27rem; margin: 0 auto; }
+.dt-cardbtns { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .8rem; }
+.dt-cardbtns .dt-btn { padding-inline: .6rem; }
+.dt-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-top: .35rem; color: var(--soft); font-size: 1rem; overflow-wrap: anywhere; }
+.dt-note button, .dt-note a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0; background: none; border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.dt-story { min-width: 0; }
+.dt-story h1 { font-size: clamp(2.125rem, 9.6vw, 3.25rem); line-height: 1.2; overflow-wrap: anywhere; }
+.dt-story h1 small { display: block; margin-bottom: .1rem; font-size: 1.0625rem; color: var(--soft); -webkit-text-stroke: 0; }
+.dt-how { margin-top: .25rem; font-size: 1.25rem; }
+.dt-best { margin-top: 1rem; font-size: 1.25rem; }
+.dt-best b { font-size: 2.75rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.dt-best span { display: inline-block; margin-left: .7rem; font-size: 1.0625rem; color: var(--soft); }
+.dt-best[data-new] span { padding: .2rem .7rem; border-radius: 99px; background: var(--sun); color: var(--ink); }
+.dt-facts { margin: .5rem 0 0; padding: 0; list-style: none; font-size: 1.125rem; }
+.dt-story .dt-btn-gold { margin-top: 1.1rem; }
+.dt-story h2 { margin-top: 2rem; font-size: 1.375rem; line-height: 1.35; }
+.dt-hint { margin-top: .15rem; color: var(--soft); font-size: 1.0625rem; text-wrap: pretty; }
+.dt-guest .dt-btn-gold + .dt-hint { margin-top: .9rem; }
+.dt-home .dt-hint { min-height: 3.3rem; }
+.dt-home .dt-hint[data-on] { color: var(--ink); font-size: 1.1875rem; line-height: 1.45; }
+.dt-homes, .dt-shapes, .dt-isles { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.dt-homes button { min-width: 3.6rem; min-height: 2.75rem; padding: .3rem .8rem; border: 2px solid transparent; border-radius: .9rem; background: #fff; font-size: 1.0625rem; }
+.dt-homes button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.dt-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); }
+.dt-shapes li { display: grid; justify-items: center; align-content: end; gap: .3rem; padding: .7rem .2rem .5rem; border-radius: 1rem; background: #D2E6E7; color: var(--soft); font-size: 1rem; line-height: 1.25; text-align: center; }
+.dt-shapes img { width: 3.4rem; height: 3.4rem; object-fit: contain; filter: brightness(0) opacity(.16); }
+.dt-shapes li[data-got] { background: #fff; color: var(--ink); }
+.dt-shapes li[data-got] img { filter: none; }
+.dt-shapes li[data-now] { background: var(--sun); }
+.dt-isles li { padding: .35rem .85rem; border-radius: 99px; background: #D2E6E7; color: var(--soft); font-size: 1.0625rem; }
+.dt-isles li[data-got] { background: var(--red); color: #fff; }
+.dt-credits { margin-top: 2.2rem; color: var(--soft); font-size: 1rem; line-height: 1.6; }
+.dt-credits a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 820px) {
+  .dt-cols { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .dt-cardside { position: sticky; top: 1rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .dt-intro { grid-template: "top poster" auto "panel poster" 1fr / minmax(0, 1fr) minmax(0, 1fr); min-height: 17rem; }
+  .dt-intro-top { grid-area: top; padding-bottom: .5rem; }
+  .dt-intro h1 { font-size: min(2.6rem, 6.4vw); }
+  .dt-poster { grid-area: poster; min-height: 17rem; }
+  .dt-intro-panel { grid-area: panel; }
+}
+/* 高對比模式：地圖上的字和框照原本的顏色，才不會多出黑塊 */
+@media (forced-colors: active) {
+  .dt-play, .dt-poster { forced-color-adjust: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt *, .dt *::before, .dt *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
