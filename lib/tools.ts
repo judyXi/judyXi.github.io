@@ -126,6 +126,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/care-label",
+    name: "洗標翻譯",
+    tag: "免費工具",
+    help: "對著衣服點圖案，就知道能不能丟洗衣機。",
+    intro: "點跟衣服上一樣的圖案，先說能不能機洗，再看水溫、洗程、烘乾和熨燙。台灣、日本新舊洗標都對過官方原文。",
+    size: "點一到五枚",
+    time: "約 30 秒",
+    cta: "翻我的洗標",
+    image: { src: "/images/care-label/share.png", alt: "布偶貓睡在洗衣機上，衣服洗標畫著水盆 30 和一條線，旁邊寫著可以丟洗衣機" },
+  },
+  {
+    added: "2026-12-23",
     href: "/cat-sitter",
     name: "貓保母交接單",
     tag: "免費工具",
