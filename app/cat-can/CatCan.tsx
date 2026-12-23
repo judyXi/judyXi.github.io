@@ -14,7 +14,7 @@ import { CAT_SOUNDS, as, reactionSounds } from "./sounds";
 import { cut, type Pt } from "./slice";
 
 // 玩到一半重新整理、按上一頁再回來，這一局還在；關掉分頁就清掉
-const GAME_KEY = "cat-can:game:v1";
+const GAME_KEY = "cat-can:game:v2";
 const RECORD_KEY = "cat-can:record:v1";
 /** 肉飛進碗裡要多久，之後貓才有反應 */
 const LAND_MS = 380;

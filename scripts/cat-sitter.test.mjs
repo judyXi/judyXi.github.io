@@ -11,7 +11,7 @@ const S = await import("../app/cat-sitter/sheet.ts");
 const T = await import("../app/cat-sitter/text.ts");
 const { SIGN_TEXT, SIGN_UI } = await import("../app/cat-sitter/sign.ts");
 const { WARN_KINDS } = await import("../app/cat-sitter/warns.ts");
-const { COATS, HOUSE_CATS } = await import("../app/cat-sitter/cats.ts");
+const { COATS, HOUSE_CATS, houseName } = await import("../app/cat-sitter/cats.ts");
 const { ICONS } = await import("../app/cat-sitter/icons.ts");
 const { EXAMPLE } = await import("../app/cat-sitter/example.ts");
 const { makePdf } = await import("../app/cat-sitter/pdf.ts");
@@ -305,7 +305,8 @@ test("圖上的固定用字都在標題字型的清單裡，圖案和說明一�
 });
 
 test("四張貓圖都在，花色不重複，範例沒有真的電話", async () => {
-  assert.equal(new Set(Object.values(HOUSE_CATS)).size, 4);
+  assert.deepEqual(Object.fromEntries(Object.entries(HOUSE_CATS).map(([name, id]) => [name, COATS[id].label])), { 蠻尼: "白灰長毛", 小加: "棕色虎斑", 柚子: "奶油色", 黏黏: "橘白" });
+  assert.deepEqual(Object.keys(COATS).map(houseName), ["蠻尼", "小加", "黏黏", "柚子"]);
   for (const { src } of Object.values(COATS)) {
     const m = await sharp(path.join(ROOT, "public", src)).metadata();
     assert.equal(m.width, m.height, src);

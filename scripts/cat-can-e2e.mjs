@@ -17,7 +17,7 @@ const { areaOf } = await import("../app/cat-can/slice.ts");
 const SITE = process.env.SITE ?? "http://127.0.0.1:4363";
 const PAGE = `${SITE}/cat-can`;
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "cat-can-cards");
-const KEY = "cat-can:game:v1";
+const KEY = "cat-can:game:v2";
 
 /** 盯著聲音：開了幾個喇叭、幾首音樂在循環、實際有多大聲 */
 const EAR = `{
@@ -427,7 +427,7 @@ const cases = {
     assert.equal((await saved(p)).seed, zero.seed);
     // 朋友那邊打開
     const q = await open(b, { url: `${PAGE}?c=${zero.seed.toString(36)}-9-63-3-21` });
-    assert.match(await text(q, ".cc-friend"), /9 盤.*63.*柚子.*21 公克/s);
+    assert.match(await text(q, ".cc-friend"), /9 盤.*63.*黏黏.*21 公克/s);
     await start(q);
     assert.equal((await saved(q)).seed, zero.seed);
     for (const bad of ["", "%20%20", "🐱🐱🐱", "<img src=x onerror=alert(1)>", "a".repeat(3000), "1-1-101-1-1", "%E0%A4%A", "0-0-0-0-0-0"]) {

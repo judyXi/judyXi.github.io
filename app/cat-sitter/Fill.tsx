@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Camera, Check, ImagePlus, Minus, Move, Plus, Trash2, X } from "lucide-react";
-import { COATS, COAT_IDS } from "./cats";
+import { COATS, COAT_IDS, houseName } from "./cats";
 import { photoArt, coatArt } from "./art";
 import { cropBox, drawPhone, freeCanvas, signFontReady } from "./draw";
 import { Area, CatPic, Diamond, Icon, Line } from "./parts";
@@ -192,9 +192,9 @@ function CatForm({ cat, sheet, urls, reading, photoError, onCat, onPhoto, onAdd,
             )}
           </div>
           <div className="cs-whotext">
-            <Line id="cs-name" label="貓的名字" value={cat.name} max={MAX.name} placeholder="蠻尼" onChange={(name) => set({ name })} />
+            <Line id="cs-name" label="貓的名字" value={cat.name} max={MAX.name} placeholder={houseName(cat.coat)} onChange={(name) => set({ name })} />
             {same && <p className="cs-hint">有 {same.of} 隻都叫{name}，圖上會寫「這是第 {same.no} 隻」。放照片，保母才分得出來。</p>}
-            <Area id="cs-look" label="怎麼認出牠" value={cat.look} max={MAX.look} placeholder="白色長毛，耳朵灰灰的，坐著像一團棉花糖。" onChange={(look) => set({ look })} warn={lockIn(cat.name, cat.look)} />
+            <Area id="cs-look" label="怎麼認出牠" value={cat.look} max={MAX.look} placeholder={COATS[cat.coat].look} onChange={(look) => set({ look })} warn={lockIn(cat.name, cat.look)} />
           </div>
         </div>
         {err && <p className="cs-alert" role="alert">{err}</p>}

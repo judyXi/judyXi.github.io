@@ -162,7 +162,7 @@ export async function launch() {
     /** 把存著的那一局改掉幾個欄位再回來（例如只剩 0.3 秒），省得每次都等一分鐘 */
     const resumeWith = async (url, patch) => {
       await go(new URL("/robots.txt", url).href);
-      await eval_(`(() => { const k = "cat-can:game:v1"; const g = JSON.parse(sessionStorage.getItem(k)); sessionStorage.setItem(k, JSON.stringify({ ...g, ...${JSON.stringify(patch)} })); })()`);
+      await eval_(`(() => { const k = "cat-can:game:v2"; const g = JSON.parse(sessionStorage.getItem(k)); sessionStorage.setItem(k, JSON.stringify({ ...g, ...${JSON.stringify(patch)} })); })()`);
       await go(url);
       await until(() => eval_(`!!document.querySelector(".cc-paused")`), "接回那一局");
     };

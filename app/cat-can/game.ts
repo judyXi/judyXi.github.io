@@ -233,7 +233,7 @@ export type EndingId = (typeof ENDING_IDS)[number];
 export type Ending = { id: EndingId; title: string; line: string; cat: CatId };
 
 const name = (c: CatId) => CATS[c].name;
-/** 小加、阿黏和柚子 */
+/** 小加、柚子和黏黏 */
 export const listCats = (cats: readonly CatId[]) => [cats.slice(0, -1).map(name).join("、"), name(cats[cats.length - 1])].filter(Boolean).join("和");
 export const FAIR_ENOUGH = 97;
 

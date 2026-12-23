@@ -66,7 +66,10 @@ test("時機不對時按了沒反應，連點不會多抽多拿", () => {
 test("網頁上的牌跟規則對得上：同樣 6 張，關主名字都有", () => {
   assert.deepEqual(CARDS.cards.map((c) => c.id), DECK);
   assert.deepEqual(Object.keys(CARDS.hosts), ["jia", "nian", "yuzu", "manni"]);
-  for (const h of Object.values(CARDS.hosts)) assert.ok(h.name && h.gate);
+  // 圖上：加碼關棕色虎斑、交換關奶油色、再抽關橘白、吉祥話關白灰長毛
+  assert.deepEqual(Object.values(CARDS.hosts).map((h) => `${h.name}・${h.gate}`), ["小加・加碼關", "柚子・交換關", "黏黏・再抽關", "蠻尼・吉祥話關"]);
+  // 「黏過來」玩的是黏黏的名字，只能出現在黏黏的牌上
+  assert.deepEqual(CARDS.cards.filter((c) => c.say.includes("黏")).map((c) => CARDS.hosts[c.cat].name), ["黏黏"]);
 });
 
 test("結果那句話不說錯：有人跟你一樣多，就不說只有你最多", () => {

@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description, images: [image] },
 };
 
+// id 是關卡和圖檔的代號，不是貓名：nian 是交換關、yuzu 是再抽關。貓叫什麼名字看 cards.json
 const hosts = [
   { id: "jia", does: "從中間拿錢" },
   { id: "nian", does: "把大家面前的|換來換去" },

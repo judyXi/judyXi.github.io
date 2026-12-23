@@ -9,7 +9,7 @@ import { plan } from "./cat-can-robot.mjs";
 const pw = await import(pathToFileURL(process.env.PLAYWRIGHT).href);
 const { fairness } = await import("../app/cat-can/game.ts");
 const URL_ = `${process.env.SITE ?? "http://127.0.0.1:4363"}/cat-can`;
-const KEY = "cat-can:game:v1";
+const KEY = "cat-can:game:v2";
 let bad = 0;
 await Promise.all([["webkit", 390, 664], ["webkit", 844, 390], ["firefox", 390, 664]].map(async ([kind, width, height]) => {
   const name = `${kind} ${width}×${height}`;

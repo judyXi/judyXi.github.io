@@ -118,7 +118,7 @@ const { SHAPES, getShape, plateMeat } = await import("../app/cat-can/shapes.ts")
 const { plan } = await import("./cat-can-robot.mjs");
 const { newGame, swipe, tick, serve, toGrams, moodOf, fairness, isFair, worstOf, tallyOf, grudgesOf, endingOf, storyOf, reasonOf, plateOf, sharedOf, encodeShared, decodeShared, restore, CAN, ROUND_MS, OVER_MS, versusFriend, versusLast } = game;
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
-const PAIR = ["xiaojia", "nian"];
+const PAIR = ["xiaojia", "yuzu"];
 const FOUR = [...SEATS];
 /** 幾條長方形，寬度就是分量，由左到右 */
 const bars = (...w) => {
@@ -172,15 +172,15 @@ test("少得越多，反應只會越大，不會變小", () => {
 });
 test("並列最少：兩隻少一樣多，兩隻都記，理由也寫兩隻", () => {
   const s = served(4, 20, 20, 40, 40);
-  assert.deepEqual(worstOf(s).map((x) => x.cat), ["xiaojia", "nian"]);
+  assert.deepEqual(worstOf(s).map((x) => x.cat), ["xiaojia", "yuzu"]);
   assert.equal(tallyOf([s]).filter((t) => t.grudges === 1).length, 2);
-  assert.equal(reasonOf(storyOf([s])), "小加和阿黏都該拿 30 公克，你只給 20。");
+  assert.equal(reasonOf(storyOf([s])), "小加和柚子都該拿 30 公克，你只給 20。");
 });
 test("盤子上那句話：說的是真的最少的那幾隻，公平就不點名", async () => {
   const { verdictOf, sayOf } = await import("../app/cat-can/lines.ts");
   assert.equal(verdictOf(served(2, 30, 70)).big, "小加少 24 公克");
-  assert.equal(verdictOf(served(4, 20, 20, 40, 40)).big, "小加和阿黏，都少 10 公克");
-  assert.equal(verdictOf(served(4, 25, 25, 25, 45)).big, "小加、阿黏和柚子，都少 5 公克");
+  assert.equal(verdictOf(served(4, 20, 20, 40, 40)).big, "小加和柚子，都少 10 公克");
+  assert.equal(verdictOf(served(4, 25, 25, 25, 45)).big, "小加、柚子和黏黏，都少 5 公克");
   assert.equal(verdictOf(served(3, 1, 1, 1)).big, "一公克都沒差！");
   const s = served(4, 10, 30, 40, 40);
   assert.deepEqual(FOUR.filter((c) => sayOf(s, c, 1)), ["xiaojia"], "只有最委屈的那隻開口");
@@ -365,6 +365,10 @@ test("重新整理：存起來的局接得回來，壞掉的當作沒有", () =>
 const fs = await import("node:fs");
 const path = await import("node:path");
 const ROOT = path.join(import.meta.dirname, "..");
+test("名字和長相對得上，由左到右的位子也固定", async () => {
+  const { COAT_NAME } = await import("../app/cat-can/cats.ts");
+  assert.deepEqual(SEATS.map((c) => [CATS[c].name, COAT_NAME[CATS[c].coat]]), [["小加", "棕色虎斑貓"], ["柚子", "米白灰臉的貓"], ["黏黏", "橘白貓"], ["蠻尼", "白灰長毛貓"]]);
+});
 test("24 張貓圖、每個聲音都在，聲音都寫了來源", async () => {
   for (const c of SEATS) for (const m of MOODS) assert.ok(fs.existsSync(path.join(ROOT, "public", catImage(c, m))), catImage(c, m));
   assert.equal(new Set(SEATS.map((c) => CATS[c].coat)).size, 4, "四隻花色不重複");

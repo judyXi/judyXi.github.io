@@ -1,20 +1,20 @@
 // 四隻貓叫什麼、長什麼樣子，只寫在這一個檔案。
-// 要換花色，把下面 CATS 裡的 coat 對調就好，遊戲、結果圖、說明文字會一起換。
+// 改這裡，遊戲、結果圖、說明文字會一起換。兩隻對調長相時，SEATS 也跟著對調，圖才會留在原本的位子。
 
 export type Coat = "tabby" | "cream" | "fluffy" | "ginger";
 /** watch 盯著罐頭、happy 滿意、smug 拿比較多、glare 瞪、protest 抗議、flip 推碗 */
 export type Mood = "watch" | "happy" | "smug" | "glare" | "protest" | "flip";
-export type CatId = "xiaojia" | "nian" | "yuzu" | "manny";
+export type CatId = "xiaojia" | "yuzu" | "nian" | "manny";
 
 export const CATS: Record<CatId, { name: string; coat: Coat }> = {
   xiaojia: { name: "小加", coat: "tabby" },
-  nian: { name: "阿黏", coat: "cream" },
-  yuzu: { name: "柚子", coat: "ginger" },
+  yuzu: { name: "柚子", coat: "cream" },
+  nian: { name: "黏黏", coat: "ginger" },
   manny: { name: "蠻尼", coat: "fluffy" },
 };
 
 /** 座位由左到右，整局不換位子 */
-export const SEATS: readonly CatId[] = ["xiaojia", "nian", "yuzu", "manny"];
+export const SEATS: readonly CatId[] = ["xiaojia", "yuzu", "nian", "manny"];
 export const MOODS: readonly Mood[] = ["watch", "happy", "smug", "glare", "protest", "flip"];
 
 /** 給看不到圖的人 */
