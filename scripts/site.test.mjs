@@ -140,6 +140,22 @@ test("「新」只掛 14 天；文章配得到相關的工具", () => {
   assert.equal(toolForPost(["x"], []), null);
 });
 
+test("外面的字型不回應時，每一頁都先看得到字（示範和 404 也算）", () => {
+  const outside = /^(https?:)?\/\//;
+  for (const f of files.filter((x) => x.endsWith(".html"))) {
+    // 關掉 JavaScript 的人才會走 noscript
+    const html = read(f).replace(/<noscript>.*?<\/noscript>/gs, "");
+    for (const [tag] of html.matchAll(/<link\b[^>]*>/g)) {
+      if (!/\brel="[^"]*\bstylesheet\b/.test(tag) || !outside.test(attr(tag, /\bhref="([^"]*)"/) ?? "")) continue;
+      // 列印用的樣式瀏覽器不會等，載好再換成全部
+      assert.match(tag, /\bmedia="print"/, `${f}：這份外面的樣式會擋住整頁 ${tag}`);
+    }
+    for (const [css] of html.matchAll(/<style\b.*?<\/style>/gs)) assert.doesNotMatch(css, /@import\s+(url\()?["']?(https?:)?\/\//, `${f}：@import 外面的樣式會擋住整頁`);
+  }
+  assert.match(read("demos/shop-site/index.html"), /addEventListener\('DOMContentLoaded', syncBar\)/, "示範商店：內容讀完就要排好頁首和按鈕，等整頁載完才排的話，字型沒回應時會疊在一起");
+  for (const { u, html } of pages) assert.match(html, /l\.media="print";l\.onload=\(\)=>\{l\.media="all"\};l\.href="https:\/\/fonts\.googleapis\.com/, `${u} 的字型要載好才套用`);
+});
+
 test("示範網站：勾選框排得回一行，重點卡片不會撐破畫面", () => {
   assert.match(read("demos/shop-site/index.html"), /\.fld \.chips input\{width:18px/);
   assert.match(read("demos/ai-workflow/index.html"), /\.ex\{min-width:0/);

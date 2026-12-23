@@ -14,7 +14,9 @@
 <meta name="theme-color" content="#4A3428">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap">
+<!-- 先標成列印用，字型載好才套用：Google 沒回應時，客人還是先看得到店名和菜單 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -645,6 +647,8 @@
     else if (b.parentNode !== document.body) { document.body.insertBefore(b, $('tour')); b.classList.remove('in-bar'); }
   }
   function syncBar() { placeTour(); var b = document.querySelector('.jdb'); document.documentElement.style.setProperty('--jdb-h', (b ? b.offsetHeight : 0) + 'px'); }
+  // 內容讀完就先排（說明列這時已經放進來了）。只等整頁載完的話，字型沒回應就一直不會排
+  document.addEventListener('DOMContentLoaded', syncBar);
   window.addEventListener('load', syncBar); window.addEventListener('resize', syncBar);
 })();
 </script>
