@@ -114,6 +114,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/red-envelope",
+    name: "紅包要換幾張新鈔？",
+    tag: "免費工具",
+    help: "點要給誰、包多少，就知道各換幾張。",
+    intro: "過年要包幾包、千元五百百元各換幾張，一包一包幫你拆好。給櫃台看的小抄沒有名字。",
+    size: "點幾下",
+    time: "約 1 分鐘",
+    cta: "算要換幾張",
+    image: { src: "/images/red-envelope/share.png", alt: "紅包要換幾張新鈔？布偶貓趴在換鈔櫃台上，旁邊寫兩包各 600 元要換 2 張五百和 2 張百元" },
+  },
+  {
+    added: "2026-12-23",
     href: "/relatives",
     name: "過年親戚連環問",
     tag: "小遊戲",
