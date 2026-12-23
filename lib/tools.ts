@@ -78,6 +78,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/lucky-draw",
+    name: "尾牙轉桌抽獎",
+    tag: "免費工具",
+    help: "貼上名單和獎項，接上投影就能抽。",
+    intro: "貼上名單就能抽，重新整理也不會不見。空檔還有四個坐著玩的小遊戲。",
+    size: "抽獎＋4 個遊戲",
+    time: "約 1 分鐘準備好",
+    cta: "開始抽獎",
+    image: { src: "/images/lucky-draw/share.png", alt: "擺滿菜的大圓桌，白盤子上翻開了兩張名字牌，最後一張還蓋著，布偶貓趴在盤子邊看" },
+  },
+  {
+    added: "2026-12-23",
     href: "/relatives",
     name: "過年親戚連環問",
     tag: "小遊戲",
