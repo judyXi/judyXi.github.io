@@ -327,7 +327,7 @@ export default function CatSitter({ after }: { after: React.ReactNode }) {
   if (view === "start" || !sheet) {
     const mine = sheet && !isBlank(sheet) ? sheet.cats.map((c) => catName(c)).filter(Boolean) : null;
     return (
-      <div className="cs" ref={root}>
+      <div className="cs" id="fill" ref={root}>
         <section className="cs-hero">
           <div className="cs-herotext">
             <AllToolsLink className="cs-back" />
@@ -371,7 +371,7 @@ export default function CatSitter({ after }: { after: React.ReactNode }) {
 
   const live = tab === HOME_TAB || sheet.cats.some((c) => c.id === tab) ? tab : sheet.cats[0].id;
   return (
-    <div className="cs" ref={root}>
+    <div className="cs" id="fill" ref={root}>
       {view === "fill" ? (
         <Fill
           sheet={sheet} tab={live} urls={urls} reading={reading} photoError={photoError} saved={saved}
