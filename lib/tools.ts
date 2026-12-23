@@ -90,6 +90,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/red-packet-cards",
+    name: "紅包抽抽牌",
+    tag: "小遊戲",
+    help: "印一張 A4，剪開就能玩。",
+    intro: "四隻貓當關主，抽牌拿錢、整疊交換、用貓語拜年。該給的紅包照給，玩的人不用出錢。",
+    size: "印一張 A4",
+    time: "約 5 分鐘",
+    cta: "免費下載",
+    image: { src: "/images/red-packet-cards/share.png", alt: "紅包抽抽牌：四隻貓圍著桌子拿紅包，旁邊是兩張印好的牌" },
+  },
+  {
+    added: "2026-12-23",
     href: "/relatives",
     name: "過年親戚連環問",
     tag: "小遊戲",
