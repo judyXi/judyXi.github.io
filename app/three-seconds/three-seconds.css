@@ -1,0 +1,192 @@
+/* 「三秒台灣」。只有這一頁用，class 都用 ts- 開頭。--k 是把手機放大的字除回來 */
+.ts {
+  position: relative;
+  /* 只有淺色。不寫的話，手機強制深色會把黃色按鈕上的字變成白的 */
+  color-scheme: only light;
+  --sun: #FFC93C; --glow: #FFD35F; --red: #D8402B; --cream: #FFF6E3; --ink: #2B2320; --soft: #6B584C; --paper: #FFFDF6;
+  color: var(--ink); font-family: "Huninn Seconds", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.5; line-break: strict; -webkit-tap-highlight-color: transparent;
+}
+.ts :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
+.ts [tabindex="-1"]:focus { outline: none; }
+:where(.ts) button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+html.ts-lock, html.ts-lock body { overflow: hidden; overscroll-behavior: none; }
+/* 粉圓體只有一種粗細，大字用同色描邊加粗 */
+.ts h1, .ts h2 { -webkit-text-stroke: .035em currentColor; font-weight: 400; }
+.ts-ph { display: inline-block; max-width: 100%; text-wrap: balance; }
+
+.ts-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; padding: .6rem 1.4rem;
+  border: 2px solid var(--ink); border-radius: 1rem; background: var(--paper); color: var(--ink); font-size: 1.125rem; text-decoration: none;
+  transition: background-color .15s, transform .1s;
+}
+.ts-btn:active { transform: translateY(2px); }
+.ts-btn-dark { background: var(--ink); color: var(--cream); }
+.ts-btn-red { width: 100%; min-height: 3.75rem; padding-inline: .6rem; background: var(--red); border-color: var(--red); color: #fff; font-size: min(1.5rem, 8vw); -webkit-text-stroke: .02em currentColor; }
+.ts-btn-gold { width: 100%; min-height: 3.75rem; background: var(--sun); border-color: var(--sun); font-size: 1.5rem; -webkit-text-stroke: .02em currentColor; }
+.ts-btn[aria-disabled="true"], .ts-btn:disabled { opacity: .62; pointer-events: none; }
+@media (hover: hover) {
+  .ts-btn:hover { background: #FFE9B5; }
+  .ts-btn-dark:hover { background: #4A3D37; }
+  .ts-btn-red:hover { background: #BF3421; border-color: #BF3421; }
+  .ts-btn-gold:hover { background: #FFDB7D; border-color: #FFDB7D; }
+}
+.ts-round { flex: none; display: inline-grid; place-items: center; width: clamp(44px, 2.75rem, 13vw); height: clamp(44px, 2.75rem, 13vw); border: 0; border-radius: 50%; background: rgba(255, 253, 246, .88); color: var(--ink); }
+.ts-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.ts-back { min-height: 2.75rem; font-family: inherit; color: inherit; }
+
+/* ─── 玩的時候 ───────────────────────────────────────── */
+.ts-play { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: var(--sun); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ts-play canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+.ts-play canvas:focus-visible { outline: none; }
+.ts-play[data-out] canvas { animation: ts-shake .32s linear; }
+@keyframes ts-shake { 0%, 100% { transform: none; } 15% { transform: translate(-9px, 5px); } 35% { transform: translate(8px, -6px); } 55% { transform: translate(-6px, -4px); } 78% { transform: translate(4px, 3px); } }
+
+.ts-hud { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: .55rem; padding: calc(.5rem + env(safe-area-inset-top)) .8rem 0; pointer-events: none; }
+.ts-hud button { pointer-events: auto; }
+.ts-n { flex: 1; min-width: 0; font-size: calc(2.5rem * var(--k)); line-height: 1.1; font-variant-numeric: tabular-nums; }
+/* 字的外框用陰影疊出來。舊的 Android 不會把描邊畫在字後面，字會整個糊掉 */
+.ts-n, .ts-cmd, .ts-between[data-news] .ts-news, .ts-count, .ts-intro h1 { --e: var(--ink); -webkit-text-stroke: .035em currentColor; text-shadow: .085em 0em var(--e), -.085em 0em var(--e), 0em .085em var(--e), 0em -.085em var(--e), .06em .06em var(--e), -.06em .06em var(--e), .06em -.06em var(--e), -.06em -.06em var(--e), .032em .078em var(--e), -.032em .078em var(--e), .032em -.078em var(--e), -.032em -.078em var(--e), .078em .032em var(--e), -.078em .032em var(--e), .078em -.032em var(--e), -.078em -.032em var(--e); }
+.ts-n, .ts-cmd { color: var(--cream); }
+.ts-cmd {
+  position: absolute; left: 0; right: 0; top: calc(2.9rem + env(safe-area-inset-top)); padding: 0 .8rem; text-align: center; pointer-events: none;
+  font-size: calc(min(4.5rem, 17.5vw, 12vh) * var(--k)); line-height: 1.2; animation: ts-shout .3s cubic-bezier(.2, 1.7, .4, 1);
+}
+.ts-cmd[data-small] { top: calc(3.7rem + env(safe-area-inset-top)); font-size: calc(min(2.125rem, 8.2vw, 6vh) * var(--k)); line-height: 1.32; }
+@keyframes ts-shout { from { transform: scale(1.9); opacity: 0; } to { transform: none; } }
+.ts-fuse { position: absolute; left: 0; right: 0; bottom: 0; height: calc(14px + env(safe-area-inset-bottom)); background: var(--ink); opacity: 0; }
+.ts-fuse[data-on] { opacity: 1; }
+.ts-fuse i { display: block; height: 14px; background: var(--sun); transform-origin: 0 50%; }
+.ts-fuse[data-short] i { background: #FF7A4D; }
+
+/* 關和關中間：報關數 */
+.ts-between { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: min(1.2rem, 2.2vh); padding: 3.5rem 1rem 1.5rem; background: var(--sun); overflow: hidden; pointer-events: none; }
+.ts-between::before, .ts-intro::before, .ts-poster::before { content: ""; position: absolute; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; background: repeating-conic-gradient(var(--glow) 0 10deg, transparent 10deg 20deg); animation: ts-spin 60s linear infinite; }
+@keyframes ts-spin { to { transform: rotate(1turn); } }
+.ts-between > * { position: relative; }
+.ts-news { min-height: 1.3em; font-size: calc(min(2.5rem, 10.5vw, 7vh) * var(--k)); line-height: 1.3; color: var(--ink); -webkit-text-stroke: .035em currentColor; }
+.ts-between[data-news] .ts-news { --e: var(--red); color: var(--cream); animation: ts-shout .3s cubic-bezier(.2, 1.7, .4, 1); }
+.ts-count { color: var(--red); font-size: calc(min(10.5rem, 42vw, 25vh) * var(--k)); line-height: 1; font-variant-numeric: tabular-nums; --e: var(--cream); animation: ts-land .24s cubic-bezier(.2, 1.6, .4, 1); }
+.ts-play[data-phase="ready"] .ts-count { font-size: calc(min(7rem, 30vw, 19vh) * var(--k)); }
+@keyframes ts-land { from { transform: translateY(-1.2rem) scale(1.18); } to { transform: none; } }
+.ts-cat { width: auto; height: min(15rem, 30vh); animation: ts-hop .42s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes ts-hop { from { transform: translateY(0) scaleY(.965); } to { transform: translateY(-9px) scaleY(1.02); } }
+.ts-lives { display: flex; gap: .9rem; }
+.ts-lives img { width: auto; height: min(4.6rem, 10vh); }
+.ts-lives img:nth-child(1) { rotate: -8deg; }
+.ts-lives img:nth-child(3) { rotate: 9deg; }
+.ts-lives img[data-gone] { filter: brightness(0); opacity: .16; }
+.ts-lives img[data-gone][data-now] { animation: ts-fly .55s cubic-bezier(.3, .1, .7, 1); }
+.ts-lives img[data-now]:not([data-gone]) { animation: ts-shout .4s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes ts-fly { from { filter: none; opacity: 1; transform: none; } 99% { filter: none; opacity: 1; transform: translate(40vw, -46vh) rotate(700deg); } to { filter: brightness(0); opacity: .16; transform: none; } }
+
+.ts-paused { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 1.2rem; background: rgba(43, 35, 32, .82); overflow: auto; }
+.ts-paused > div { width: min(100%, 22rem); padding: 1.6rem 1.4rem 1rem; border-radius: 1.5rem; background: var(--paper); text-align: center; }
+.ts-paused h2 { font-size: 1.75rem; line-height: 1.3; }
+.ts-paused p { margin: .4rem 0 1.1rem; font-size: 1.125rem; color: var(--soft); }
+.ts-text { min-height: 2.75rem; margin-top: .4rem; padding: .3rem 1rem; background: none; border: 0; font-size: 1.125rem; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 橫的畫面：指令放左邊 */
+@media (min-aspect-ratio: 11 / 10) {
+  .ts-cmd, .ts-cmd[data-small] { right: auto; top: 50%; width: 33vw; padding: 0 .5rem 0 calc(1rem + env(safe-area-inset-left)); translate: 0 -50%; }
+  .ts-cmd { font-size: calc(min(5.5rem, 7vw, 28.5vw / var(--n, 4)) * var(--k)); }
+  .ts-cmd[data-small] { font-size: calc(min(2.75rem, 2.75vw) * var(--k)); }
+  .ts-between { grid-template: "news cat" auto "count cat" auto "lives cat" auto / auto auto; gap: 1vh 6vw; justify-content: center; padding: 1rem 4rem; }
+  .ts-news { grid-area: news; }
+  .ts-count { grid-area: count; }
+  .ts-lives { grid-area: lives; }
+  .ts-lives img { height: min(4.6rem, 15vh); }
+  .ts-cat { grid-area: cat; align-self: center; height: min(26rem, 66vh); }
+}
+
+/* ─── 開頭 ───────────────────────────────────────────── */
+.ts-intro { position: relative; display: grid; grid-template: auto minmax(15rem, 1fr) auto / minmax(0, 1fr); min-height: calc(100vh - 4rem); background: var(--sun); overflow: hidden; }
+@supports (height: 1svh) { .ts-intro { min-height: calc(100svh - 4rem); } }
+.ts-intro[data-torn] { grid-template-rows: auto minmax(8rem, 1fr) auto; }
+.ts-intro-top { position: relative; z-index: 2; width: 100%; max-width: 40rem; margin: 0 auto; padding: .35rem 1.1rem 0; }
+.ts-intro h1 { color: var(--red); font-size: calc(min(21vw, 7.5rem) * var(--k)); line-height: 1.12; white-space: nowrap; --e: var(--cream); }
+.ts-intro-top > p { margin-top: .2rem; font-size: clamp(1.1875rem, 5vw, 1.5rem); }
+.ts-poster { position: relative; container-type: size; width: 100%; max-width: 34rem; margin: 0 auto; }
+.ts-poster::before { display: none; }
+.ts-poster img { position: absolute; left: 50%; bottom: 0; width: auto; height: min(calc(100cqh - 12px), 96cqw); translate: -50% 0; animation: ts-run .46s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes ts-run { from { transform: rotate(-3.5deg); } to { transform: rotate(3deg) translateY(-10px); } }
+.ts-intro-panel { position: relative; z-index: 3; padding: .7rem 1.1rem 1.5rem; text-align: center; }
+.ts-intro-panel .ts-btn { max-width: 24rem; }
+.ts-intro-panel p { margin-top: .7rem; font-size: 1.0625rem; line-height: 1.6; }
+.ts-intro-panel span { display: block; }
+.ts-intro-panel .ts-torn { max-width: 24rem; margin: 0 auto .6rem; padding: .4rem .9rem .5rem; border-radius: 1rem; background: var(--cream); }
+.ts-intro-panel .ts-torn span { display: inline-block; }
+.ts-intro-panel .ts-intro-best { margin-top: .2rem; color: #A82A18; }
+
+/* ─── 結果 ───────────────────────────────────────────── */
+.ts-result { min-height: calc(100vh - 4rem); padding: .35rem 1.1rem 3rem; background: #FFF3D6; }
+.ts-row, .ts-cols { max-width: 62rem; margin: 0 auto; }
+.ts-result .ts-round { background: #fff; }
+.ts-cols { display: grid; gap: 1.6rem; margin-top: .3rem; }
+/* 卡片讓一點高度出來，第一眼就看得到下面的按鈕 */
+.ts-cardbox { --room: calc(100vh - 13rem); position: relative; width: min(100%, max(15rem, var(--room) * .75)); margin: 0 auto; aspect-ratio: 3 / 4; display: grid; place-items: center; border-radius: 1.25rem; background: var(--sun); overflow: hidden; }
+@supports (height: 1svh) { .ts-cardbox { --room: calc(100svh - 13rem); } }
+/* 螢幕太矮的時候，按鈕黏在下面，不用捲就按得到 */
+.ts-cardside > .ts-btn-red { position: sticky; bottom: .7rem; z-index: 2; margin-top: .8rem; }
+.ts-cardbox img { display: block; width: 100%; height: 100%; }
+.ts-cardbox p { padding: 1.5rem; font-size: 1.125rem; }
+.ts-cardside { width: 100%; max-width: 27rem; margin: 0 auto; }
+.ts-cardbtns { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .6rem; }
+.ts-cardbtns .ts-btn { padding-inline: .6rem; }
+.ts-note { scroll-margin-block: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-top: .35rem; color: var(--soft); font-size: 1rem; overflow-wrap: anywhere; }
+.ts-note button, .ts-note a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0; background: none; border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.ts-story { min-width: 0; }
+.ts-story h1 { font-size: clamp(2.5rem, 11.5vw, 3.75rem); line-height: 1.2; overflow-wrap: anywhere; }
+.ts-story h1 small { display: block; margin-bottom: .1rem; font-size: 1.125rem; color: var(--soft); -webkit-text-stroke: 0; }
+.ts-guest h1 { font-size: clamp(2rem, 9vw, 3rem); }
+.ts-how { margin-top: .25rem; font-size: 1.25rem; }
+.ts-next { margin-top: .25rem; font-size: 1.125rem; }
+.ts-best { margin-top: .9rem; font-size: 1.125rem; color: var(--soft); }
+.ts-best[data-new] span { display: inline-block; padding: .25rem .9rem; border-radius: 99px; background: var(--sun); color: var(--ink); }
+.ts-rival { margin-top: .5rem; font-size: 1.125rem; }
+.ts-story h2 { margin-top: 1.8rem; font-size: 1.375rem; line-height: 1.35; }
+.ts-hint { margin-top: .9rem; color: var(--soft); font-size: 1.0625rem; }
+.ts-fails, .ts-levels { margin: .6rem 0 0; padding: 0; list-style: none; }
+.ts-fails li { display: grid; grid-template-columns: 5.6rem 1fr; gap: 0 .8rem; align-items: baseline; padding: .65rem .9rem; border-radius: .9rem; background: #fff; font-size: 1.0625rem; }
+.ts-fails li + li { margin-top: .45rem; }
+.ts-fails b { font-weight: 400; color: var(--soft); }
+.ts-fails li[data-last] { background: var(--red); color: #fff; }
+.ts-fails li[data-last] b { color: #FFE3B0; }
+.ts-levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem .55rem; }
+.ts-levels li { min-width: 0; color: var(--soft); font-size: .9375rem; line-height: 1.3; text-align: center; }
+.ts-levels li[data-got] { color: var(--ink); }
+.ts-levels canvas, .ts-levels i { display: block; width: 100%; aspect-ratio: 4 / 5; margin-bottom: .3rem; border-radius: .8rem; }
+.ts-levels i { display: grid; place-items: center; background: #F2DDAE; color: #A98D55; font-style: normal; font-size: 1.75rem; }
+/* LINE 的小視窗：貓讓一點高度，「開始」整顆都看得到 */
+@media (max-height: 600px) and (orientation: portrait) {
+  .ts-intro:not([data-torn]) { grid-template-rows: auto minmax(12.4rem, 1fr) auto; }
+}
+@media (max-height: 540px) and (orientation: portrait) {
+  .ts-intro:not([data-torn]) { grid-template-rows: auto minmax(9.5rem, 1fr) auto; }
+  .ts-intro[data-torn] { grid-template-rows: auto minmax(5.5rem, 1fr) auto; }
+}
+@media (min-width: 820px) {
+  .ts-intro-top { text-align: center; }
+  .ts-cols { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .ts-cardside { position: sticky; top: 1rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .ts-intro { grid-template: "top poster" auto "panel poster" 1fr / minmax(0, 1fr) minmax(0, 1fr); min-height: 17rem; }
+  .ts-intro-top { grid-area: top; padding-bottom: .3rem; }
+  .ts-intro h1 { font-size: min(3.6rem, 9vw); }
+  .ts-intro-top > p { margin-top: 0; font-size: 1.0625rem; line-height: 1.35; }
+  .ts-intro-panel { padding-top: .3rem; }
+  .ts-intro[data-torn] .ts-intro-top > p { display: none; }
+  .ts-intro-panel .ts-btn { min-height: 3.25rem; }
+  .ts-poster { grid-area: poster; min-height: 17rem; }
+  .ts-intro-panel { grid-area: panel; }
+  .ts-cols { grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .ts-cardbtns { grid-template-columns: 1fr; }
+  .ts-story h1 { font-size: 2.25rem; }
+  .ts-story h1 small { margin-bottom: 0; }
+  .ts-cardbox { width: min(100%, max(11rem, var(--room) * .9)); }
+  .ts-best { margin-top: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts *, .ts *::before, .ts *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

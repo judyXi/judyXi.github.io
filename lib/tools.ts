@@ -54,6 +54,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/three-seconds",
+    name: "三秒台灣",
+    tag: "小遊戲",
+    help: "戳珍奶、追垃圾車、不回老闆訊息，你能撐幾關？",
+    intro: "台灣人每天在做的事，每件只給你三秒，而且越來越快。",
+    size: "16 件小事",
+    time: "約 1 分鐘",
+    cta: "開始",
+    image: { src: "/images/three-seconds/share.png", alt: "穿著藍白拖的布偶貓，一手珍奶、一手垃圾，正在趕路" },
+  },
+  {
+    added: "2026-12-23",
     href: "/offering-cat",
     name: "神明還沒吃完",
     tag: "小遊戲",
