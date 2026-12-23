@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { GAME_TITLE, GAME_URL } from "./game";
+import PreloadImages from "@/components/PreloadImages";
+import { FIRST } from "./art";
 import OfferingCat from "./OfferingCat";
 import "./font.css";
 import "./offering-cat.css";
@@ -22,5 +24,10 @@ export const metadata: Metadata = {
 };
 
 export default function OfferingCatPage() {
-  return <OfferingCat />;
+  return (
+    <>
+      <PreloadImages src={FIRST} />
+      <OfferingCat />
+    </>
+  );
 }
