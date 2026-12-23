@@ -18,8 +18,9 @@ const TONE_CLASS: Record<Tone, string> = {
 };
 
 function statusOf(p: ServicePackage) {
-  if (p.id === "A" && SERVICES_SETTINGS.formKitVerifiedOnGoogle) {
-    return p.status.map((s) => (s.tone === "todo" ? { label: "已在 Google 帳號實際跑過", tone: "ok" as Tone } : s));
+  if (p.verified && SERVICES_SETTINGS.formKitVerifiedOnGoogle) {
+    const done = p.status.map((s) => (s.tone === "todo" ? { label: "已在 Google 帳號實際跑過", tone: "ok" as Tone } : s));
+    return [...done, { label: p.verified.todo, tone: "todo" as Tone }];
   }
   return p.status;
 }
@@ -118,6 +119,9 @@ export default function ServicesPage() {
                   <h3 className="mb-2 font-heading text-xl font-bold text-[#2D3A31]">怎麼算完成</h3>
                   <p className="!mb-0">{p.accept}</p>
                   {p.extra && <p className="!mt-2 !mb-0 text-base text-muted">{p.extra}</p>}
+                  {p.verified && SERVICES_SETTINGS.formKitVerifiedOnGoogle && (
+                    <p className="!mt-2 !mb-0 text-base text-muted">{p.verified.note}</p>
+                  )}
                 </div>
               </div>
 

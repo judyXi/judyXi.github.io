@@ -6,9 +6,10 @@ export const SERVICES_SETTINGS = {
   //   false：只寫「依範圍報價」和費用怎麼估（2026-12-22 三個價格都還是內部估價，先關著）
   //   true ：每個套餐多一行下面 price 寫的參考價
   showPrices: false,
-  // ★ A 套餐的 Apps Script 用 Google 測試帳號實際跑過 3 筆之後，改成 true
-  //   頁面上「Google 帳號實機驗收：合作時做」會換成「已在 Google 帳號實際跑過」
-  formKitVerifiedOnGoogle: false,
+  // ★ A 套餐的 Apps Script 在真的 Google 帳號跑過 3 筆團購訂單（2026-12-23，46 項全對），所以是 true
+  //   頁面上「Google 帳號實機驗收：合作時做」會換成「已在 Google 帳號實際跑過」，再加下面 A 的 verified 那兩句
+  //   還沒在真帳號測：真的寄信、客人不登入填表單、每週自動出報表、預約版。測過一項，就改 verified 的字
+  formKitVerifiedOnGoogle: true,
 };
 
 export type Tone = "ok" | "sim" | "todo";
@@ -30,6 +31,7 @@ export interface ServicePackage {
   price: string; // showPrices 為 true 才顯示
   accept: string; // 怎麼算完成
   extra?: string; // 補充說明
+  verified?: { note: string; todo: string }; // 只有 A 用：實際跑過什麼、還有哪些合作時才測
   demos: ServiceDemo[];
   status: { label: string; tone: Tone }[];
   image: { src: string; alt: string };
@@ -61,6 +63,10 @@ export const PACKAGES: ServicePackage[] = [
     ],
     price: "參考起價 NT$4,500，依範圍報價",
     accept: "用 3 筆測試資料走完整個流程，每一步都出現該有的結果才算完成。含 2 次修改。",
+    verified: {
+      note: "團購版用 3 筆假訂單在真的 Google 帳號跑過：自動記進試算表、算金額、超過限量排候補、整理備貨表，結果都對。真的把信寄出去、客人不登入也能填表單、每週自動出報表，還有預約版，都還沒在真帳號測，會先在你的帳號測好再啟用。",
+      todo: "寄信、每週自動報表：合作時測",
+    },
     demos: [
       { label: "試試團購接單", href: "/demos/form-kit/index.html?s=groupbuy", note: "午後小烤箱：截單、限量、取貨點、對帳" },
       { label: "試試美甲預約", href: "/demos/form-kit/index.html?s=booking", note: "初晴美甲：時段名額、公休日、提醒信" },
