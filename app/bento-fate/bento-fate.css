@@ -1,0 +1,349 @@
+/* 「便當命盤」。只有這一頁用，class 都用 bf- 開頭。--k 是把手機放大的字除回來 */
+.bf {
+  position: relative;
+  /* 只有淺色。不寫的話，手機強制深色會把紅色按鈕上的字變成黑的 */
+  color-scheme: only light;
+  --wall: #BFE3D3; --tile: #AAD5C2; --red: #CF3A27; --sun: #FFD15C; --cream: #FFF7E6; --ink: #33251D; --soft: #6A5648; --paper: #FFFDF7; --steel: #C9D3D6; --steel-dark: #93A3A9; --table: #F1E7D2;
+  color: var(--ink); font-family: "Huninn Bento", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.5; line-break: strict; -webkit-tap-highlight-color: transparent;
+}
+.bf :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
+.bf [tabindex="-1"]:focus { outline: none; }
+:where(.bf) button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+:where(.bf) button:disabled { cursor: default; }
+html.bf-lock, html.bf-lock body { overflow: hidden; overscroll-behavior: none; }
+/* 粉圓體只有一種粗細，大字用同色描邊加粗 */
+.bf h1, .bf h2 { -webkit-text-stroke: .035em currentColor; font-weight: 400; }
+.bf b { font-weight: 400; }
+.bf-ph { display: inline-block; max-width: 100%; text-wrap: balance; }
+
+.bf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; padding: .6rem 1.4rem;
+  border: 2px solid var(--ink); border-radius: 1rem; background: var(--paper); color: var(--ink); font-size: 1.125rem; text-decoration: none;
+  transition: background-color .15s, transform .1s;
+}
+.bf-btn:active { transform: translateY(2px); }
+.bf-btn-dark { background: var(--ink); color: var(--cream); }
+.bf-btn-red { width: 100%; min-height: 3.75rem; padding-inline: .6rem; background: var(--red); border-color: var(--red); color: #fff; font-size: min(1.5rem, 8vw); -webkit-text-stroke: .02em currentColor; }
+.bf-btn[aria-disabled="true"], .bf-btn:disabled { opacity: .62; pointer-events: none; }
+@media (hover: hover) {
+  .bf-btn:hover { background: #FFEFC9; }
+  .bf-btn-dark:hover { background: #55433A; }
+  .bf-btn-red:hover { background: #B42F1E; border-color: #B42F1E; }
+}
+.bf-round { flex: none; display: inline-grid; place-items: center; width: clamp(44px, 2.75rem, 13vw); height: clamp(44px, 2.75rem, 13vw); border: 0; border-radius: 50%; background: rgba(255, 253, 247, .9); color: var(--ink); }
+.bf-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.bf-back { min-height: 2.75rem; font-family: inherit; color: inherit; }
+.bf-text { min-height: 2.75rem; margin-top: .4rem; padding: .3rem 1rem; background: none; border: 0; font-size: 1.125rem; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 自助餐的磁磚牆、磨石子桌面。開頭、夾菜、結果共用 */
+.bf-play, .bf-intro { background-color: var(--wall); background-image: linear-gradient(var(--tile) 2px, transparent 2px), linear-gradient(90deg, var(--tile) 2px, transparent 2px); background-size: 2.5rem 2.5rem; background-position: 50% 0; }
+.bf-play::after, .bf-intro::after {
+  content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; background: var(--table)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23CF3A27' opacity='.42'%3E%3Cpath d='M14 20l7-4 4 6-6 5zM88 66l8 2-2 7-7-1zM44 104l5-5 6 4-5 5z'/%3E%3C/g%3E%3Cg fill='%235B9C84' opacity='.5'%3E%3Cpath d='M62 12l8 1 1 7-8 2zM22 74l5-6 7 4-3 7zM104 28l6 3-3 6-6-2z'/%3E%3C/g%3E%3Cg fill='%23B99A6B' opacity='.55'%3E%3Cpath d='M40 44l9-2 3 7-9 4zM72 92l6-5 6 6-7 5zM8 52l5 1 1 5-6 1zM98 104l7-3 4 6-7 3z'/%3E%3C/g%3E%3Cg fill='%2333251D' opacity='.3'%3E%3Cpath d='M76 40l4-2 3 4-5 2zM30 8l4 1-1 4-4-1zM58 74l4-3 3 4-4 2zM114 82l4 1-1 4-4-1z'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 7.5rem;
+}
+
+/* ─── 夾菜 ───────────────────────────────────────────── */
+/* --u 平常就是 1rem。系統字級調很大的時候最多放到這樣，便當盒才不會被擠掉 */
+.bf-play { --u: min(1rem, max(16px, 5vmin)); position: fixed; inset: 0; z-index: 60; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.bf-play[data-zoomed], .bf-play[data-zoomed] * { touch-action: pinch-zoom; }
+.bf-play img { pointer-events: none; }
+.bf-play::after { top: var(--desk); }
+.bf-play, .bf-stage { --boss: clamp(calc(5.25 * var(--u)), 19vh, calc(11 * var(--u))); --tray: clamp(calc(3.625 * var(--u)), 11.4vh, calc(6.5 * var(--u))); --pad: calc(.55 * var(--u)); --desk: calc(var(--boss) + 2 * var(--tray) + 3 * var(--pad)); }
+@supports (height: 1dvh) { .bf-play, .bf-stage { --boss: clamp(calc(5.25 * var(--u)), 19dvh, calc(11 * var(--u))); --tray: clamp(calc(3.625 * var(--u)), 11.4dvh, calc(6.5 * var(--u))); } }
+.bf-stage { position: relative; z-index: 1; display: grid; grid-template: var(--boss) auto minmax(0, 1fr) auto / minmax(0, 1fr); grid-template-areas: "boss" "counter" "table" "foot"; width: min(100%, max(calc(32 * var(--u)), 52vh)); height: 100%; margin: 0 auto; }
+
+.bf-boss { grid-area: boss; position: relative; }
+.bf-cat { position: absolute; left: 1.5%; bottom: 0; width: calc(var(--boss) * 1.06); height: calc(var(--boss) * .98); overflow: hidden; }
+.bf-cat img { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; }
+.bf-cat img[data-on] { opacity: 1; animation: bf-nod .24s cubic-bezier(.3, 1.7, .5, 1); transform-origin: 50% 60%; }
+.bf-cat[data-mood="shock"] img[data-on] { animation: bf-jump .36s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bf-nod { from { transform: translateY(5%) scale(.97); } to { transform: none; } }
+@keyframes bf-jump { 0% { transform: translateY(12%); } 45% { transform: translateY(-5%); } 100% { transform: none; } }
+.bf-say {
+  position: absolute; left: calc(1.5% + var(--boss) * 1.06 + calc(.5 * var(--u))); bottom: min(calc(.7 * var(--u)), 3vw); z-index: 2; width: max-content; max-width: calc(98.5% - var(--boss) * 1.06 - calc(1.2 * var(--u))); padding: min(calc(.3 * var(--u)), 1.4vw) calc(.8 * var(--u)) min(calc(.4 * var(--u)), 1.8vw); border-radius: calc(1.1 * var(--u)); background: #fff;
+  font-size: calc(min(calc(1.1875 * var(--u)), 5vw) * var(--k)); line-height: 1.32; text-wrap: balance; animation: bf-pop .2s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 0 80%;
+}
+.bf-say::before { content: ""; position: absolute; left: calc(-.6 * var(--u)); bottom: calc(.75 * var(--u)); border: calc(.45 * var(--u)) solid transparent; border-right: calc(.8 * var(--u)) solid #fff; border-left: 0; }
+@keyframes bf-pop { from { transform: scale(.85); opacity: 0; } to { transform: none; } }
+.bf-hud { position: absolute; z-index: 3; right: calc(.7 * var(--u)); top: calc(calc(.5 * var(--u)) + env(safe-area-inset-top)); display: flex; gap: calc(.45 * var(--u)); }
+.bf-hud .bf-round { width: 44px; height: 44px; }
+/* 後面排隊的 */
+.bf-queue { position: absolute; left: calc(1.5% + var(--boss) * 1.06 + calc(.4 * var(--u))); right: calc(8 * var(--u)); top: calc(calc(.55 * var(--u)) + env(safe-area-inset-top)); display: grid; grid-template: 100% / repeat(4, minmax(0, calc(1.9 * var(--u)))); height: min(calc(2.5 * var(--u)), 10vw); }
+.bf-queue img { width: auto; max-width: none; height: 100%; opacity: 0; transform: translateX(calc(1.4 * var(--u))); }
+.bf-queue img[data-here] { opacity: 1; transform: none; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), opacity .15s; }
+
+.bf-counter { grid-area: counter; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--pad); padding: var(--pad) calc(.6 * var(--u)); background: var(--steel); border-top: 4px solid #E9EFF1; box-shadow: inset 0 -5px 0 var(--steel-dark); }
+.bf-tray { position: relative; display: block; height: var(--tray); padding: 0; border: 0; border-radius: calc(.8 * var(--u)); background: #EEF3F4; box-shadow: 0 2px 0 var(--steel-dark); overflow: hidden; touch-action: none; }
+.bf-pan { position: absolute; inset: 4px 4px calc(1.35 * var(--u)); border-radius: calc(.6 * var(--u)); background: #A9B6BB; overflow: hidden; container-type: size; }
+.bf-pan img { position: absolute; width: max(72cqw, 92cqh); max-width: none; height: auto; }
+.bf-pan img:nth-child(1) { left: -10%; top: -8%; transform: scaleX(-1) rotate(-6deg); }
+.bf-pan img:nth-child(2) { right: -11%; top: 0; transform: rotate(7deg); }
+.bf-pan img:nth-child(3) { left: 14%; bottom: -16%; }
+.bf-pan img:nth-child(4) { display: none; }
+/* 盤子越高，菜要堆越滿 */
+@container (max-aspect-ratio: 13 / 10) {
+  .bf-pan img { width: 104cqw; }
+  .bf-pan img:nth-child(3) { left: 2%; }
+}
+@container (max-aspect-ratio: 1 / 1) {
+  .bf-pan img { width: 98cqw; }
+  .bf-pan img:nth-child(1) { left: -16%; top: -4%; }
+  .bf-pan img:nth-child(2) { right: -18%; top: 15%; }
+  .bf-pan img:nth-child(3) { left: -14%; top: 40%; bottom: auto; }
+  .bf-pan img:nth-child(4) { display: block; right: -14%; bottom: -9%; transform: rotate(-4deg) scaleX(-1); }
+}
+/* 雞腿要看得到骨頭，才不會像別的炸物：一隻朝右、一隻朝左，都不切掉。盤子高就疊三隻 */
+.bf-tray[data-food="drum"] .bf-pan img { width: min(76cqw, 104cqh); }
+.bf-tray[data-food="drum"] .bf-pan img:is(:nth-child(1), :nth-child(4)) { display: none; }
+.bf-tray[data-food="drum"] .bf-pan img:nth-child(2) { left: 3%; right: auto; top: 1%; transform: rotate(-16deg); }
+.bf-tray[data-food="drum"] .bf-pan img:nth-child(3) { left: auto; right: 2%; top: auto; bottom: 0; transform: scaleX(-1) rotate(4deg); }
+@container (max-aspect-ratio: 1 / 1) {
+  .bf-tray[data-food="drum"] .bf-pan img { width: 92cqw; }
+  .bf-tray[data-food="drum"] .bf-pan img:nth-child(1) { display: block; left: 0; top: -2%; transform: scaleX(-1) rotate(-14deg); }
+  .bf-tray[data-food="drum"] .bf-pan img:nth-child(2) { left: 2%; top: 26%; transform: rotate(-14deg); }
+  .bf-tray[data-food="drum"] .bf-pan img:nth-child(3) { right: 1%; bottom: -1%; transform: scaleX(-1) rotate(-14deg); }
+}
+.bf-tag { position: absolute; left: 0; right: 0; bottom: 0; height: calc(1.3 * var(--u)); display: grid; place-items: center; font-size: calc(min(calc(1 * var(--u)), 4vw) * var(--k)); line-height: 1.3; white-space: nowrap; }
+.bf-tray[data-held], .bf-pot[data-held] { transform: translateY(3px); box-shadow: none; background: var(--sun); }
+.bf-play[data-full] .bf-tray { filter: saturate(.45); }
+
+.bf-table { grid-area: table; display: grid; place-items: center; min-height: 0; container-type: size; }
+/* 宮名的大小跟著便當盒走，不是跟著畫面走，橫放時才不會擠出格子 */
+.bf-box { container-type: inline-size; position: relative; width: min(100cqw - calc(1.3 * var(--u)), (100cqh - calc(1.1 * var(--u))) * 1.5, calc(40 * var(--u))); aspect-ratio: 3 / 2; }
+/* 比盒子高一點，畫得下盒子底下的影子 */
+.bf-box canvas { position: absolute; left: 0; top: 0; width: 100%; height: 102.5%; }
+.bf-cell { position: absolute; display: grid; align-content: center; justify-items: center; padding: 0; border: 0; border-radius: 19% / 15.6%; background: none; line-height: 1.25; white-space: nowrap; }
+.bf-cell[data-cell="ming"] { border-radius: 4.5% / 13%; }
+.bf-cell b { font-size: calc(min(calc(1.0625 * var(--u)), 4.7cqw) * var(--k)); -webkit-text-stroke: .02em currentColor; }
+.bf-cell span { color: var(--soft); font-size: calc(min(calc(.875 * var(--u)), 3.8cqw) * var(--k)); }
+.bf-cell[data-cell="ming"]:not([data-has]) b, .bf-cell[data-cell="ming"]:not([data-has]) span { padding: .05em .7em; background: rgba(255, 253, 247, .94); }
+.bf-cell[data-cell="ming"]:not([data-has]) b { border-radius: .7em .7em 0 0; font-size: calc(min(calc(1.25 * var(--u)), 5.7cqw) * var(--k)); }
+.bf-cell[data-cell="ming"]:not([data-has]) span { border-radius: .7em; margin-top: -1px; }
+.bf-cell[data-has] { align-content: end; padding-bottom: calc(.3 * var(--u)); }
+.bf-cell[data-has] b { padding: .02em .55em .08em; border-radius: 99px; background: var(--ink); color: var(--cream); font-size: calc(min(calc(.875 * var(--u)), 3.8cqw) * var(--k)); -webkit-text-stroke: 0; }
+.bf-cell[data-has] span { display: none; }
+.bf-cell[data-cell="ming"][data-has] { justify-items: start; padding: 0 0 calc(.4 * var(--u)) calc(.45 * var(--u)); }
+/* 夾著菜的時候，五格一起亮，看得出來要放哪裡 */
+.bf-play[data-held] .bf-cell:not([data-hot]) { box-shadow: inset 0 0 0 2.5px rgba(207, 58, 39, .4); animation: bf-here .7s ease-in-out infinite alternate; }
+@keyframes bf-here { to { box-shadow: inset 0 0 0 4px rgba(207, 58, 39, .85); } }
+.bf-play:not([data-phase="play"]) .bf-cell span { visibility: hidden; }
+
+.bf-foot { grid-area: foot; display: grid; grid-template-columns: calc(5.4 * var(--u)) 1fr; gap: calc(.6 * var(--u)); padding: 0 calc(.7 * var(--u)) calc(calc(.7 * var(--u)) + env(safe-area-inset-bottom)); }
+.bf-pot { position: relative; min-height: calc(3.5 * var(--u)); padding: 0; border: 0; border-radius: calc(1 * var(--u)); background: #EEF3F4; box-shadow: 0 2px 0 var(--steel-dark); font-size: calc(min(calc(1 * var(--u)), 4.8vw) * var(--k)); overflow: hidden; touch-action: none; }
+.bf-pot img { position: absolute; left: calc(-.2 * var(--u)); bottom: calc(-.15 * var(--u)); width: calc(2.95 * var(--u)); }
+.bf-pot span { position: absolute; right: calc(.5 * var(--u)); bottom: calc(.3 * var(--u)); }
+.bf-close { min-height: calc(3.5 * var(--u)); font-size: calc(min(calc(1.5 * var(--u)), 6.4vw) * var(--k)); }
+.bf-close:disabled { opacity: 1; }
+.bf-close em { min-width: 1.5em; padding: 0 .3em; border-radius: 99px; background: #fff; color: var(--red); font-style: normal; font-variant-numeric: tabular-nums; }
+
+/* 夾子和夾起來的那一把。位置是菜的正中間 */
+/* 在菜的上面、阿姨的話和按鈕的下面，提示才不會被夾子擋住 */
+.bf-hand { position: fixed; z-index: 1; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform; }
+.bf-hand[data-on] { opacity: 1; }
+.bf-clump { position: absolute; left: 0; top: 0; width: var(--w, 60px); max-width: none; transform: translate(-50%, -50%); animation: bf-grow .16s cubic-bezier(.3, 1.9, .5, 1); transition: width .12s; }
+@keyframes bf-grow { from { transform: translate(-50%, -50%) scale(.82); } to { transform: translate(-50%, -50%); } }
+.bf-tool { position: absolute; left: 0; bottom: calc(-1.1 * var(--u)); width: calc(3.6 * var(--u)); max-width: none; transform: translateX(-50%); }
+.bf-hand[data-sauce] .bf-tool { width: calc(5.6 * var(--u)); bottom: calc(-2 * var(--u)); transform: translateX(-38%); }
+.bf-hand[data-n="5"] { animation: bf-tremble .12s linear infinite; }
+@keyframes bf-tremble { 0%, 100% { margin-left: -1.5px; } 50% { margin-left: 1.5px; } }
+
+/* 阿姨看一眼 */
+.bf-look { position: absolute; inset: 0; z-index: 5; display: flex; justify-content: center; align-items: flex-end; background: var(--sun); overflow: hidden; animation: bf-in .12s; }
+.bf-look::before { content: ""; position: absolute; left: 50%; top: 52%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; background: repeating-conic-gradient(#FFD15C 0 7deg, #F6BC3C 7deg 14deg); }
+.bf-look img { position: relative; flex: none; width: min(116vw, 92vh, calc(44 * var(--u))); max-width: none; height: auto; animation: bf-lean 1.5s cubic-bezier(.16, 1, .3, 1) both; transform-origin: 50% 100%; }
+.bf-look p { position: absolute; left: 50%; top: calc(8vh + env(safe-area-inset-top)); padding: calc(.2 * var(--u)) calc(1.4 * var(--u)) calc(.3 * var(--u)); border-radius: 99px; background: #fff; font-size: calc(min(calc(2 * var(--u)), 8vw) * var(--k)); white-space: nowrap; transform: translateX(-50%); animation: bf-in .3s .1s both; }
+@keyframes bf-lean { 0% { transform: translateY(70%) scale(.8); } 28% { transform: translateY(3%) scale(1); } 100% { transform: translateY(0) scale(1.1); } }
+@keyframes bf-in { from { opacity: 0; } }
+
+/* 蓋起來、綁橡皮筋、寫價錢 */
+.bf-lid { position: absolute; inset: -1.2% -.8% -.8%; border-radius: 8% / 12%; background: #E3B679; box-shadow: inset 0 0 0 calc(.3 * var(--u)) #D29F5D, inset 0 0 0 calc(.75 * var(--u)) #EAC48F, 0 calc(.35 * var(--u)) 0 #A8733C; opacity: 0; display: grid; place-items: center; pointer-events: none; }
+.bf-play:is([data-phase="lid"], [data-phase="price"], [data-phase="done"]) .bf-lid { opacity: 1; }
+.bf-play[data-phase="lid"] .bf-lid { animation: bf-lid .34s cubic-bezier(.4, 0, .7, 1) both; }
+@keyframes bf-lid { 0% { transform: translateY(-120%) rotate(-7deg); } 72% { transform: translateY(0) scale(1.02); } 86% { transform: scale(.985); } 100% { transform: none; } }
+.bf-box[data-jam] .bf-lid { animation: bf-jam 1.4s linear both !important; }
+@keyframes bf-jam {
+  0% { transform: translateY(-120%) rotate(-7deg); } 16% { transform: translateY(0) scale(.99); } 24% { transform: translateY(-16%) rotate(4deg); } 40% { transform: translateY(-15%) rotate(3deg); } 48% { transform: translateY(0) scale(.98); }
+  56% { transform: translateY(-11%) rotate(-3deg); } 74% { transform: translateY(-10%) rotate(-3deg); } 84% { transform: translateY(0) scale(.97); } 100% { transform: none; }
+}
+.bf-lid i { position: absolute; left: -1.2%; right: -1.2%; top: 74%; height: calc(.55 * var(--u)); border-radius: 99px; background: var(--red); box-shadow: 0 2px 0 #9C2818; transform: scaleX(0); }
+.bf-play[data-phase="lid"] .bf-lid i { animation: bf-band .22s .42s cubic-bezier(.2, 2.2, .4, 1) both; }
+.bf-box[data-jam] .bf-lid i { animation-delay: 1.5s !important; }
+.bf-play:is([data-phase="price"], [data-phase="done"]) .bf-lid i { transform: none; }
+@keyframes bf-band { from { transform: scaleX(0) scaleY(3); } to { transform: none; } }
+.bf-lid b { margin-top: -9%; font-size: min(30cqw, calc(9 * var(--u))); line-height: 1; -webkit-text-stroke: .05em currentColor; rotate: -5deg; animation: bf-write .3s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes bf-write { from { transform: scale(1.7); opacity: 0; } to { transform: none; } }
+
+.bf-paused { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 1.2rem; background: rgba(51, 37, 29, .82); overflow: auto; touch-action: auto; }
+.bf-paused > div { width: min(100%, 22rem); padding: 1.6rem 1.4rem 1rem; border-radius: 1.5rem; background: var(--paper); text-align: center; }
+.bf-paused h2 { font-size: 1.75rem; line-height: 1.3; }
+.bf-paused p { text-wrap: balance; margin: .4rem 0 1.1rem; font-size: 1.125rem; color: var(--soft); }
+
+/* 橫的畫面：菜在左邊，便當在右邊 */
+@media (min-aspect-ratio: 11 / 10) {
+  .bf-play, .bf-stage { --boss: clamp(calc(5 * var(--u)), 28vh, calc(17 * var(--u))); --tray: clamp(calc(4 * var(--u)), calc((100vh - var(--boss) - 3 * var(--pad) - 4px) / 2), calc(13 * var(--u))); --desk: var(--boss); }
+  .bf-stage { grid-template: var(--boss) minmax(0, 1fr) auto / minmax(0, 1.08fr) minmax(0, 1fr); grid-template-areas: "boss table" "counter table" "counter foot"; width: min(100%, calc(72 * var(--u))); }
+  .bf-counter { align-self: start; border-radius: 0 0 calc(1.2 * var(--u)) 0; }
+  .bf-hud { right: calc(calc(.7 * var(--u)) + env(safe-area-inset-right)); }
+  .bf-queue { right: calc(1 * var(--u)); height: calc(2.5 * var(--u)); }
+  .bf-table { padding-top: calc(3.6 * var(--u)); }
+  .bf-foot { padding-top: calc(.3 * var(--u)); }
+  .bf-say { font-size: calc(min(calc(1.1875 * var(--u)), 2.6vw) * var(--k)); }
+}
+
+/* 很矮的橫放（舊手機在 LINE 裡面）：格子裡只留宮名，按鈕矮一點，便當盒大一點 */
+@media (min-aspect-ratio: 11 / 10) and (max-height: 300px) {
+  .bf-cell span { display: none; }
+  .bf-cell b, .bf-cell[data-has] b { font-size: calc(6cqw * var(--k)); }
+  .bf-cell[data-has] b { padding-inline: .35em; }
+  .bf-table { padding-top: calc(3.35 * var(--u)); }
+  .bf-pot, .bf-close { min-height: 44px; padding-block: 0; }
+  .bf-pot img { bottom: 0; width: calc(2.1 * var(--u)); }
+  .bf-tag { font-size: calc(.875 * var(--u) * var(--k)); }
+}
+
+/* 電腦的大畫面：按鈕不要掉到最底下去 */
+@media (min-aspect-ratio: 11 / 10) and (min-height: 760px) {
+  .bf-stage { height: calc(45 * var(--u)); }
+}
+@media (min-aspect-ratio: 11 / 10) and (min-height: 940px) {
+  .bf-play, .bf-stage { --boss: calc(20 * var(--u)); }
+  .bf-stage { width: min(100%, calc(86 * var(--u))); height: calc(50 * var(--u)); }
+}
+
+/* ─── 開頭 ───────────────────────────────────────────── */
+.bf-intro { position: relative; display: grid; grid-template: auto minmax(min(15rem, 37vh), 1fr) auto / minmax(0, 1fr); min-height: calc(100vh - 4rem); overflow: hidden; }
+@supports (height: 1svh) { .bf-intro { min-height: calc(100svh - 4rem); } }
+.bf-intro::after { height: 6rem; }
+.bf-intro[data-torn] { grid-template-rows: auto minmax(8rem, 1fr) auto; }
+.bf-intro-top { position: relative; z-index: 2; width: 100%; max-width: 40rem; margin: 0 auto; padding: .35rem 1.1rem 0; }
+.bf-intro h1 {
+  --e: var(--cream); color: var(--red); font-size: calc(min(21.5vw, 7.75rem) * var(--k)); line-height: 1.12; white-space: nowrap;
+  /* 字的外框用陰影疊出來。舊的 Android 不會把描邊畫在字後面，字會整個糊掉 */
+  text-shadow: .085em 0 var(--e), -.085em 0 var(--e), 0 .085em var(--e), 0 -.085em var(--e), .06em .06em var(--e), -.06em .06em var(--e), .06em -.06em var(--e), -.06em -.06em var(--e);
+}
+.bf-intro-top > p { margin-top: .2rem; font-size: clamp(1.1875rem, 5vw, 1.5rem); }
+.bf-poster { position: relative; z-index: 1; container-type: size; width: 100%; max-width: 34rem; margin: 0 auto; }
+.bf-poster img { position: absolute; left: 50%; bottom: -3.2rem; width: auto; height: min(calc(100cqh + 2.6rem), 128cqw); translate: -50% 0; animation: bf-breathe 1.5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+/* 台面上的菜，擺在阿姨兩邊 */
+.bf-poster i { position: absolute; z-index: 2; bottom: .35rem; width: 40cqw; height: 5.4rem; }
+.bf-poster i:first-of-type { left: -1.2rem; }
+.bf-poster i:last-of-type { right: -1.2rem; }
+.bf-poster i img { width: 6.4rem; height: auto; animation: none; translate: none; }
+.bf-poster i img:first-child { left: 0; bottom: 0; }
+.bf-poster i img:last-child { left: 4.1rem; bottom: -.9rem; width: 5.2rem; }
+/* 雞腿立起來，骨頭才不會被旁邊的菜和螢幕邊蓋住 */
+.bf-poster i:first-of-type img:first-child { left: .9rem; bottom: 1.5rem; rotate: -64deg; }
+.bf-poster i:last-of-type img:first-child { left: auto; right: 0; }
+.bf-poster i:last-of-type img:last-child { left: auto; right: 4.1rem; }
+@keyframes bf-breathe { from { transform: scaleY(.985); } to { transform: scaleY(1.01); } }
+.bf-intro-panel { position: relative; z-index: 3; padding: .9rem 1.1rem 1.3rem; text-align: center; background: var(--table); }
+.bf-intro-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -.9rem; height: .9rem; background: var(--steel); border-top: 3px solid #E9EFF1; }
+.bf-intro-panel .bf-btn { max-width: 24rem; }
+.bf-intro-panel p { margin-top: .7rem; font-size: 1.0625rem; line-height: 1.6; }
+.bf-intro-panel span { display: block; }
+.bf-intro-panel .bf-torn { max-width: 24rem; margin: 0 auto .6rem; padding: .4rem .9rem .5rem; border-radius: 1rem; background: #fff; }
+.bf-intro-panel .bf-torn span { display: inline-block; }
+
+/* ─── 結果 ───────────────────────────────────────────── */
+.bf-result { min-height: calc(100vh - 4rem); padding: .35rem 1.1rem 3rem; background: #E4F2EA; }
+.bf-row, .bf-cols { max-width: 62rem; margin: 0 auto; }
+.bf-result .bf-round { background: #fff; }
+.bf-cols { display: grid; gap: 1.6rem; margin-top: .3rem; }
+/* 卡片讓一點高度出來，第一眼就看得到下面的按鈕 */
+.bf-cardbox { --room: calc(100vh - 13rem); position: relative; width: min(100%, max(15rem, var(--room) * .75)); margin: 0 auto; aspect-ratio: 3 / 4; display: grid; place-items: center; border-radius: 1.25rem; background: var(--wall); overflow: hidden; text-align: center; }
+@supports (height: 1svh) { .bf-cardbox { --room: calc(100svh - 13rem); } }
+/* 螢幕太矮的時候，按鈕黏在下面，不用捲就按得到 */
+.bf-cardside > .bf-btn-red { position: sticky; bottom: .7rem; z-index: 2; margin-top: .8rem; }
+.bf-cardbox img { display: block; width: 100%; height: 100%; }
+.bf-cardbox p { padding: 1.5rem; font-size: 1.125rem; }
+.bf-cardside { width: 100%; max-width: 27rem; margin: 0 auto; }
+.bf-cardbtns { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .6rem; }
+.bf-cardbtns .bf-btn { padding-inline: .4rem; font-size: min(1.125rem, 5.2vw); white-space: nowrap; }
+.bf-note { scroll-margin-block: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-top: .35rem; color: var(--soft); font-size: 1rem; overflow-wrap: anywhere; }
+/* 用滑鼠的人沒有「長按」這回事 */
+@media (hover: hover) and (pointer: fine) { .bf-touch { display: none; } }
+.bf-note button, .bf-note a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0; background: none; border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+.bf-story { min-width: 0; }
+.bf-story h1 { color: var(--red); font-size: clamp(2.5rem, 11.5vw, 3.75rem); line-height: 1.2; overflow-wrap: anywhere; }
+.bf-story h1 small { display: block; margin-bottom: .1rem; font-size: 1.125rem; color: var(--soft); -webkit-text-stroke: 0; }
+.bf-line { margin-top: .3rem; font-size: 1.25rem; }
+.bf-soft { margin-top: .35rem; color: var(--soft); font-size: 1.0625rem; }
+.bf-story h2 { margin-top: 1.9rem; font-size: 1.5rem; line-height: 1.35; }
+.bf-hint { margin-top: .9rem; color: var(--soft); font-size: 1.0625rem; }
+.bf-story ul { margin: .6rem 0 0; padding: 0; list-style: none; }
+/* 字級調很大的手機，左右放不下就自己排成上下 */
+.bf-palaces li { display: flex; flex-wrap: wrap; gap: 0 .9rem; padding: .75rem .95rem .85rem; border-radius: 1rem; background: #fff; }
+.bf-palaces li + li { margin-top: .5rem; }
+.bf-palace { flex: 0 0 5rem; }
+.bf-palaces li div { flex: 1 1 9rem; min-width: 0; }
+.bf-palace b { display: block; font-size: 1.1875rem; line-height: 1.4; }
+.bf-palace span { color: var(--soft); font-size: .9375rem; }
+.bf-star { color: var(--red); font-size: 1.1875rem; line-height: 1.4; }
+.bf-palaces li[data-empty] .bf-star { color: var(--soft); }
+.bf-palaces li div p + p { font-size: 1.0625rem; }
+.bf-wu { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; max-width: 26rem; }
+.bf-wu li { color: var(--soft); font-size: .9375rem; line-height: 1.3; text-align: center; }
+.bf-wu b { display: grid; place-items: center; width: min(3.1rem, 100%); aspect-ratio: 1; margin: 0 auto .25rem; border-radius: 50%; color: #fff; font-size: 1.375rem; }
+.bf-wu li:is(:nth-child(3), :nth-child(4)) b { color: var(--ink); }
+.bf-wu li[data-none] b { background: none !important; color: var(--soft) !important; box-shadow: inset 0 0 0 2px #A9BDB3; }
+.bf-saw { display: flex; flex-wrap: wrap; align-items: center; margin-top: .6rem; border-radius: 1rem; background: #fff; overflow: hidden; }
+.bf-saw img { flex: 1 0 6.6rem; min-width: 0; align-self: stretch; background: var(--wall); height: 7.4rem; object-fit: cover; object-position: 50% 0; }
+.bf-saw p { flex: 1000 1 10rem; min-width: 0; padding: .8rem .9rem .9rem; font-size: 1.125rem; }
+.bf-price { display: block; color: var(--soft); }
+.bf-guest .bf-story h2:first-of-type { margin-top: 1.4rem; }
+.bf-pair { margin-top: 1.5rem; padding: 1rem 1.1rem 1.15rem; border-radius: 1.2rem; background: var(--sun); }
+.bf-pair h2 { margin: 0; }
+.bf-two { display: flex; gap: 1.6rem; margin: .5rem 0 .2rem; }
+.bf-two span { display: grid; justify-items: center; font-size: 1rem; }
+.bf-two img { width: 5.4rem; height: 3.8rem; object-fit: contain; }
+.bf-pair p:last-child { margin-top: .3rem; font-size: 1.0625rem; }
+.bf-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr)); gap: .5rem .4rem; }
+.bf-all li { color: var(--soft); font-size: .875rem; line-height: 1.3; text-align: center; }
+.bf-all li[data-got] { color: var(--ink); }
+.bf-all img { display: block; width: 100%; height: 2.9rem; margin-bottom: .1rem; border-radius: .7rem; }
+.bf-all img { padding: .25rem; background: #fff; object-fit: contain; }
+/* 還沒坐過的只看得到影子 */
+.bf-all li:not([data-got]) img { background-color: transparent; filter: brightness(0) opacity(.13); }
+.bf-all li[data-now] img { box-shadow: 0 0 0 3px var(--red); }
+.bf-more { margin-top: 1.4rem; text-align: center; }
+.bf-more p { margin-bottom: .6rem; font-size: 1.0625rem; }
+.bf-more .bf-btn { max-width: 24rem; }
+.bf-source { margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #C3DACE; color: var(--soft); font-size: 1rem; line-height: 1.75; }
+
+/* LINE 的小視窗：貓讓一點高度，按鈕整顆都看得到 */
+@media (max-height: 600px) and (orientation: portrait) {
+  .bf-say { bottom: .3rem; padding: .15rem .65rem .25rem; }
+  .bf-intro:not([data-torn]) { grid-template-rows: auto minmax(12rem, 1fr) auto; }
+}
+@media (max-height: 540px) and (orientation: portrait) {
+  .bf-intro:not([data-torn]) { grid-template-rows: auto minmax(9rem, 1fr) auto; }
+  .bf-intro[data-torn] { grid-template-rows: auto minmax(5.5rem, 1fr) auto; }
+}
+@media (min-width: 820px) {
+  .bf-intro-top { text-align: center; }
+  .bf-cols { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .bf-cardside { position: sticky; top: 1rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .bf-say { bottom: .3rem; padding: .15rem .65rem .25rem; }
+  .bf-intro { grid-template: "top poster" auto "panel poster" 1fr / minmax(0, 1fr) minmax(0, 1fr); min-height: 17rem; }
+  .bf-intro::after { height: 4rem; }
+  .bf-intro-top { grid-area: top; padding-bottom: .3rem; }
+  .bf-intro h1 { font-size: min(3.6rem, 9vw); }
+  .bf-intro-top > p { margin-top: 0; font-size: 1.0625rem; line-height: 1.35; }
+  .bf-intro-panel { grid-area: panel; padding-top: .3rem; background: none; }
+  .bf-intro-panel::before { display: none; }
+  .bf-intro[data-torn] .bf-intro-top > p { display: none; }
+  .bf-intro-panel .bf-btn { min-height: 3.25rem; }
+  .bf-poster { grid-area: poster; min-height: 17rem; }
+  .bf-cols { grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .bf-cardbtns { grid-template-columns: 1fr; }
+  .bf-story h1 { font-size: 2.25rem; }
+  .bf-story h1 small { margin-bottom: 0; }
+  .bf-cardbox { width: min(100%, max(11rem, var(--room) * .9)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf *, .bf *::before, .bf *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

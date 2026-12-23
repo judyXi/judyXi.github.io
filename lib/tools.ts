@@ -72,6 +72,18 @@ export const TOOLS: Tool[] = [
   },
   {
     added: "2026-12-23",
+    href: "/bento-fate",
+    name: "便當命盤",
+    tag: "小遊戲",
+    help: "夾幾樣菜，阿姨看一眼，就知道你是什麼命。",
+    intro: "去自助餐夾個便當，看你是滷蛋坐命，還是三色豆坐命。",
+    size: "27 種命",
+    time: "約 1 分鐘",
+    cta: "拿便當盒",
+    image: { src: "/images/bento-fate/share.png", alt: "戴廚師帽的布偶貓端著便當，旁邊寫著：你是什麼坐命？" },
+  },
+  {
+    added: "2026-12-23",
     href: "/offering-cat",
     name: "神明還沒吃完",
     tag: "小遊戲",
