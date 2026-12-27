@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import { DECK, POT, SEATS, YOU, act, draw, ending, leftOf, newRound, share, shuffled } from "../app/red-packet-cards/round.ts";
 import { NEW_YEAR, PDF, PNG } from "../app/red-packet-cards/info.ts";
+import { FULL_VERSIONS } from "../app/red-packet-cards/full-version.ts";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -123,9 +124,9 @@ const built = fs.existsSync(path.join(OUT, "red-packet-cards.html"));
 
 test("做好的頁面：標題、分享圖、下載連結、日期、來源都在", { skip: !built && "還沒 build" }, () => {
   const html = fs.readFileSync(path.join(OUT, "red-packet-cards.html"), "utf8");
-  for (const s of [`href="${PDF}"`, `href="${PNG}"`, 'href="/tools"', NEW_YEAR.eve.text, NEW_YEAR.day1.text, NEW_YEAR.source, "還沒上架", "玩的人不用出錢", "每人先從中間拿 1 份"]) assert.ok(html.includes(s), s);
+  for (const s of [`href="${PDF}"`, `href="${PNG}"`, 'href="/tools"', NEW_YEAR.eve.text, NEW_YEAR.day1.text, NEW_YEAR.source, ...FULL_VERSIONS.flatMap((v) => [`href="${v.url}"`, v.price]), "玩的人不用出錢", "每人先從中間拿 1 份"]) assert.ok(html.includes(s), s);
   assert.match(html, /og:image" content="https:\/\/judyxi\.github\.io\/images\/red-packet-cards\/share\.png"/);
-  assert.doesNotMatch(html, /保證/);
+  assert.doesNotMatch(html, /保證|還沒上架|還沒開賣/);
   for (const f of [PDF, PNG]) assert.ok(fs.existsSync(path.join(OUT, f)), f);
 });
 

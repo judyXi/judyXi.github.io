@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
 import AllToolsLink from "@/components/AllToolsLink";
 import EagerImg from "@/components/EagerImg";
 import ShareButton from "@/components/ShareButton";
 import CARDS from "./cards.json";
 import Download from "./Download";
-import { FULL_VERSION_URL } from "./full-version";
+import { FULL_VERSIONS, FULL_VERSIONS_NOTE } from "./full-version";
 import { IMG, NEW_YEAR, PAGE_URL, TITLE } from "./info";
 import Phrases from "./Phrases";
 import TryRound from "./TryRound";
@@ -111,12 +112,25 @@ export default function RedPacketCardsPage() {
           <img className="rpc-group" src={`${IMG}/group.webp`} alt="四隻貓圍著綠色桌子，手上拿著紅包和牌" width={1200} height={600} loading="lazy" />
           <h2 id="rpc-full">免費版和完整版差在哪</h2>
           <table>
-            <thead><tr><td /><th scope="col">免費版<small>現在就能下載</small></th><th scope="col">完整版<small>{FULL_VERSION_URL ? "另外販售" : "還沒上架"}</small></th></tr></thead>
+            <thead><tr><td /><th scope="col">免費版<small>現在就能下載</small></th><th scope="col">完整版<small>另外販售</small></th></tr></thead>
             <tbody>{compare.map(([k, a, b]) => <tr key={k}><th scope="row"><Phrases>{k}</Phrases></th><td><Phrases>{a}</Phrases></td><td><Phrases>{b}</Phrases></td></tr>)}</tbody>
           </table>
-          {FULL_VERSION_URL
-            ? <><p><Phrases>免費版自己就能玩完一輪。人多、想玩久一點，再看完整版。</Phrases></p><a className="rpc-btn rpc-btn-red" href={FULL_VERSION_URL}>看完整版</a></>
-            : <p><Phrases>免費版自己就能玩完一輪，先玩這個就好。完整版還沒開賣，開賣後會在這裡放購買的按鈕。</Phrases></p>}
+          <p><Phrases>免費版自己就能玩完一輪。人多、想玩久一點，再看完整版。</Phrases></p>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+            {FULL_VERSIONS.map((v) => (
+              <a
+                key={v.url}
+                href={v.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#2D3A31] px-6 py-3 text-base font-medium text-[#F9F8F4] transition-colors hover:bg-[#9E4F39]"
+              >
+                {v.name} {v.price}
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+          <p className="rpc-small mt-2"><Phrases>{FULL_VERSIONS_NOTE}</Phrases></p>
         </div>
       </section>
 
