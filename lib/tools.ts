@@ -59,6 +59,18 @@ export const TOOLS: Tool[] = [
     image: { src: "/images/long-weekend/share.png", alt: "一隻布偶貓躺在 16 格日曆上，寫著請 5 天、躺 16 天" },
   },
   {
+    added: "2026-12-27",
+    href: "/banknote",
+    name: "破損鈔票計算機",
+    tag: "免費工具",
+    help: "把缺的地方塗掉，就知道還能換多少。",
+    intro: "缺角或撕破，塗掉缺的地方，就知道換全額、換一半，還是不能換。去哪裡換也寫好了。",
+    size: "塗一塗",
+    time: "約 30 秒",
+    cta: "算我的鈔票",
+    image: { src: "/images/banknote/share.png", alt: "布偶貓皺著眉頭，看著一張缺了一大角的一千元。剩 60%，可以換 500 元" },
+  },
+  {
     added: "2026-12-23",
     href: "/three-seconds",
     name: "三秒台灣",
