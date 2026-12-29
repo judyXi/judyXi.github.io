@@ -1,6 +1,5 @@
-/** 過年著色本的 Portaly 商品網址。不是 Portaly 網址的話，GitHub 上的 build 會故意失敗 */
-export const NEW_YEAR_URL: string = "https://portaly.cc/julife927/product/I8EWkroT6oJ1tujMO4Qd";
-export const newYearReady = NEW_YEAR_URL.startsWith("https://portaly.cc/");
-
-export const PDF = "/downloads/taiwan-coloring-free-2-pages-A4.pdf";
+/** 過年本整本免費，檔案就是上架包那份（第 1 頁彩色封面＋12 頁著色頁） */
+export const NEW_YEAR_PDF = "/downloads/taiwan-new-year-coloring-book-12-pages-A4.pdf";
+/** 日常本的試印 1 頁（早餐店）。整本付費，不能放進這個公開庫 */
+export const DAILY_SAMPLE_PDF = "/downloads/taiwan-daily-coloring-free-1-page-A4.pdf";
 export const IMG = "/images/coloring";
