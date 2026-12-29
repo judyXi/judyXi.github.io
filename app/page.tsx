@@ -40,7 +40,7 @@ export default function HomePage() {
   const start = SITE.startHere.flatMap((slug) => posts.find((p) => p.slug === slug && !latest.includes(p)) ?? []);
   const tools = TOOLS.slice(0, 5);
   const older = TOOLS.slice(5);
-  const days = getEntries();
+  const days = process.env.BRADBURY_SHOW ? getEntries() : [];
 
   return (
     <div className="overflow-x-clip">

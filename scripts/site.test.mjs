@@ -94,6 +94,13 @@ test("換頁用的資料裡沒有偷偷預載別頁的圖", () => {
   assert.deepEqual(files.filter((f) => f.endsWith(".txt") && /:HL\["[^"]+\.(?:png|jpe?g|webp)","image"/.test(read(f))), []);
 });
 
+test("閱讀挑戰：開關關著時整站沒有它，打開時都在", () => {
+  const { show } = JSON.parse(fs.readFileSync(path.join(ROOT, "lib", "bradbury-switch.json"), "utf8"));
+  if (show) return assert.ok(exists("/bradbury") && urls.includes("/bradbury") && read("index.html").includes('href="/bradbury"'));
+  assert.deepEqual(files.filter((f) => /^bradbury[./]/.test(f)), []);
+  assert.deepEqual(files.filter((f) => /\.(html|txt|xml)$/.test(f) && /href="\/bradbury|"\/bradbury|閱讀挑戰/.test(read(f))), []);
+});
+
 test("網站地圖列的每一頁都打得開，每篇文章都有列", () => {
   assert.deepEqual(urls.filter((u) => !exists(u)), []);
   assert.deepEqual(posts.map((p) => p.u).filter((u) => !urls.map(decodeURIComponent).includes(u)), []);

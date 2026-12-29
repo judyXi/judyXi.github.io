@@ -49,7 +49,7 @@ export default function Footer() {
                 { label: "首頁", href: "/" },
                 { label: "所有文章", href: "/blog" },
                 { label: "標籤", href: "/tags" },
-                { label: "閱讀挑戰", href: "/bradbury" },
+                ...(process.env.BRADBURY_SHOW ? [{ label: "閱讀挑戰", href: "/bradbury" }] : []),
                 { label: "免費工具", href: TOOLS_PATH },
                 { label: "接案服務", href: "/services" },
                 { label: "關於", href: "/about" },

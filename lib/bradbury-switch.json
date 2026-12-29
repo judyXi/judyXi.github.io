@@ -1,0 +1,4 @@
+{
+  "說明": "閱讀挑戰的總開關。false＝整站藏起來、publish-bradbury.mjs 不發布。要放回來改成 true，commit 並 push",
+  "show": false
+}

@@ -5,6 +5,7 @@
 //   node scripts/publish-bradbury.mjs --dry-run             檢查＋build，不 commit、不 push、不留檔
 //
 // 只會 add / commit content/bradbury/<日期>.md。結束碼 0 = 成功或沒有紀錄；非 0 = 失敗或被擋下。
+// lib/bradbury-switch.json 的 show 是 false 時什麼都不做（結束碼 0）。打開後，藏著那段時間寫的用 --date 一天一天補發。
 // 測試用：--notes <資料夾> --blocklist <檔案>（對正式站時只能搭配 --dry-run）
 import fs from "node:fs";
 import path from "node:path";
@@ -98,6 +99,10 @@ function readRecord(date, notesDir, words) {
 }
 
 async function main() {
+  if (!JSON.parse(fs.readFileSync(path.join(ROOT, "lib", "bradbury-switch.json"), "utf8")).show) {
+    console.log("閱讀挑戰先隱藏中，沒有發布");
+    return;
+  }
   const opts = parseArgs(process.argv.slice(2));
   const date = opts.date ?? taipeiYesterday();
   const parsed = new Date(`${date}T00:00:00Z`);

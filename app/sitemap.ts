@@ -16,7 +16,8 @@ function topLevelPages(): string[] {
   return fs.readdirSync(appDir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !SKIP.has(d.name) && !/^[[(_@.]/.test(d.name))
     .filter((d) => {
-      const page = path.join(appDir, d.name, "page.tsx");
+      // 閱讀挑戰的頁面叫 page.bradbury.tsx，開關打開才列
+      const page = path.join(appDir, d.name, process.env.BRADBURY_SHOW && d.name === "bradbury" ? "page.bradbury.tsx" : "page.tsx");
       return fs.existsSync(page) && !fs.readFileSync(page, "utf8").includes("noindex");
     })
     .map((d) => d.name)

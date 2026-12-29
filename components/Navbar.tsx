@@ -11,7 +11,7 @@ const navLinks = [
   { href: "/",       label: "首頁" },
   { href: "/blog",   label: "文章" },
   { href: "/tags",   label: "標籤" },
-  { href: "/bradbury", label: "閱讀挑戰" },
+  ...(process.env.BRADBURY_SHOW ? [{ href: "/bradbury", label: "閱讀挑戰" }] : []),
   { href: TOOLS_PATH, label: "免費工具" },
   { href: "/services", label: "接案服務" },
   { href: "/about",  label: "關於" },
