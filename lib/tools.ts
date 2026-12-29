@@ -58,6 +58,19 @@ export const TOOLS: Tool[] = [
     cta: "排我的假",
     image: { src: "/images/long-weekend/share.png", alt: "一隻布偶貓躺在 16 格日曆上，寫著請 5 天、躺 16 天" },
   },
+  // 過年著色本也是年節的東西，過年前排前面
+  {
+    added: "2026-12-29",
+    href: "/coloring",
+    name: "台灣著色本",
+    tag: "免費工具",
+    help: "先免費印 2 頁，喜歡再買整本。",
+    intro: "早餐店和貼春聯各一頁，A4 黑白印出來就能塗。喜歡再買過年本或日常本。",
+    size: "2 頁免費",
+    time: "A4 黑白就能印",
+    cta: "免費下載",
+    image: { src: "/images/coloring/share.png", alt: "台灣過年著色本和台灣日常著色本的封面" },
+  },
   {
     added: "2026-12-27",
     href: "/banknote",
