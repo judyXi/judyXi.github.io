@@ -7,7 +7,8 @@
 //
 // 兩邊不一樣就停下來列出來，什麼都不寫。決定之後再加上：
 //   --use-vault "檔名"    這篇以筆記庫為準（可以重複寫）
-//   --keep-site "檔名"    這篇以網站為準，記在 content/blog-sync.json；兩邊都沒再改就不再問
+//   --keep-site "檔名"    這篇以網站為準，記在 content/blog-sync.json（保留線上版本名單）
+//                         兩邊都沒再改就跳過、不覆蓋，只印一行「保留線上版本」；任何一邊改了就再問
 //   --drop-images         以筆記庫為準時，同意拿掉網站上多出來的圖
 //
 // 結束碼：0 = 沒事或做完了，2 = 有要決定的，1 = 出錯。不論哪一種失敗，網站的檔案都維持原樣。
@@ -65,7 +66,7 @@ function firstDiff(a, b) {
  * 看兩邊差在哪，不動任何檔案。
  * stops：要人決定的；write：可以寫的文章；copy：要一起帶過去的圖；skipped：沒發的和原因
  */
-export function plan({ vaultBlog, vaultImages, siteBlog, siteImages, kept = {}, useVault = [], dropImages = false }) {
+export function plan({ vaultBlog, vaultImages, siteBlog, siteImages, kept = {}, useVault = [], dropImages = false, onKept = () => {} }) {
   const vault = readDir(vaultBlog), site = readDir(siteBlog);
   const stops = [], write = [], copy = new Map(), skipped = [];
   for (const name of useVault) if (!vault.has(name)) stops.push({ name, why: "筆記庫裡找不到這個檔名" });
@@ -98,14 +99,15 @@ export function plan({ vaultBlog, vaultImages, siteBlog, siteImages, kept = {}, 
     const a = normal(text), b = normal(old);
     if (status.ok && a === b) continue;
     if (status.ok && useVault.includes(name)) { take(name, text, false); continue; }
-    if (kept[name]?.vault === hash(status.says + a) && kept[name]?.site === hash(b)) continue;
+    if (kept[name]?.vault === hash(status.says + a) && kept[name]?.site === hash(b)) { onKept(name); continue; }
     if (!status.ok) { stops.push({ name, why: `筆記庫的狀態是「${status.says}」，但網站上還有這篇` }); continue; }
     const d = firstDiff(a, b), pics = new Set(imagesIn(text).map((p) => p.to.toLowerCase()));
     const lost = imagesIn(old).map((p) => p.to).filter((p) => !pics.has(p.toLowerCase()));
     stops.push({ name, why: [`兩邊不一樣。筆記庫 ${count(a)} 字，網站 ${count(b)} 字`, `筆記庫：${d.vault}`, `網　站：${d.site}`, ...(lost.length ? [`只有網站有的圖：${lost.join("、")}`] : [])].join("\n     ") });
   }
   for (const [name, text] of site) {
-    if (vault.has(name) || (kept[name]?.vault === "" && kept[name]?.site === hash(normal(text)))) continue;
+    if (vault.has(name)) continue;
+    if (kept[name]?.vault === "" && kept[name]?.site === hash(normal(text))) { onKept(name); continue; }
     stops.push({ name, why: "網站有，筆記庫沒有。可能是改了檔名或移走了" });
   }
   return { stops, write, copy: [...copy].map(([to, src]) => ({ to, src })), skipped };
@@ -185,7 +187,7 @@ function main() {
   const kept = keptBefore ? JSON.parse(keptBefore) : {};
   for (const name of o.keepSite) kept[name] = keepRecord(name, dirs);
 
-  const p = plan({ ...dirs, kept, useVault: o.useVault, dropImages: o.dropImages });
+  const p = plan({ ...dirs, kept, useVault: o.useVault, dropImages: o.dropImages, onKept: (name) => console.log(`保留線上版本：〈${name.slice(0, -3)}〉`) });
   const loud = p.skipped.filter((s) => !/^draft$/i.test(s.says)), drafts = p.skipped.length - loud.length;
   if (drafts) console.log(`草稿 ${drafts} 篇，沒有動。`);
   for (const s of loud) console.log(`沒有發：〈${s.name.slice(0, -3)}〉，狀態是「${s.says}」。`);
